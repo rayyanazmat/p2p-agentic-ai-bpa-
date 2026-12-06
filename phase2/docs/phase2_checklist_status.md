@@ -7,27 +7,27 @@ Reviewed against the Phase 2 assignment checklist on 2026-12-06. “Present” m
 | Address all Phase 1 supervisor feedback | Partially evidenced | The README records changes since Phase 1, but no supervisor feedback or response record is included. |
 | Complete end-to-end agentic system with logged trajectories | Present, with scope limits | The CLI, simulator, controllers, and representative traces are included. Reported experiments use a deterministic offline planner, not a hosted LLM. |
 | Identifiable component for each research gap | Partial | Policy checks, trace-derived replay, and broader evaluation are implemented. The base-paper method is not implemented, and the measured contribution of controls is limited. |
-| E1–E6 with fixed splits and no test tuning | Partial | E1–E6 results use fixed 100-case fixtures and seed 2019. There is no separate validation split or repeated stochastic evaluation. |
+| E1–E6 with fixed splits and no test tuning | Partial | E1–E6 were rerun on fixed 100-case manifests with seed 2019; E5 now repeats each of eight variants three times on the same synthetic manifest. There is no distinct train/validation/test split or stochastic model evaluation. |
 | Same-data, same-metric comparison with the base paper | Not met | E2 is a heuristic P2P comparator, not a reproduction of the selected Declare-translation method. |
-| Ablation and failure analysis with representative cases | Partial | E5 contains eight policy/approval/agent variants and representative traces are saved. The proposed system had zero terminal mismatches; saved “failure” examples are policy-risk cases, not terminal failures. |
+| Ablation and failure analysis with representative cases | Partial | E5 contains eight policy/approval/agent variants, each run three times; outcome means and SDs are saved in `results/E5_ablation_repeated.json`. Representative traces are saved. E3 had zero terminal mismatches; the saved risk examples are not terminal failures. |
 | Gap-resolution table in README and paper | Present | Both documents include the table and explicitly report partial results and limitations. |
-| Reproduction scripts and `phase2-final` release | Partial | E1–E6 scripts and run instructions are present. GitHub has no `phase2-final` tag or release; a local tag with that name points to an older commit and was left unchanged. |
-| 8–10 page IEEE/ACM paper with required sections | Partial | The available compiled PDF is eight pages and the current source contains the required section structure, but that PDF predates the latest source edits. |
-| Professional academic style | Requires group review | The source is in IEEE conference format; style and final wording require the group's review. |
+| Reproduction scripts and `phase2-final` release | Partial | E1–E6 scripts and run instructions are present and the full driver completed on 2026-12-06. There is no GitHub release or remote `phase2-final` tag. The local tag points to old commit `c073492`; it is not the evaluated state. |
+| 8–10 page IEEE/ACM paper with required sections | Present as a draft | The current LaTeX source has been compiled into an 8-page IEEE conference PDF with the required section structure. Final group review and Turnitin reports remain external requirements. |
+| Professional academic style | Requires group review | The source uses IEEE conference format; group review of the final source and its compiled PDF remains necessary. |
 | 25–30 references with DOI/official URL | Structurally met; verification pending | The bibliography contains 30 entries and DOI/URL fields. Group members should verify the final citations against the published sources. |
-| Turnitin similarity and AI-writing reports | Not verifiable from this archive | The report PDFs were not present in the workspace. The user reported that the submission was made on time, but the repository cannot establish which attachments were uploaded. |
-| Correct filenames and on-time group-head submission | Externally reported; archive incomplete | The user reported timely submission. The final target-named paper PDF and Turnitin PDFs are not in this repository copy. |
+| Turnitin similarity and AI-writing reports | Not verifiable from this archive | The report PDFs are not present in this workspace. The user reported instructor approval for AI assistance and timely submission; the repository cannot verify the reports or uploaded attachments. |
+| Correct filenames and on-time group-head submission | Externally reported; archive incomplete | The user confirmed the author list is complete and reported timely submission. The target-named paper PDF and Turnitin reports are not present in this repository copy. |
 | Review against Section 10 rubric | Partially evidenced | This repository audit checks the listed requirements; no separate group-review record is included. |
 
 ## What is present in `phase2/`
 
 - Current system source, dependencies, `.env.example`, tests, experiment scripts, saved results, logs, and development log.
-- Paper source, bibliography, and a source ZIP that matches those two files.
-- An eight-page compiled PDF draft that predates the current source; it is not identified as the submitted final PDF.
+- Current paper source, bibliography, matching source ZIP, and both `paper.pdf` and the target-named 8-page PDF.
+- Turnitin reports and the exact course-upload record are not present in the repository.
 
 ## Remaining evidence gaps
 
 - Like-for-like base-paper comparison.
-- Independent evidence for supervisor-feedback resolution and group review.
-- Exact final submitted paper PDF and both Turnitin reports, if they are to be archived here.
-- A GitHub `phase2-final` release/tag pointing at the evaluated final state. The existing local tag is not on GitHub and was not moved because it points to an older snapshot.
+- Supervisor-feedback evidence and group review record.
+- Turnitin reports are not archived here; user reports instructor-approved AI assistance and timely submission.
+- A GitHub `phase2-final` release/tag pointing at the evaluated final state. The existing local tag is stale and there is no corresponding GitHub release.

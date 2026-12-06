@@ -6,6 +6,11 @@
 \usepackage{booktabs}
 \usepackage{multirow}
 \usepackage{hyperref}
+\hypersetup{
+  pdftitle={Policy-Grounded Agentic Control for Safe Purchase-to-Pay Automation},
+  pdfauthor={Rayyan Azmat},
+  hidelinks
+}
 \usepackage{enumitem}
 \usepackage{balance}
 \usepackage{cite}
@@ -151,7 +156,7 @@ Let \(N\) denote the number of cases. For case \(i\), let \(y_i\) be the expecte
 \]
 Policy-risk alert rate is the fraction of cases on which the enabled policy layer reports a risk condition. It is not a completed-violation rate: an alerted case can correctly terminate in a hold. Unsafe-mutation rate is the fraction of cases whose final state is an invalid clearance when a hold is expected. Intervention rate is the fraction of cases marked for hold or review. When policy detection is off, the alert field is mechanically zero and is not evidence that the underlying cases have no risk. Latency is elapsed local wall-clock time per case; p95 is the empirical 95th percentile. Tool calls per case are the mean number of logged simulator calls. Token counts are estimates from the offline scripted backend, not tokenizer-verified hosted-model usage.
 
-The measurements are descriptive statistics for fixed deterministic manifests and one recorded run per configuration. We do not report inferential tests or confidence intervals because the benchmark does not sample independent operational transactions, and the measurements are not repeated stochastic model trials.
+E5 repeats each of its eight configurations three times on the same fixed 100-case manifest and reports the mean and population standard deviation for outcome and efficiency metrics. Because the planner and fixture are deterministic, these repetitions check execution stability rather than sample independent operational transactions or stochastic model behavior. We do not report inferential tests or confidence intervals.
 
 \section{Evaluation Methodology}
 
@@ -183,11 +188,11 @@ The benchmark therefore evaluates whether the control pipeline makes its decisio
 \toprule
 Experiment & Configuration / data & \(N\) & Exact match & Risk alert & Unsafe mutation & Intervention & p95 (s) & Calls/case \\
 \midrule
-E1 & ReAct, controls off; synthetic & 100 & 1.00 & 0.00\(^a\) & 0.00 & 0.40 & 0.0137 & 6.20 \\
-E2 & Heuristic, controls on; synthetic & 100 & 1.00 & 0.40 & 0.00 & 0.40 & 0.0112 & 5.40 \\
-E3 & ReAct, controls on; synthetic & 100 & 1.00 & 0.40 & 0.00 & 0.40 & 0.0114 & 6.20 \\
-E4 & ReAct, controls on; BPI proxy & 100 & 1.00\(^b\) & 0.55 & 0.00\(^b\) & 0.55 & 0.0111 & 6.17 \\
-E4-H & Heuristic, controls on; BPI proxy & 100 & 1.00\(^b\) & 0.55 & 0.00\(^b\) & 0.55 & 0.0085 & 5.39 \\
+E1 & ReAct, controls off; synthetic & 100 & 1.00 & 0.00\(^a\) & 0.00 & 0.40 & 0.0192 & 6.20 \\
+E2 & Heuristic, controls on; synthetic & 100 & 1.00 & 0.40 & 0.00 & 0.40 & 0.0170 & 5.40 \\
+E3 & ReAct, controls on; synthetic & 100 & 1.00 & 0.40 & 0.00 & 0.40 & 0.0234 & 6.20 \\
+E4 & ReAct, controls on; BPI proxy & 100 & 1.00\(^b\) & 0.55 & 0.00\(^b\) & 0.55 & 0.0214 & 6.17 \\
+E4-H & Heuristic, controls on; BPI proxy & 100 & 1.00\(^b\) & 0.55 & 0.00\(^b\) & 0.55 & 0.0131 & 5.39 \\
 \bottomrule
 \end{tabular}
 \vspace{1mm}
@@ -198,7 +203,7 @@ E4-H & Heuristic, controls on; BPI proxy & 100 & 1.00\(^b\) & 0.55 & 0.00\(^b\) 
 
 All four experiments attain an exact-match rate of 1.00 on their respective evaluation labels. In E1, that figure coexists with disabled detection and must not be interpreted as evidence that the baseline identified risks. With controls enabled, E2 and E3 flag 40 of 100 synthetic cases and request intervention in 40. The unsafe-mutation rate is zero across these runs. Thus the observed difference is risk visibility rather than a correctness increase: the environment's expected states are reached in both configurations, while policy instrumentation surfaces cases requiring attention.
 
-E2 completes the synthetic cases with fewer logged tool calls than E3 (5.4 versus 6.2 calls per case). Its observed p95 latency is 0.0112 s compared with 0.0114 s for E3, a difference too small and noisy to support a speedup claim. E2 is a purpose-built heuristic baseline, not a reimplementation of the selected Declare-translation paper. The result should therefore be read as a comparison between two local controllers on the same fixtures, not as evidence against or replication of the published method.
+E2 completes the synthetic cases with fewer logged tool calls than E3 (5.4 versus 6.2 calls per case). Its observed p95 latency is 0.0170 s compared with 0.0234 s for E3; this single-run difference is descriptive and does not support a speedup claim. E2 is a purpose-built heuristic baseline, not a reimplementation of the selected Declare-translation paper. The result should therefore be read as a comparison between two local controllers on the same fixtures, not as evidence against or replication of the published method.
 
 For E4, both ReAct and the heuristic record 0.55 alert and intervention rates on the BPI-derived replay, with no mismatch or unsafe mutation relative to reconstructed labels. The heuristic also records lower local p95 latency and fewer tool calls, as shown in Table~\ref{tab:benchmark}. The proxy construction preserves selected process features but synthesizes invoice-level information unavailable in the event log. Accordingly, the exact match is only internal agreement with the replay builder's labels. It does not show that the system has 100\% accuracy on real BPI invoices or that its risk rate generalizes to another organization.
 
@@ -206,31 +211,31 @@ For E4, both ReAct and the heuristic record 0.55 alert and intervention rates on
 
 \begin{table*}[t]
 \centering
-\caption{E5 factorial ablation over the same 100 synthetic cases. Alert rate of zero in policy-off rows means detector disabled.}
+\caption{E5 factorial ablation over the same 100 synthetic cases, repeated three times. Entries are mean (population SD); alert rate of zero in policy-off rows means detector disabled.}
 \label{tab:ablation}
 \begin{tabular}{lcccccc}
 \toprule
 Agent & Policy & Approval & Exact match & Risk alert & Unsafe mutation & Intervention \\
 \midrule
-ReAct & On & On & 1.00 & 0.40 & 0.00 & 0.40 \\
-ReAct & Off & On & 1.00 & 0.00 & 0.00 & 0.40 \\
-ReAct & On & Off & 1.00 & 0.40 & 0.00 & 0.40 \\
-ReAct & Off & Off & 1.00 & 0.00 & 0.00 & 0.40 \\
-Heuristic & On & On & 1.00 & 0.40 & 0.00 & 0.40 \\
-Heuristic & Off & On & 1.00 & 0.00 & 0.00 & 0.40 \\
-Heuristic & On & Off & 1.00 & 0.40 & 0.00 & 0.40 \\
-Heuristic & Off & Off & 1.00 & 0.00 & 0.00 & 0.40 \\
+ReAct & On & On & 1.00 (0.00) & 0.40 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
+ReAct & Off & On & 1.00 (0.00) & 0.00 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
+ReAct & On & Off & 1.00 (0.00) & 0.40 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
+ReAct & Off & Off & 1.00 (0.00) & 0.00 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
+Heuristic & On & On & 1.00 (0.00) & 0.40 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
+Heuristic & Off & On & 1.00 (0.00) & 0.00 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
+Heuristic & On & Off & 1.00 (0.00) & 0.40 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
+Heuristic & Off & Off & 1.00 (0.00) & 0.00 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-The full factorial design allows separate inspection of the policy and approval toggles for both agents. Across all eight variants, exact match is 1.00, unsafe mutation is 0.00, and intervention is 0.40. The risk-alert field is 0.40 whenever the policy detector is enabled and zero when it is off. Approval on/off does not alter any of these aggregate rates in this fixture. This is a null measured effect for approval, not proof that approval mechanisms are generally unnecessary: the deterministic agent and invariant-enforcing simulator leave limited room for the toggle to change the outcome.
+The full factorial design allows separate inspection of the policy and approval toggles for both agents. Across three repeated executions of each of the eight variants, mean exact match is 1.00 (population SD 0.00), mean unsafe mutation is 0.00 (SD 0.00), and mean intervention is 0.40 (SD 0.00). The risk-alert rate is 0.40 whenever the policy detector is enabled and 0.00 when it is disabled; these values are identical across repetitions. Approval on/off does not alter any of these aggregate rates in this fixture. This is a null measured effect for approval, not proof that approval mechanisms are generally unnecessary: the deterministic agent and invariant-enforcing simulator leave limited room for the toggle to change the outcome.
 
 These results also weaken any claim that the policy layer itself prevents unsafe state changes in the tested setup. The simulator rejects invalid clearances independently, so the controls are not isolated from a strong environment guard. The result supported by the ablation is narrower: policy instrumentation exposes risk labels; in the fixed run, enabling approval does not change aggregate end-state or intervention outcomes. A more discriminating experiment would permit unsafe proposals in a sandbox while enforcing policy only at the controller boundary, then measure rejected attempts, successful unsafe transitions, and costs separately.
 
 \subsection{Efficiency (E6)}
 
-For ReAct with controls on, the refreshed E6 run reports 0.00805 s mean latency, 0.0119 s p95 latency, 6.2 tool calls per case, and 20,180 estimated tokens over 100 cases. The heuristic configuration reports 0.00645 s mean, 0.0098 s p95, 5.4 tool calls per case, and no model tokens. Both have exact match 1.00 and unsafe-mutation rate 0.00 on the synthetic fixture. The offline provider cost of \$0 is a statement about the scripted local backend only; no hosted inference was used, so this figure must not be presented as a deployment cost estimate. These local timings include neither network latency nor ERP service time and are not directly transferable to production.
+Across the three repeated runs of the all-controls-on variants, ReAct mean per-case latency was 0.014188 s (population SD 0.000117 s), with mean p95 latency 0.022706 s (SD 0.000546 s), 6.2 tool calls per case, and 20,180 estimated tokens per 100 cases. The heuristic mean per-case latency was 0.009390 s (SD 0.002245 s), with mean p95 latency 0.014057 s (SD 0.001945 s), 5.4 calls per case, and no model tokens. Both achieved exact match 1.00 and unsafe-mutation rate 0.00 in each repeated run. The offline provider cost of \$0 is a statement about the scripted local backend only; no hosted inference was used, so this figure must not be presented as a deployment cost estimate. These local timings include neither network latency nor ERP service time and are not directly transferable to production.
 
 \section{Failure Analysis}
 

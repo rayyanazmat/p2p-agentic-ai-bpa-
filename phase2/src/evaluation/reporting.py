@@ -63,3 +63,18 @@ def summarize_variant_statistics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "exact_match_stddev": round(pstdev(exact_rates), 4) if len(exact_rates) > 1 else 0.0,
         "exact_match_range": [round(min(exact_rates), 4), round(max(exact_rates), 4)],
     }
+
+
+def summarize_repeated_metrics(
+    runs: list[dict[str, Any]], metrics: tuple[str, ...]
+) -> dict[str, dict[str, float]]:
+    """Compute mean and population standard deviation for repeated runs."""
+    if not runs:
+        raise ValueError("At least one run is required")
+    return {
+        metric: {
+            "mean": round(mean(float(run[metric]) for run in runs), 6),
+            "stddev": round(pstdev(float(run[metric]) for run in runs), 6),
+        }
+        for metric in metrics
+    }

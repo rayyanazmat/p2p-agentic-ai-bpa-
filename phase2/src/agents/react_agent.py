@@ -289,12 +289,18 @@ class OpenAICompatibleBackend:
 
 
 def configured_backend() -> DecisionBackend:
-    """Select the explicitly configured model; default to the offline baseline."""
+    """Select the configured planner and reject invalid or incomplete settings."""
+    if MODEL_PROVIDER == "offline":
+        return OfflineBackend()
     if MODEL_PROVIDER == "ollama":
         return OpenAICompatibleBackend()
-    if MODEL_PROVIDER in {"openai", "openai-compatible"} and OPENAI_API_KEY:
+    if MODEL_PROVIDER in {"openai", "openai-compatible"}:
+        if not OPENAI_API_KEY:
+            raise RuntimeError(
+                "OPENAI_API_KEY is required for the selected model provider"
+            )
         return OpenAICompatibleBackend()
-    return OfflineBackend()
+    raise ValueError(f"Unsupported P2P_MODEL_PROVIDER: {MODEL_PROVIDER}")
 
 
 _model_call_lock = Lock()

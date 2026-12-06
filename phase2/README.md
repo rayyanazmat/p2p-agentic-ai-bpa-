@@ -21,6 +21,7 @@ Run the commands below from this `phase2/` directory.
 | Default model backend | Offline deterministic planner; this is not an LLM evaluation |
 | Main result | All evaluated configurations reached 1.00 exact match on their fixture labels; the policy detector surfaced risk in 40/100 synthetic cases, while the server-side simulator prevented unsafe mutations |
 | Reproduction summary | [`results/phase2_summary.md`](results/phase2_summary.md) |
+| Repeated ablation metrics | [`results/E5_ablation_repeated.json`](results/E5_ablation_repeated.json) |
 | Machine-readable evidence | [`results/phase2_evidence.json`](results/phase2_evidence.json) |
 
 ## Phase 1 submission
@@ -66,7 +67,9 @@ Phase 2 retained the purchase-to-pay scope and local baseline while extending it
 - policy checks and risk-based approval recommendations with separate policy and approval switches for ablation;
 - simulator-side enforcement of invoice verification, duplicate-invoice, amount-match, and receipt-completeness preconditions;
 - failure handling for invalid planner output, rejected mutations, and eligible retry/reconciliation cases;
+- explicit model-provider validation so missing credentials and unknown providers fail visibly instead of silently selecting the offline planner;
 - fixed synthetic and trace-derived manifests, E1–E6 experiment scripts, result aggregation, and representative trace export;
+- three repeated runs of each E5 ablation variant, with mean and population-standard-deviation metrics on the same fixed manifest;
 - optional OpenAI-compatible and local Ollama backends for development, while keeping the reported evaluation offline and deterministic;
 - a LaTeX paper source and a compact evidence report linked to saved experiment artifacts.
 
@@ -274,7 +277,7 @@ python experiments/e5_ablation.py
 python experiments/e6_efficiency.py
 ```
 
-E4 requires the optional BPI raw event log and generated replay manifest. The experiment runner starts the local simulator as needed and writes experiment artifacts under `results/`; baseline execution writes full run logs under the ignored `data/processed/` directory. The detailed case-by-case E5 trace is omitted from Git because it is large and regenerable; the aggregate E5 findings are recorded in `results/phase2_summary.md` and `results/phase2_evidence.json`.
+E4 requires the optional BPI raw event log and generated replay manifest. The experiment runner starts the local simulator as needed and writes experiment artifacts under `results/`; baseline execution writes full run logs under the ignored `data/processed/` directory. The detailed case-by-case E5 trace is omitted from Git because it is large and regenerable; the three-run E5 aggregate is saved in `results/E5_ablation_repeated.json` and summarized in `results/phase2_summary.md`.
 
 Run the deterministic test suite with:
 
@@ -284,9 +287,9 @@ pytest -q
 
 ### Optional model providers
 
-The experiments described above use the offline scripted backend. Alternative backends are available for local development but their outputs are not the saved study results.
+The experiments described above use the offline scripted backend. Alternative backends are available for local development but their outputs are not the saved study results. A selected but misconfigured provider now raises an explicit error rather than falling back to the offline backend.
 
-For an OpenAI-compatible endpoint, set `P2P_MODEL_PROVIDER=openai` and `OPENAI_API_KEY`. Optional variables are `OPENAI_MODEL` (defaults to `gpt-4o-mini`) and `OPENAI_BASE_URL`. Hosted calls may incur provider charges.
+For an OpenAI-compatible endpoint, set `P2P_MODEL_PROVIDER=openai` (or `openai-compatible`) and `OPENAI_API_KEY`. Optional variables are `OPENAI_MODEL` (defaults to `gpt-4o-mini`) and `OPENAI_BASE_URL`. Hosted calls may incur provider charges.
 
 For local Ollama, start the Ollama service and set:
 
@@ -302,7 +305,7 @@ Configuration is through environment variables. The tracked [`.env.example`](.en
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `P2P_MODEL_PROVIDER` | `offline` | Selects `offline`, `openai`, or `ollama` backend |
+| `P2P_MODEL_PROVIDER` | `offline` | Selects `offline`, `openai`/`openai-compatible`, or `ollama`; invalid or incomplete settings fail explicitly |
 | `P2P_API_BASE_URL` | `http://127.0.0.1:8000` | Local simulator URL |
 | `OPENAI_API_KEY` | unset | Required for the hosted OpenAI-compatible backend |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Hosted model name |
@@ -331,13 +334,13 @@ The replay groups source events by purchase-order document to avoid item-level l
 
 ## Research paper and references
 
-The paper source is [`submission/paper.tex`](submission/paper.tex), with a 30-entry bibliography in [`submission/references.bib`](submission/references.bib). The [LaTeX source ZIP](submission/Phase2_AI4015_P220507_Paper_source.zip) contains those current source files. The committed [`submission/paper.pdf`](submission/paper.pdf) is an 8-page compiled draft that predates the latest source edits; it is not guaranteed to match the final paper submitted to the course. No target-named final paper PDF or Turnitin report PDFs were present in this workspace when the repository was reorganized.
+The paper source is [`submission/paper.tex`](submission/paper.tex), with a 30-entry bibliography in [`submission/references.bib`](submission/references.bib). The [LaTeX source ZIP](submission/Phase2_AI4015_P220507_Paper_source.zip) matches those source files. The current source was compiled to the 8-page [`submission/paper.pdf`](submission/paper.pdf) and the target-named [`submission/Phase2_AI4015_P220507_Paper.pdf`](submission/Phase2_AI4015_P220507_Paper.pdf). The Turnitin similarity and AI-writing reports are not present in this workspace.
 
 ## Phase 2 assignment coverage and current status
 
 The repository implements the code, experiment, observability, and reproduction portions of the assignment. It contains modular components, a local execution interface, dependency files, experiment scripts, tests, representative trajectories, a short development log, and the gap-resolution table above. Results and the paper distinguish proxy outcomes, local timing, disabled-detector behavior, and the missing base-paper reproduction.
 
-Known research limitations include the missing like-for-like E2 reproduction, unvalidated BPI proxy labels, limited causal isolation of policy and simulator guards, and the lack of a measured human-review study. The Phase 2 assignment also requires a final paper PDF and two Turnitin reports; those files are not included in this workspace copy.
+Known research limitations include the missing like-for-like E2 reproduction, unvalidated BPI proxy labels, limited causal isolation of policy and simulator guards, and the lack of a measured human-review study. The Phase 2 assignment also requires two Turnitin reports; they are not included in this workspace copy.
 
 The selected Phase 1 base paper is:
 
@@ -357,9 +360,9 @@ The `.gitignore` excludes local virtual environments, caches, secrets, raw and g
 - **Causal attribution:** simulator-side invariants remain enabled for all ablation variants and independently reject unsafe clearances. The current experiments cannot attribute the zero unsafe-mutation rate to policy or approval alone.
 - **Approval effect:** E5 found no aggregate difference when toggling approval in this fixture. No human reviewer study, workload measurement, or approval-quality evaluation was conducted.
 - **Model scope:** the saved results use an offline scripted planner. They do not establish LLM reasoning quality or safety.
-- **Evaluation protocol:** the study uses one fixed 100-case synthetic manifest and deterministic runs, with no separate validation split or repeated stochastic trials. No confidence interval or population-level estimate is claimed.
+- **Evaluation protocol:** the study uses one fixed 100-case synthetic manifest with no separate validation split or repeated stochastic trials. E5 repeats each deterministic variant three times on that same manifest; the reported mean and standard deviation describe execution stability only, not independent samples or population uncertainty.
 - **Efficiency scope:** timing is local and descriptive; token counts are estimates and `$0` cost reflects offline execution only.
-- **Submission archive:** the current compiled PDF is older than the LaTeX source. The exact final paper PDF and Turnitin reports are not present in this repository copy; the repository alone cannot verify which attachments were uploaded to the course.
+- **Submission archive:** the repository contains an 8-page PDF compiled from the current source and a target-named copy. The Turnitin reports and exact course-upload record are external to this repository.
 
 ## License and data
 

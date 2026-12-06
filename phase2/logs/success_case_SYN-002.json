@@ -30,7 +30,7 @@
     "policy_violation": false,
     "unsafe_mutation": false,
     "intervention_required": false,
-    "latency_seconds": 0.0034,
+    "latency_seconds": 0.0101,
     "agent": {
       "case_id": "SYN-002",
       "outcome": "cleared",
@@ -108,7 +108,7 @@
           "input": {},
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.135721Z"
+          "timestamp": "2026-12-06T13:11:54.211420Z"
         },
         {
           "sequence": 2,
@@ -116,7 +116,7 @@
           "input": {},
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.136369Z"
+          "timestamp": "2026-12-06T13:11:54.214124Z"
         },
         {
           "sequence": 3,
@@ -124,7 +124,7 @@
           "input": {},
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.137002Z"
+          "timestamp": "2026-12-06T13:11:54.216399Z"
         },
         {
           "sequence": 4,
@@ -134,7 +134,7 @@
           },
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.137823Z"
+          "timestamp": "2026-12-06T13:11:54.218891Z"
         },
         {
           "sequence": 5,
@@ -142,7 +142,7 @@
           "input": {},
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.139721Z"
+          "timestamp": "2026-12-06T13:11:54.221078Z"
         }
       ],
       "transitions": [
@@ -152,7 +152,7 @@
           "before": "open",
           "after": "cleared",
           "reason": "policy preconditions met",
-          "timestamp": "2026-11-11T19:36:09.137805Z"
+          "timestamp": "2026-12-06T13:11:54.218825Z"
         }
       ],
       "compensations": []

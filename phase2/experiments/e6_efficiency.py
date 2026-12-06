@@ -28,6 +28,15 @@ if __name__ == "__main__":
             "the measured ablation metrics are required."
         )
     ablation_runs = json.loads(ablation_path.read_text(encoding="utf-8"))
+    repeated_ablation_path = RESULTS / "E5_ablation_repeated.json"
+    if not repeated_ablation_path.exists():
+        raise FileNotFoundError(
+            "Run experiments/e5_ablation.py before e6_efficiency.py; "
+            "the repeated ablation summary is required."
+        )
+    repeated_ablation = json.loads(
+        repeated_ablation_path.read_text(encoding="utf-8")
+    )
     metrics = (
         "case_count",
         "exact_match_rate",
@@ -69,9 +78,16 @@ if __name__ == "__main__":
             variant: {key: values[key] for key in metrics}
             for variant, values in ablation_runs.items()
         },
+        "ablation_repeated_metrics": {
+            variant: values["mean_stddev"]
+            for variant, values in repeated_ablation["variants"].items()
+        },
+        "ablation_repetitions": repeated_ablation["repetitions"],
         "interpretation_note": (
             "Offline deterministic runs report zero provider cost; this is not "
-            "a hosted-model cost estimate. Latency is local simulator wall time."
+            "a hosted-model cost estimate. Latency is local simulator wall time. "
+            "Repeated-run standard deviations are descriptive and share the same "
+            "fixed evaluation manifest."
         ),
     }
     output_path = RESULTS / "E6_efficiency.json"

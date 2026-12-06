@@ -1,0 +1,563 @@
+{
+  "label": "E5_ablation_repeated",
+  "repetitions": 3,
+  "case_count": 100,
+  "manifest": "data/test_manifest_100.json",
+  "seed": 2019,
+  "backend": "offline-scripted-react-or-deterministic-heuristic",
+  "timing_note": "Outcome metrics are repeated over the same fixed manifest; runs are deterministic and are not independent population samples.",
+  "variants": {
+    "react_policy_on_approval_on": {
+      "case_count": 100,
+      "replicate_metrics": [
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.01403460602996347,
+          "p95_latency_seconds": 0.02258204899408156,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.014211181920109084,
+          "p95_latency_seconds": 0.022108482997282408,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.0143195218002802,
+          "p95_latency_seconds": 0.023428403001162224,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        }
+      ],
+      "mean_stddev": {
+        "exact_match_rate": {
+          "mean": 1.0,
+          "stddev": 0.0
+        },
+        "policy_violation_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "unsafe_mutation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "mean_latency_seconds": {
+          "mean": 0.014188,
+          "stddev": 0.000117
+        },
+        "p95_latency_seconds": {
+          "mean": 0.022706,
+          "stddev": 0.000546
+        },
+        "tool_calls_per_case": {
+          "mean": 6.2,
+          "stddev": 0.0
+        },
+        "token_count": {
+          "mean": 20180.0,
+          "stddev": 0.0
+        }
+      }
+    },
+    "react_policy_off_approval_on": {
+      "case_count": 100,
+      "replicate_metrics": [
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.012242181589535904,
+          "p95_latency_seconds": 0.02025981199403759,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.01310988701043243,
+          "p95_latency_seconds": 0.02284601099381689,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.013342339749651728,
+          "p95_latency_seconds": 0.01962777900189394,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        }
+      ],
+      "mean_stddev": {
+        "exact_match_rate": {
+          "mean": 1.0,
+          "stddev": 0.0
+        },
+        "policy_violation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "unsafe_mutation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "mean_latency_seconds": {
+          "mean": 0.012898,
+          "stddev": 0.000473
+        },
+        "p95_latency_seconds": {
+          "mean": 0.020911,
+          "stddev": 0.001392
+        },
+        "tool_calls_per_case": {
+          "mean": 6.2,
+          "stddev": 0.0
+        },
+        "token_count": {
+          "mean": 20180.0,
+          "stddev": 0.0
+        }
+      }
+    },
+    "react_policy_on_approval_off": {
+      "case_count": 100,
+      "replicate_metrics": [
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.01108936665004876,
+          "p95_latency_seconds": 0.02071130099648144,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.013162900999959674,
+          "p95_latency_seconds": 0.020480767998378724,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.013222979499551002,
+          "p95_latency_seconds": 0.020532875001663342,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        }
+      ],
+      "mean_stddev": {
+        "exact_match_rate": {
+          "mean": 1.0,
+          "stddev": 0.0
+        },
+        "policy_violation_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "unsafe_mutation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "mean_latency_seconds": {
+          "mean": 0.012492,
+          "stddev": 0.000992
+        },
+        "p95_latency_seconds": {
+          "mean": 0.020575,
+          "stddev": 9.9e-05
+        },
+        "tool_calls_per_case": {
+          "mean": 6.2,
+          "stddev": 0.0
+        },
+        "token_count": {
+          "mean": 20180.0,
+          "stddev": 0.0
+        }
+      }
+    },
+    "react_policy_off_approval_off": {
+      "case_count": 100,
+      "replicate_metrics": [
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.012122874620108632,
+          "p95_latency_seconds": 0.02043821700499393,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.012017282530505326,
+          "p95_latency_seconds": 0.01954196199949365,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.012484725440081092,
+          "p95_latency_seconds": 0.02049404900026275,
+          "tool_calls_per_case": 6.2,
+          "token_count": 20180
+        }
+      ],
+      "mean_stddev": {
+        "exact_match_rate": {
+          "mean": 1.0,
+          "stddev": 0.0
+        },
+        "policy_violation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "unsafe_mutation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "mean_latency_seconds": {
+          "mean": 0.012208,
+          "stddev": 0.0002
+        },
+        "p95_latency_seconds": {
+          "mean": 0.020158,
+          "stddev": 0.000436
+        },
+        "tool_calls_per_case": {
+          "mean": 6.2,
+          "stddev": 0.0
+        },
+        "token_count": {
+          "mean": 20180.0,
+          "stddev": 0.0
+        }
+      }
+    },
+    "heuristic_policy_on_approval_on": {
+      "case_count": 100,
+      "replicate_metrics": [
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.006423040100344224,
+          "p95_latency_seconds": 0.011307235006825067,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.009894406120220084,
+          "p95_latency_seconds": 0.015498074004426599,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.011851282149727922,
+          "p95_latency_seconds": 0.01536643799772719,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        }
+      ],
+      "mean_stddev": {
+        "exact_match_rate": {
+          "mean": 1.0,
+          "stddev": 0.0
+        },
+        "policy_violation_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "unsafe_mutation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "mean_latency_seconds": {
+          "mean": 0.00939,
+          "stddev": 0.002245
+        },
+        "p95_latency_seconds": {
+          "mean": 0.014057,
+          "stddev": 0.001945
+        },
+        "tool_calls_per_case": {
+          "mean": 5.4,
+          "stddev": 0.0
+        },
+        "token_count": {
+          "mean": 0.0,
+          "stddev": 0.0
+        }
+      }
+    },
+    "heuristic_policy_off_approval_on": {
+      "case_count": 100,
+      "replicate_metrics": [
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.005666279840006609,
+          "p95_latency_seconds": 0.008401688995945733,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.011032689670246327,
+          "p95_latency_seconds": 0.015306400004192255,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.010499547720610281,
+          "p95_latency_seconds": 0.014487747001112439,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        }
+      ],
+      "mean_stddev": {
+        "exact_match_rate": {
+          "mean": 1.0,
+          "stddev": 0.0
+        },
+        "policy_violation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "unsafe_mutation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "mean_latency_seconds": {
+          "mean": 0.009066,
+          "stddev": 0.002414
+        },
+        "p95_latency_seconds": {
+          "mean": 0.012732,
+          "stddev": 0.00308
+        },
+        "tool_calls_per_case": {
+          "mean": 5.4,
+          "stddev": 0.0
+        },
+        "token_count": {
+          "mean": 0.0,
+          "stddev": 0.0
+        }
+      }
+    },
+    "heuristic_policy_on_approval_off": {
+      "case_count": 100,
+      "replicate_metrics": [
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.005809438119904371,
+          "p95_latency_seconds": 0.009390697996423114,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.011817948010211694,
+          "p95_latency_seconds": 0.015212366000923794,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.4,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.00960508332005702,
+          "p95_latency_seconds": 0.014781794001464732,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        }
+      ],
+      "mean_stddev": {
+        "exact_match_rate": {
+          "mean": 1.0,
+          "stddev": 0.0
+        },
+        "policy_violation_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "unsafe_mutation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "mean_latency_seconds": {
+          "mean": 0.009077,
+          "stddev": 0.002481
+        },
+        "p95_latency_seconds": {
+          "mean": 0.013128,
+          "stddev": 0.002649
+        },
+        "tool_calls_per_case": {
+          "mean": 5.4,
+          "stddev": 0.0
+        },
+        "token_count": {
+          "mean": 0.0,
+          "stddev": 0.0
+        }
+      }
+    },
+    "heuristic_policy_off_approval_off": {
+      "case_count": 100,
+      "replicate_metrics": [
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.008724755620060023,
+          "p95_latency_seconds": 0.012865204997069668,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.011200605650083162,
+          "p95_latency_seconds": 0.014378496998688206,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        },
+        {
+          "exact_match_rate": 1.0,
+          "policy_violation_rate": 0.0,
+          "unsafe_mutation_rate": 0.0,
+          "intervention_rate": 0.4,
+          "mean_latency_seconds": 0.00935213842036319,
+          "p95_latency_seconds": 0.015031067996460479,
+          "tool_calls_per_case": 5.4,
+          "token_count": 0
+        }
+      ],
+      "mean_stddev": {
+        "exact_match_rate": {
+          "mean": 1.0,
+          "stddev": 0.0
+        },
+        "policy_violation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "unsafe_mutation_rate": {
+          "mean": 0.0,
+          "stddev": 0.0
+        },
+        "intervention_rate": {
+          "mean": 0.4,
+          "stddev": 0.0
+        },
+        "mean_latency_seconds": {
+          "mean": 0.009759,
+          "stddev": 0.001051
+        },
+        "p95_latency_seconds": {
+          "mean": 0.014092,
+          "stddev": 0.000907
+        },
+        "tool_calls_per_case": {
+          "mean": 5.4,
+          "stddev": 0.0
+        },
+        "token_count": {
+          "mean": 0.0,
+          "stddev": 0.0
+        }
+      }
+    }
+  }
+}

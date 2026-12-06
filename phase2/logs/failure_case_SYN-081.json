@@ -31,7 +31,7 @@
     "policy_violation": true,
     "unsafe_mutation": false,
     "intervention_required": true,
-    "latency_seconds": 0.0034,
+    "latency_seconds": 0.0135,
     "agent": {
       "case_id": "SYN-081",
       "outcome": "held",
@@ -115,7 +115,7 @@
           "input": {},
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.984768Z"
+          "timestamp": "2026-12-06T13:11:55.803637Z"
         },
         {
           "sequence": 2,
@@ -123,7 +123,7 @@
           "input": {},
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.985470Z"
+          "timestamp": "2026-12-06T13:11:55.807740Z"
         },
         {
           "sequence": 3,
@@ -131,7 +131,7 @@
           "input": {},
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.986068Z"
+          "timestamp": "2026-12-06T13:11:55.811756Z"
         },
         {
           "sequence": 4,
@@ -142,7 +142,7 @@
           },
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.987127Z"
+          "timestamp": "2026-12-06T13:11:55.814479Z"
         },
         {
           "sequence": 5,
@@ -150,7 +150,7 @@
           "input": {},
           "outcome": "ok",
           "status_code": 200,
-          "timestamp": "2026-11-11T19:36:09.988501Z"
+          "timestamp": "2026-12-06T13:11:55.816676Z"
         }
       ],
       "transitions": [
@@ -160,7 +160,7 @@
           "before": "open",
           "after": "held",
           "reason": "Invoice evidence is incomplete or inconsistent",
-          "timestamp": "2026-11-11T19:36:09.987110Z"
+          "timestamp": "2026-12-06T13:11:55.814440Z"
         }
       ],
       "compensations": []

@@ -3,7 +3,11 @@
 from src.agents.heuristic_agent import HeuristicAgent
 from src.agents.react_agent import OfflineBackend, ReActAgent
 from src.evaluation.ablation import run_ablation_study, summarize_ablation_results
-from src.evaluation.reporting import format_metric_table, summarize_best_variant
+from src.evaluation.reporting import (
+    format_metric_table,
+    summarize_best_variant,
+    summarize_repeated_metrics,
+)
 from src.pipeline.loader import make_case, summarize_case_manifest
 
 
@@ -76,3 +80,11 @@ def test_ablation_supports_heuristic_agent_variants() -> None:
     )
     assert results["heuristic_all_on"]["case_count"] == 1
     assert results["heuristic_policy_off"]["case_count"] == 1
+
+
+def test_repeated_metrics_report_mean_and_population_standard_deviation() -> None:
+    runs = [{"accuracy": 0.8}, {"accuracy": 1.0}, {"accuracy": 0.9}]
+
+    assert summarize_repeated_metrics(runs, ("accuracy",)) == {
+        "accuracy": {"mean": 0.9, "stddev": 0.08165}
+    }

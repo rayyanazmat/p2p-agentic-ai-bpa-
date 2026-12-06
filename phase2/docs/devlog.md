@@ -36,6 +36,24 @@ Approval scoring and policy/compensation checks had access to the manifest's exp
 
 The fixed-fixture exact-match, risk-alert, unsafe-mutation, and intervention rates remained unchanged. E5 still showed no aggregate effect from the approval toggle. Local timing measurements varied between runs and are reported as descriptive figures only. The base-paper method remains unreproduced because its Declare-translation task differs from P2P transaction execution.
 
+## 2026-12-06 — Fail-fast provider selection and repeated ablation
+
+### Observation
+
+An explicitly selected OpenAI provider without an API key, or an unknown provider name, silently selected the offline scripted planner. That could make a configured-model run appear successful while actually evaluating a different backend. E5 also reported only one execution per ablation condition.
+
+### Changes
+
+- Made the offline planner require the explicit `P2P_MODEL_PROVIDER=offline` selection.
+- Made missing OpenAI credentials and unsupported provider names raise clear errors; retained the existing Ollama configuration path.
+- Added regression tests for explicit offline selection and both invalid configurations.
+- Repeated all eight E5 policy/approval/agent variants three times on the same frozen 100-case manifest, and saved mean and population-standard-deviation metrics.
+- Refreshed E1–E6 outputs and updated the result summary and paper source. The repeated trials are deterministic execution checks, not independent samples or stochastic LLM trials.
+
+### Effect
+
+All repeated E5 outcome metrics were identical across runs: exact match 1.00, unsafe mutation 0.00, and intervention 0.40. The policy alert rate remained 0.40 when enabled and 0.00 when disabled; approval toggling still had no aggregate effect. Runtime measurements varied slightly; their reported SDs describe only local timing variability on the same fixture.
+
 ## Current evidence limits
 
 - The saved experiment runs use a deterministic offline planner, not a hosted LLM evaluation.
