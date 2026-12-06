@@ -18,6 +18,12 @@ Regenerated on 2026-12-06 from the fixed 100-case synthetic manifest (`seed=2019
 
 The independently generated split manifest has 200 train, 40 validation, and 80 test cases with disjoint case and PO identifiers, stratified over eight scenario types. The original controllers were developed against the earlier fixture; the new train and validation splits have not been used for training or tuning. On the new 80-case synthetic test split, both offline ReAct and heuristic controllers achieved 1.00 exact match, 0.625 policy-alert and intervention rates, and 0.00 unsafe-mutation rate. Full test trajectories, split counts, and manifest hash are in `results/synthetic_split_test.json`. These cases reuse the original generator's scenario families and do not establish real-world or out-of-distribution generalization. The split test is separate from the historical E1–E6 runs.
 
+## Separate observed BPI event forecast
+
+An additional event-log task predicts whether a `Clear Invoice` event is recorded within 30 days after the first `Record Invoice Receipt` on the same PO-item trace. Only event occurrences strictly before the receipt are features; a missing future event is not a hold, rejection, or safety label. Purchasing documents are hash-assigned to disjoint train, validation, and test sets; the model and baseline are fit on train only.
+
+There are 140,848 train, 30,313 validation, and 30,658 test traces. On the test split, the train-prevalence baseline achieved accuracy 0.6648 and sensitivity 0; the prefix-history buckets achieved accuracy 0.6668 and sensitivity 0.0241 (248 of 10,277 observed positives). This is a separate forecasting benchmark, not a test of the agent's invoice decisions or a repair of historical E4. It does not establish cross-organization generalization. See `results/bpi_observed_event_forecast.json` for the raw-log hash, split fingerprints, exclusions, and confusion matrices.
+
 ## E5: 100-case one-factor ablation, three repetitions
 
 All entries use the same fixed synthetic manifest and offline deterministic ReAct or heuristic agent. The factorial design switches policy and approval independently, rather than removing both together.

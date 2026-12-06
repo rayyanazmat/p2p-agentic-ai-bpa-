@@ -60,6 +60,10 @@ The historical BPI replay sets `invoice_verified` from the eventual clearance ev
 
 Added a new, stratified, disjoint synthetic 200/40/80 train/validation/test fixture and froze it before evaluating the already-developed offline controllers. Both controllers matched 80/80 synthetic test labels, with risk-alert/intervention rates of 0.625 and unsafe-mutation rate 0.00. The splits vary generated case values but share the existing scenario templates; the result does not establish real-world generalization. E1–E6 remain the historical runs.
 
+## 2026-12-06 — Observed BPI event forecast
+
+Added a separate trace-level 30-day clearance-event forecast using the original XES event timestamps and only events before invoice receipt as features. All PO items from the same purchasing document use one hash-assigned split; train-only fitting yields 140,848 train, 30,313 validation, and 30,658 test traces. The test baseline accuracy is 0.6648; the prefix-history model reaches 0.6668 but detects only 248 of 10,277 observed positives. This is a descriptive event forecast, not an evaluation of agentic invoice-safety decisions, a replacement for historical E4, or evidence of cross-organization transfer. Absence of a future event does not imply a hold or rejection.
+
 ## Current evidence limits
 
 - The saved experiment runs use a deterministic offline planner, not a hosted LLM evaluation.

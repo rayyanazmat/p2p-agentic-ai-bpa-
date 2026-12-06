@@ -1,0 +1,131 @@
+{
+  "task": "trace-level observed Clear Invoice event within 30 days after first Record Invoice Receipt",
+  "source": "BPI Challenge 2019, doi:10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1",
+  "source_sha256": "af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7",
+  "anchor_window_utc": "[2018-01-01, 2019-01-01)",
+  "eligibility": "Trace has a purchasing document, valid timestamps, a 2018 first invoice receipt, and no Clear Invoice event at or before that receipt.",
+  "label": "1 if the trace records Clear Invoice strictly after the receipt and at most 30 days later; 0 if no such event is recorded. Zero does not mean rejected, held, or unsafe.",
+  "feature_cutoff": "Only events strictly earlier than the first invoice receipt.",
+  "prefix_features": [
+    "Record Goods Receipt",
+    "Record Service Entry Sheet",
+    "Set Payment Block"
+  ],
+  "split": "SHA-256 of bpi-event-v1:<purchasing document>; 70/15/15 hash buckets",
+  "model": "Predeclared binary-history buckets with Laplace smoothing, fit on train only; unseen buckets receive probability 0.5. Threshold 0.5; constant train-prevalence baseline.",
+  "exclusion_counts": {
+    "clear_at_or_before_invoice": 24,
+    "included": 201819,
+    "invoice_outside_2018": 9536,
+    "no_invoice_receipt": 40355
+  },
+  "train_bucket_counts": {
+    "000": 11908,
+    "100": 127065,
+    "110": 1875
+  },
+  "train_bucket_probabilities": {
+    "000": 0.2711167086481948,
+    "100": 0.33809722429899186,
+    "110": 0.62226957911561
+  },
+  "results": {
+    "train": {
+      "documents": 40771,
+      "membership_sha256": "f9e5f87a181a39f682118de6d27e5ffa917be13a3e3d2e4e3234e7b85a2eb98a",
+      "constant_baseline": {
+        "cases": 140848,
+        "observed_clear_within_30_days": 47355,
+        "no_clear_event_observed_within_30_days": 93493,
+        "tp": 0,
+        "tn": 93493,
+        "fp": 0,
+        "fn": 47355,
+        "accuracy": 0.6637864932409406,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "brier_score": 0.2231739846376977,
+        "log_loss": 0.6384919144539579
+      },
+      "prefix_history_buckets": {
+        "cases": 140848,
+        "observed_clear_within_30_days": 47355,
+        "no_clear_event_observed_within_30_days": 93493,
+        "tp": 1167,
+        "tn": 92785,
+        "fp": 708,
+        "fn": 46188,
+        "accuracy": 0.6670453254572305,
+        "sensitivity": 0.024643649033892937,
+        "specificity": 0.9924272405420727,
+        "brier_score": 0.22172179460408592,
+        "log_loss": 0.6353845088472206
+      }
+    },
+    "validation": {
+      "documents": 8779,
+      "membership_sha256": "5452525000bf857c867bf1432cb3f37252dd0f24a07ad14e4b2b7d766b9d0316",
+      "constant_baseline": {
+        "cases": 30313,
+        "observed_clear_within_30_days": 10455,
+        "no_clear_event_observed_within_30_days": 19858,
+        "tp": 0,
+        "tn": 19858,
+        "fp": 0,
+        "fn": 10455,
+        "accuracy": 0.6550984726025137,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "brier_score": 0.2260199050930241,
+        "log_loss": 0.6444015385470301
+      },
+      "prefix_history_buckets": {
+        "cases": 30313,
+        "observed_clear_within_30_days": 10455,
+        "no_clear_event_observed_within_30_days": 19858,
+        "tp": 235,
+        "tn": 19686,
+        "fp": 172,
+        "fn": 10220,
+        "accuracy": 0.6571767888364728,
+        "sensitivity": 0.022477283596365374,
+        "specificity": 0.9913385033739551,
+        "brier_score": 0.22551701960417256,
+        "log_loss": 0.6434426105885138
+      }
+    },
+    "test": {
+      "documents": 8757,
+      "membership_sha256": "ee85079e7946d4f86219c175101c5f9c92d0816302e97c60d719f86c7578574d",
+      "constant_baseline": {
+        "cases": 30658,
+        "observed_clear_within_30_days": 10277,
+        "no_clear_event_observed_within_30_days": 20381,
+        "tp": 0,
+        "tn": 20381,
+        "fp": 0,
+        "fn": 10277,
+        "accuracy": 0.6647857003066084,
+        "sensitivity": 0.0,
+        "specificity": 1.0,
+        "brier_score": 0.22284667604218422,
+        "log_loss": 0.6378122500754452
+      },
+      "prefix_history_buckets": {
+        "cases": 30658,
+        "observed_clear_within_30_days": 10277,
+        "no_clear_event_observed_within_30_days": 20381,
+        "tp": 248,
+        "tn": 20194,
+        "fp": 187,
+        "fn": 10029,
+        "accuracy": 0.6667753930458608,
+        "sensitivity": 0.024131555901527685,
+        "specificity": 0.9908247877925519,
+        "brier_score": 0.22163136426967087,
+        "log_loss": 0.6351558887946167
+      }
+    }
+  },
+  "limitations": "This is event-log forecasting at the purchase-order-item trace level, not the agent's clearance/hold decision, invoice safety, or a base-paper comparison. A missing event is only absence in this log within the window; incomplete logging, case truncation, timestamp ties, and multiple invoices per trace can affect interpretation. The log is from one organization; grouped splits do not establish cross-organization transfer."
+}

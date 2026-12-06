@@ -12,6 +12,12 @@ from src.pipeline.loader import (
     load_manifest,
 )
 from src.pipeline.synthetic_splits import SPLIT_COUNTS, STRATA, build_splits
+from src.pipeline.bpi_event_prediction import (
+    document_split,
+    extract_example,
+    fit_probabilities,
+    score,
+)
 
 
 def test_manifest_has_100_unique_marked_synthetic_cases(tmp_path) -> None:
@@ -98,4 +104,65 @@ def test_frozen_split_manifest_rejects_replacement(monkeypatch, tmp_path) -> Non
     with pytest.raises(RuntimeError, match="differs from generator"):
         synthetic_split_evaluation.freeze_manifest()
     assert manifest.read_text(encoding="utf-8") == "{}"
+
+
+def test_observed_event_target_uses_only_pre_anchor_features() -> None:
+    def event(name: str, day: int) -> dict[str, str]:
+        return {
+            "concept:name": name,
+            "time:timestamp": f"2018-01-{day:02d}T12:00:00Z",
+        }
+
+    trace = {
+        "case_id": "case-1",
+        "attributes": {"Purchasing Document": "po-1"},
+        "events": [
+            event("Record Goods Receipt", 1),
+            event("Record Invoice Receipt", 2),
+            event("Record Service Entry Sheet", 3),
+            event("Clear Invoice", 20),
+        ],
+    }
+    example, reason = extract_example(trace)
+    assert reason == "included"
+    assert example is not None
+    assert example.features == (True, False, False)
+    assert example.cleared_within_30_days
+    assert document_split(example.document) == document_split("po-1")
+
+    trace["events"][-1] = {
+        "concept:name": "Clear Invoice",
+        "time:timestamp": "2018-02-01T12:00:00Z",
+    }
+    example, _ = extract_example(trace)
+    assert example is not None and example.cleared_within_30_days
+    trace["events"][-1] = {
+        "concept:name": "Clear Invoice",
+        "time:timestamp": "2018-02-01T12:00:01Z",
+    }
+    example, _ = extract_example(trace)
+    assert example is not None and not example.cleared_within_30_days
+    trace["events"][-1] = event("Clear Invoice", 2)
+    assert extract_example(trace) == (None, "clear_at_or_before_invoice")
+
+
+def test_observed_event_scoring_uses_training_only_and_handles_empty_class() -> None:
+    trace = {
+        "case_id": "case-1",
+        "attributes": {"Purchasing Document": "po-1"},
+        "events": [
+            {"concept:name": "Record Invoice Receipt", "time:timestamp": "2018-01-02T00:00:00Z"},
+            {"concept:name": "Clear Invoice", "time:timestamp": "2018-01-03T00:00:00Z"},
+        ],
+    }
+    example, _ = extract_example(trace)
+    assert example is not None
+    baseline, buckets = fit_probabilities([example])
+    assert baseline == buckets[example.features] == 2 / 3
+    metrics = score([example], [baseline])
+    assert metrics["tp"] == 1
+    assert metrics["sensitivity"] == 1
+    assert metrics["specificity"] is None
+    with pytest.raises(ValueError, match="training split is empty"):
+        fit_probabilities([])
 

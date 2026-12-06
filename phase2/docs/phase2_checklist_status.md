@@ -7,7 +7,7 @@ Reviewed against the Phase 2 assignment checklist on 2026-12-06. “Present” m
 | Address all Phase 1 supervisor feedback | Partially evidenced | The README records changes since Phase 1, but no supervisor feedback or response record is included. |
 | Complete end-to-end agentic system with logged trajectories | Present, with scope limits | The CLI, simulator, controllers, and representative traces are included. Reported experiments use a deterministic offline planner, not a hosted LLM. |
 | Identifiable component for each research gap | Partial | Policy checks, trace-derived replay, and broader evaluation are implemented. The base-paper method is not implemented, and the measured contribution of controls is limited. |
-| E1–E6 with fixed splits and no test tuning | Partial | E1–E6 use the original fixed 100-case manifests. A separate new synthetic 200/40/80 train/validation/test split has been frozen and evaluated; existing controllers were developed on the original fixture and no new split was used for training. No stochastic model evaluation was run. |
+| E1–E6 with fixed splits and no test tuning | Partial | E1–E6 use the original fixed 100-case manifests. Separate synthetic 200/40/80 splits test existing controllers, while a distinct observed-BPI-event forecast uses document-grouped train/validation/test splits and train-only fitting. Neither is an LLM or independent invoice-decision evaluation. |
 | Same-data, same-metric comparison with the base paper | Not met | E2 is a heuristic P2P comparator, not a reproduction of the selected Declare-translation method. |
 | Ablation and failure analysis with representative cases | Partial | E5 contains eight policy/approval/agent variants, each run three times; outcome means and SDs are saved in `results/E5_ablation_repeated.json`. Representative traces are saved. E3 had zero terminal mismatches; the saved risk examples are not terminal failures. The historical BPI replay leaks the outcome into reconstructed inputs and is not a valid transfer test. |
 | Gap-resolution table in README and paper | Present | Both documents include the table and explicitly report partial results and limitations. |
@@ -29,6 +29,7 @@ Reviewed against the Phase 2 assignment checklist on 2026-12-06. “Present” m
 
 - Like-for-like base-paper comparison.
 - Independent transaction-level data and labels for a leakage-free external evaluation; historical BPI E4 cannot provide one.
+- The new BPI event forecast predicts recorded event occurrence, not agentic clearance/hold decisions.
 - Supervisor-feedback evidence and group review record.
 - Turnitin reports are not archived here; user reports instructor-approved AI assistance and timely submission.
 - A GitHub `phase2-final` release/tag pointing at the evaluated final state. The existing local tag is stale and there is no corresponding GitHub release.

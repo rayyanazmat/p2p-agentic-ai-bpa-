@@ -17,6 +17,7 @@ Run the commands below from this `phase2/` directory.
 | Controllers | Structured ReAct-style planner and deterministic heuristic workflow |
 | Primary benchmark | Fixed 100-case synthetic manifest, seed 2019 |
 | BPI replay | 100 BPI-derived cases; input construction leaks the outcome, so E4 cannot measure transfer |
+| Observed BPI event forecast | Separate, leakage-controlled event-log task using document-grouped train/validation/test splits; not an agent or invoice-safety evaluation |
 | Main experiments | E1 baseline, E2 domain comparator, E3 proposed configuration, E4 historical replay, E5 factorial ablation, E6 efficiency and reliability |
 | Additional synthetic splits | 200 train, 40 validation, 80 test cases across eight synthetic scenario strata |
 | Default model backend | Offline deterministic planner; this is not an LLM evaluation |
@@ -162,6 +163,14 @@ On the 80-case test split, the offline ReAct and heuristic controllers each obta
 
 Dataset record: [BPI Challenge 2019, 4TU.ResearchData](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1), CC BY 4.0. Obtain the dataset from its source and comply with its license and terms.
 
+### Observed BPI event forecast
+
+The separate [`experiments/bpi_observed_events.py`](experiments/bpi_observed_events.py) evaluates an observable process-log outcome instead of inventing an invoice hold/clear label. For eligible purchase-order-item traces, the anchor is the first `Record Invoice Receipt` in 2018. The target is whether `Clear Invoice` is recorded strictly after that anchor and within 30 days. A negative means only that no such event was recorded in the window, **not** that an invoice was held, rejected, or unsafe. Traces with a clearance at or before the anchor are excluded; multiple invoices on one trace are not individually linked.
+
+The fixed features are whether each of three named events occurred strictly before the anchor. Purchasing documents are assigned by hash to disjoint train, validation, and test groups; bucket probabilities and the constant-prevalence baseline are fit on train only, with threshold 0.5. The validation and test groups were not used to fit the probabilities. The raw XES file is not tracked; the saved [results](results/bpi_observed_event_forecast.json) contain its SHA-256, split membership hashes, exclusions, confusion counts, and metrics.
+
+The test set contains **30,658 traces from 8,757 purchasing documents**. The constant baseline achieved accuracy 0.6648; the prefix-history model achieved 0.6668, but detected only 248 of 10,277 recorded positive events (sensitivity 0.0241). This small descriptive difference is not a significance or superiority claim. The task tests event forecasting, **not** the agent's clearance/hold decision, the selected base-paper method, or invoice-level safety. Incomplete logging and the single-organization source limit generalization.
+
 ## Experimental design
 
 All saved runs use fixed manifests, a deterministic local simulator, and the offline scripted backend. These results are repeatable workflow measurements; they are not measurements of a hosted LLM's reasoning. The E1–E6 scripts save reproducible JSON output in `results/`.
@@ -282,6 +291,14 @@ python experiments/synthetic_split_evaluation.py --evaluate
 
 `--freeze` refuses to overwrite a differing manifest. `--evaluate` starts its own isolated local simulator and overwrites `results/synthetic_split_test.json`; timing varies between runs.
 
+With the optional raw BPI XES installed as described below, reproduce the separate observed-event forecast:
+
+```bash
+python experiments/bpi_observed_events.py
+```
+
+This overwrites `results/bpi_observed_event_forecast.json`. It does not repair or replace the historical outcome-contaminated E4 replay.
+
 Each experiment can also be run separately:
 
 ```bash
@@ -372,7 +389,7 @@ The `.gitignore` excludes local virtual environments, caches, secrets, raw and g
 
 - **Base-paper comparability:** E2 is not a reproduction of Fionda et al.'s Declare translation and symbolic checking. The two tasks and metrics are not like-for-like.
 - **Synthetic environment:** most outcomes come from deterministic fixtures designed around the implemented rules. The simulator is not an ERP and makes no real payments.
-- **Proxy data and outcome leakage:** BPI-derived invoice attributes and terminal labels are reconstructed, and non-consignment invoice verification depends on eventual clearance. E4 cannot establish transfer.
+- **Proxy data and outcome leakage:** BPI-derived invoice attributes and terminal labels are reconstructed, and non-consignment invoice verification depends on eventual clearance. E4 cannot establish transfer. The separate observed-event forecast avoids that construction but is not an agentic invoice-decision evaluation.
 - **Causal attribution:** simulator-side invariants remain enabled for all ablation variants and independently reject unsafe clearances. The current experiments cannot attribute the zero unsafe-mutation rate to policy or approval alone.
 - **Approval effect:** E5 found no aggregate difference when toggling approval in this fixture. No human reviewer study, workload measurement, or approval-quality evaluation was conducted.
 - **Model scope:** the saved results use an offline scripted planner. They do not establish LLM reasoning quality or safety.

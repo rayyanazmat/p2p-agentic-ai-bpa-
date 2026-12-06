@@ -31,7 +31,7 @@ Roll No.: P220507\\
 \maketitle
 
 \begin{abstract}
-Purchase-to-pay (P2P) automation is a safety-critical operational domain in which incorrect clearance can create financial, compliance, and audit risk. We study a policy-instrumented workflow in a deterministic local simulator, combining explicit risk checks, an approval controller, and server-side state-transition guards. In a 100-case synthetic evaluation, the policy-enabled ReAct configuration reached exact match 1.00, reported risk alerts for 0.40 of cases, and recorded no unsafe mutation; its intervention rate was 0.40. With policy detection disabled, exact match and intervention remained unchanged while the alert metric fell to zero because the detector was off. An eight-configuration ablation reproduced this pattern; approval toggling did not change aggregate metrics. An additional 80-case synthetic test split reached 1.00 match. The historical BPI replay leaks outcome information into inputs and is not a valid transfer test. These offline results do not establish improved real-world safety, causal benefit, or LLM reasoning performance.
+Purchase-to-pay (P2P) automation is a safety-critical operational domain in which incorrect clearance can create financial, compliance, and audit risk. We study a policy-instrumented workflow in a deterministic local simulator, combining explicit risk checks, an approval controller, and server-side state-transition guards. In a 100-case synthetic evaluation, the policy-enabled ReAct configuration reached exact match 1.00, reported risk alerts for 0.40 of cases, and recorded no unsafe mutation; its intervention rate was 0.40. With policy detection disabled, exact match and intervention remained unchanged while the alert metric fell to zero because the detector was off. An eight-configuration ablation reproduced this pattern; approval toggling did not change aggregate metrics. An additional 80-case synthetic test split reached 1.00 match. A separate observed-event forecast on BPI traces achieved 0.6668 test accuracy but 0.0241 sensitivity; it does not evaluate invoice safety. The historical BPI replay leaks outcome information and is not a valid transfer test. These offline results do not establish improved real-world safety, causal benefit, or LLM reasoning performance.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -160,15 +160,9 @@ E5 repeats each of its eight configurations three times on the same fixed 100-ca
 
 \section{Evaluation Methodology}
 
-The historical E1--E6 evaluation uses a frozen synthetic manifest of 100 cases (seed 2019); E4 uses the outcome-contaminated BPI replay. A separate generated fixture has 200 train, 40 validation, and 80 test cases, stratified across eight scenario types with disjoint case and PO identifiers. It was frozen before the additional test run. The existing controllers were developed on the original fixture; the new train and validation sets were not used for training or tuning. All splits reuse the original scenario families and are synthetic, so they do not establish real-world generalization. The repository stores JSON and trajectories. Primary reproduction commands are:
+The historical E1--E6 evaluation uses a frozen synthetic manifest of 100 cases (seed 2019); E4 uses the outcome-contaminated BPI replay. A separate generated fixture has 200 train, 40 validation, and 80 test cases, stratified across eight scenario types with disjoint case and PO identifiers. It was frozen before the additional test run. The existing controllers were developed on the original fixture; the new train and validation sets were not used for training or tuning. All splits reuse the original scenario families and are synthetic, so they do not establish real-world generalization. The repository stores JSON, trajectories, and reproduction commands.
 
-\footnotesize
-\begin{verbatim}
-python experiments/run_evaluation.py
-python main.py --ablation-study \
-  --cases 100
-\end{verbatim}
-\normalsize
+Separately, an observed BPI event-forecast task predicts whether a \textit{Clear Invoice} event is recorded within 30 days after the first invoice-receipt event on a PO-item trace. Features are three event-presence indicators strictly before receipt; prior or simultaneous clearances are excluded. Absence of a future recorded event is not a hold, rejection, or safety label. Purchasing documents are hash-assigned to disjoint train, validation, and test splits. A constant-prevalence baseline and fixed Laplace-smoothed prefix-history buckets are fitted on train only, with threshold 0.5. This forecast does not evaluate the agent's invoice decisions.
 
 The representative trace exporter is \path{experiments/export_representative_traces.py}.
 
@@ -206,6 +200,8 @@ All four experiments attain an exact-match rate of 1.00 on their respective eval
 E2 completes the synthetic cases with fewer logged tool calls than E3 (5.4 versus 6.2 calls per case). Its observed p95 latency is 0.0170 s compared with 0.0234 s for E3; this single-run difference is descriptive and does not support a speedup claim. E2 is a purpose-built heuristic baseline, not a reimplementation of the selected Declare-translation paper. The result should therefore be read as a comparison between two local controllers on the same fixtures, not as evidence against or replication of the published method.
 
 For E4, both controllers record 1.00 proxy agreement, but the eventual clearance outcome determines invoice verification in all 75 non-consignment cases. This leakage invalidates any inference about prediction or transfer. On the separate 80-case synthetic test split, both controllers obtained exact match 1.00, risk-alert and intervention rates 0.625, and unsafe-mutation rate 0.00. These results cover new generated values, not new scenario families or independent real invoices.
+
+The separate observed-event task contains 140,848 train, 30,313 validation, and 30,658 test traces. Test accuracy is 0.6648 for the constant baseline and 0.6668 for prefix-history buckets. The latter identifies only 248 of 10,277 recorded positive events (sensitivity 0.0241). The difference is descriptive, not a significance claim; missing events, multiple invoices per trace, and a single source organization limit interpretation.
 
 \section{Ablation and Comparative Analysis}
 
@@ -311,7 +307,7 @@ This makes the evaluation more informative than a correctness-only comparison, w
 
 \textit{Internal validity.} The fixed synthetic manifest and deterministic controllers make the experiments repeatable, but may encode assumptions aligned with the rules under test. Expected terminal labels are now withheld from agent, policy, approval, and compensation inputs; they are used by the evaluator only after execution. The simulator also enforces transition invariants even in control-off configurations. Because the controller and environment guard are not independently randomized or isolated, causal attribution to any one component is limited. E5 toggles approval and policy, but all variants use the same local scenario structure and may share control behavior elsewhere in the stack.
 
-\textit{External validity.} Synthetic cases are not sampled from organizations; the new splits reuse known scenario templates. The BPI replay reconstructs invoice attributes and expected statuses absent from the log and leaks eventual clearance into input verification. Its perfect proxy match is not evidence of transfer. Neither dataset supports a claim about a new organization, ERP, policy regime, or transaction mix.
+\textit{External validity.} Synthetic cases are not sampled from organizations; the new splits reuse known scenario templates. The BPI replay reconstructs invoice attributes and expected statuses absent from the log and leaks eventual clearance into input verification. Its perfect proxy match is not evidence of transfer. The separate observed-event forecast uses genuine recorded events but does not measure invoice-safety decisions; its group splits come from one organization. Neither dataset supports a claim about a new organization, ERP, policy regime, or transaction mix.
 
 \textit{Statistical conclusion validity.} One deterministic run per configuration gives exact reproducibility but no estimate of run-to-run variance. The observed proportions describe the chosen manifests only. The very low local latencies exclude network, queueing, and production-system effects; the offline token counts are estimates, and zero provider cost does not estimate hosted inference expenditure. No statistical significance or population confidence is claimed.
 
