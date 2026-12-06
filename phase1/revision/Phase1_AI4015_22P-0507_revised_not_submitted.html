@@ -1,0 +1,627 @@
+<!doctype html><html><head><meta charset='utf-8'><style>
+@page { size: A4 portrait; margin: 18mm 17mm 18mm 17mm; }
+body { font-family: 'Liberation Serif', serif; font-size: 11pt;
+       line-height: 1.28; color: #17202a; }
+h1 { font-size: 20pt; color: #183153; page-break-after: avoid; }
+h2 { font-size: 15pt; color: #183153; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #23466d; page-break-after: avoid; }
+h4 { font-size: 11pt; color: #23466d; page-break-after: avoid; }
+p { margin: 5pt 0 7pt; orphans: 2; widows: 2; }
+li { margin: 2pt 0; }
+blockquote { border-left: 3px solid #5681a8; margin: 8pt 0;
+             padding: 4pt 10pt; background: #f2f6fa; }
+table { border-collapse: collapse; width: 100%; font-size: 11pt;
+        line-height: 1.18; table-layout: fixed; }
+th, td { border: 0.5pt solid #9aa9b8; padding: 3pt; vertical-align: top;
+         overflow-wrap: anywhere; }
+th { background: #e6edf4; color: #183153; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+pre { background: #f3f5f7; border: 0.5pt solid #d0d7de; padding: 7pt;
+      white-space: pre-wrap; font-family: 'Liberation Mono', monospace;
+      font-size: 11pt; line-height: 1.18; }
+code { font-family: 'Liberation Mono', monospace; font-size: 0.9em; }
+a { color: #165a91; text-decoration: underline; }
+hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
+.cover { min-height: 245mm; padding: 8mm 5mm 0; text-align: left; }
+.cover-head { border-bottom: 2pt solid #2f6c8f; padding: 0 0 12pt;
+              margin-bottom: 34pt; color: #183153; }
+.cover-head .course-code { font-family: sans-serif; font-size: 11pt;
+                           font-weight: bold; letter-spacing: 2pt;
+                           color: #2f6c8f; margin: 0 0 3pt; }
+.cover-head .course-name { font-size: 16pt; font-weight: bold;
+                           margin: 0; }
+.cover-main { margin: 0 0 27pt; }
+.cover-main .eyebrow { font-family: sans-serif; font-size: 9pt;
+                       font-weight: bold; letter-spacing: 1.6pt;
+                       color: #2f6c8f; margin: 0 0 10pt; }
+.cover h1 { font-family: sans-serif; font-size: 27pt; line-height: 1.12;
+            color: #183153; margin: 0 0 9pt; max-width: 155mm; }
+.cover-main .subtitle { color: #536779; font-size: 15pt; margin: 0; }
+.cover-rule { width: 27mm; border-top: 3pt solid #d6a84f;
+              margin: 16pt 0 0; }
+.cover-details { width: 100%; margin: 0 0 22pt; text-align: left;
+                 font-size: 11pt; table-layout: fixed; }
+.cover-details th { width: 34mm; color: #183153; background: #eaf0f5;
+                    font-family: sans-serif; font-size: 8.5pt;
+                    letter-spacing: .4pt; text-transform: uppercase; }
+.cover-details td { background: #fff; }
+.cover-deliverables { border-top: 1pt solid #c7d1da; padding-top: 11pt;
+                      color: #536779; font-size: 10pt; }
+.cover-deliverables strong { color: #183153; }
+.cover-footer { margin-top: 28pt; color: #738392; font-size: 9pt; }
+.references p { font-size: 11pt; line-height: 1.2;
+                margin: 4pt 0; padding-left: 22pt; text-indent: -22pt; }
+.section { page-break-before: always; }
+.page-break { page-break-before: always; break-before: page; margin: 0;
+              padding: 0; height: 1pt; }
+.source-note { color: #555; font-size: 9pt; }
+
+.revision-note { margin: 8pt 0 12pt; padding: 8pt 10pt;
+                 border: 1.5pt solid #b9852d; background: #fff4df;
+                 color: #684c1b; font: bold 9pt sans-serif; }
+.revision-diagram { margin: 8pt 0 12pt; page-break-inside: avoid; }
+.diagram-label { margin: 6pt 0 2pt; color: #536779; font: bold 9pt sans-serif; }
+.diagram-table { width: 100%; margin: 3pt 0; border-collapse: separate;
+                 border-spacing: 3pt; table-layout: fixed; }
+.diagram-table td { padding: 5pt; vertical-align: middle;
+                    text-align: center; }
+.diagram-table .diagram-node { border: 1.2pt solid #657587; border-radius: 7pt;
+                               font: 9pt sans-serif; color: #243746; }
+.diagram-table .data-node { background-color: #edf4fb; border-color: #3973a5; }
+.diagram-table .agent-node { background-color: #eaf5f2; border-color: #31826f; }
+.diagram-table .control-node { background-color: #fff4df; border-color: #b9852d; }
+.diagram-table .human-node { background-color: #f4effa; border-color: #8062a6; }
+.diagram-table .audit-node { background-color: #eef1f4; border-color: #657587; }
+.diagram-table .diagram-arrow { width: 6%; padding: 2pt 0; color: #42627f;
+                                font: bold 15pt sans-serif; }
+.diagram-footnote { color: #536779; font: 8pt sans-serif; margin: 5pt 0; }
+</style></head><body><div class="revision-note"><strong>POST-SUBMISSION REVISION — NOT SUBMITTED.</strong> The original submitted PDF and source are preserved unchanged. This review copy renders the diagrams, aligns work division with the listed roster, and clarifies comparison and safety metrics.</div>
+    <section class="cover">
+      <div class="cover-head">
+        <p class="course-code">AI4015</p>
+        <p class="course-name">Agentic Artificial Intelligence</p>
+      </div>
+      <div class="cover-main">
+        <p class="eyebrow">SEMESTER PROJECT &nbsp; / &nbsp; PHASE 1</p>
+        <h1>Policy-Grounded Agentic AI for Safe Purchase-to-Pay Automation</h1>
+        <p class="subtitle">Literature Review &amp; Project Proposal</p>
+        <div class="cover-rule"></div>
+      </div>
+      <table class="cover-details">
+        <tr><th>Project code</th><td>AI4015</td></tr>
+        <tr><th>Group head</th><td>Rayyan Azmat &nbsp;·&nbsp; 22P-0507</td></tr>
+        <tr><th>Group member 1</th><td>Rayyan Azmat (22P-0507)</td></tr>
+        <tr><th>Supervisor</th><td>Naeem Tareen</td></tr>
+        <tr><th>Repository</th><td><a href="https://github.com/rayyanazmat/p2p-agentic-ai-bpa-">github.com/rayyanazmat/p2p-agentic-ai-bpa-</a></td></tr>
+      </table>
+      <div class="cover-deliverables">
+        <strong>SUBMITTED COMPONENTS</strong><br/>
+        A &nbsp; Literature Review &amp; Research Gaps<br/>
+        B &nbsp; Project Proposal
+      </div>
+      <p class="cover-footer">AI4015 &nbsp;·&nbsp; Phase 1 Submission</p>
+    </section>
+    <p class="page-break">&nbsp;</p><div class="deliverable-a"><h1>Deliverable A — Literature Review and Research Gaps</h1>
+<h2>1. Scope and search record</h2>
+<p><strong>Course context:</strong> Agentic AI in Business Process Automation (BPA), including process-aware execution, workflow planning, process mining, business process modeling, and multi-agent support for process discovery. Papers about general agents are included only when their benchmark or method concerns workflow automation or enterprise operations.</p>
+<p><strong>Workspace inspected:</strong> The course specification, checklist, Deliverables A and B, and <code>p2p_agentic_ai/</code> source repository are present. The BPI Challenge 2019 XES log is downloaded locally under <code>phase2/data/raw/</code>; its streaming profile and a reproducible 100-case trace-derived manifest are in <code>phase2/data/processed/</code>. The repository's checked-in <code>phase1/baseline/data/test_manifest_100.json</code> remains a separate synthetic test fixture. <code>PROJECT_STARTING_NOTES.md</code> is mentioned in the checklist but absent from the file listing.</p>
+<p><strong>Selected project testbed:</strong> BPI Challenge 2019 purchase-to-pay (P2P) event log from 4TU.ResearchData, IEEE-XES, CC BY 4.0 [11]. The original compressed XES is locally available at <code>phase2/data/raw/log_IEEE.xes.gz</code>, with the expanded 695 MiB log at <code>phase2/data/raw/BPI_Challenge_2019.xes</code>. The streamed profile reconciles to 251,734 traces, 1,595,923 events, 42 activities, and 627 resources (607 human and 20 batch). A deterministic 100-case replay manifest is stratified at 25 cases per matching category and grouped by parent PO document. Important scope limit: the event log is not a transactional ERP export. It has no invoice IDs, invoice-level amounts, unit quantities, or approval decisions, and a missing <code>Clear Invoice</code> event does not prove rejection. The replay fixture reconstructs invoice values and verification/quantity fields as synthetic; expected <code>held</code> is a conservative replay label, not observed ground truth.</p>
+<p><strong>Searches run:</strong> publisher and proceedings searches for 2025–2026 agentic BPM/BPA, BPM 2025, process mining with LLMs, process-aware execution, and enterprise workflow benchmarks. Search date: 20 October 2026. Screening prioritized publisher/conference records and full-text availability. This was a targeted discovery search, not a systematic review; repeat it across IEEE Xplore, ACM DL, SpringerLink, ScienceDirect, and proceedings indexes before final submission.</p>
+<h2>2. Base paper recommendation</h2>
+<p><strong>Base paper:</strong> V. Fionda, A. Ielo, and F. Ricca, “Are Large Language Models Fluent in Declarative Process Mining?,” <em>Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence (IJCAI)</em>, Main Track, 2025, pp. 4500–4508, doi: 10.24963/ijcai.2025/501 [1].</p>
+<p><strong>Ranking evidence:</strong> The official CORE 2023 conference ranking portal lists IJCAI as A* [12]. The IJCAI proceedings record confirms this is a 2025 Main Track paper, pp. 4500–4508 [13]. This meets the conference-rank route in the course requirement.</p>
+<p><strong>Selection rationale and project linkage:</strong> IJCAI 2025 satisfies the stated 2025/2026 requirement and the A* venue route. Its semantic validation method is directly usable as a control module in BPA: the project can translate procurement policies (e.g., goods receipt and invoice conditions) into Declare constraints and check candidate process plans before tool calls. It is not an end-to-end agent paper; that limitation is useful because the semester extension can test whether formal semantic checks improve execution safety in a concrete P2P setting.</p>
+<p><strong>Method and benchmark:</strong> An LLM receives a Declare specification, produces a natural-language description, then translates that description back to Declare. A symbolic ASP/LTL satisfiability pipeline compares the original and reconstructed specifications. Metrics are constraint similarity, soundness, completeness, semantic equivalence, and trace similarity (bounded traces up to length 10). The synthetic benchmark varies activity alphabet and constraint complexity: 12 settings × 15 satisfiable models = 180 specifications. Ten models are tested, including GPT-4o, GPT-4-Turbo, LLaMA variants, Gemma, Mistral-Nemo, and Qwen2-72B. GPT-4o has the strongest median performance and narrow variability; performance generally falls as activity count and constraint count rise, and models more often preserve soundness than completeness, yielding over-constrained translations.</p>
+<p><strong>Limitations:</strong> Authors identify remaining soundness/completeness errors and recommend fine-tuning and user feedback. The benchmark uses synthetic Declare specifications, a bounded trace comparison, and a translation loop rather than live tool execution. Our project will retain the paper’s symbolic semantic checks, instantiate constraints over BPI 2019 P2P policies, and compare a plain tool-using agent against one that must pass semantic validation before simulated procurement actions. BPI 2019 adds operational traces; a local simulator adds state-changing actions and fault cases absent from the base evaluation.</p>
+<p><strong>Ranking source:</strong> CORE Conference Portal, CORE2023 ranking, IJCAI = A* [12] (accessed 21 October 2026).</p>
+<h2>3. Critical summaries (10 papers)</h2>
+<p>The following ten works form the selected corpus. Peer-reviewed workshop proceedings are included only when published in the formal Springer/ICPM proceedings. Authors’ findings are separated from our critique. For BPI project references, the concrete candidate is always BPI Challenge 2019 plus a local procurement-tool simulator.</p>
+<h3>[1] BASE PAPER — Declarative process mining fluency</h3>
+<p><strong>Problem/method/data/results:</strong> The problem is that translating business requirements into Declare constraints, and explaining those constraints to non-experts, is error-prone. The authors prompt an LLM to translate a specification into natural language and then back into Declare; an ASP/LTL solver checks the result. Their synthetic set has 180 satisfiable models (12 settings × 15), varying 5–20 constraints and 3–10 activities. Ten LLMs are scored on constraint similarity, soundness, completeness, semantic equivalence, and bounded trace similarity (traces up to length 10). GPT-4o has the strongest median performance and narrow variability. Performance falls as the activity alphabet and constraint count grow; models more often preserve soundness than completeness, implying over-constrained results. The article reports distributions rather than one aggregate accuracy score. [1]</p>
+<p><strong>Limitations and project relevance:</strong> Translation quality is a prerequisite for agents that turn requests into process constraints, but this is not an agent-execution evaluation: it does not test tool calls, transaction state, exception recovery, approval gates, or rollback. The synthetic formal benchmark also omits the noisy field values and historical variants present in an ERP event log. The paper itself identifies logical soundness/completeness failures even among stronger models and proposes fine-tuning and user feedback. For our project, its key transferable component is the formal validator, not a claim that the studied system automates P2P. We will compare a tool-using baseline with and without a Declare-based policy checker on held-out BPI 2019-derived purchase/invoice scenarios, scoring constraint violations and final-state correctness.</p>
+<h3>[2] LLM agents with reusable process rules</h3>
+<p><strong>Problem/method/data/results:</strong> This is directly about BPA. It addresses the conflict between LLM-agent flexibility and repeatable process adherence. Its design adds a process-rule database, generated from BPMN-enriched expert process models, to a ReAct-style LLM agent with tool interfaces. The evaluation simulates a power-grid provider’s IT environment using 118 real-world instances from eight processes; a separate set contains 54 synthetic user requests across 24 processes. Reported completion is 99% for process instances and 85% for user requests with process rules, compared with 84% and 76% for agents using unstructured text descriptions. The study reports that process failures fall from 16% to 1% when rules are used. [2]</p>
+<p><strong>Limitations and project relevance:</strong> The evaluation uses an uneven distribution of cases in a controlled simulation, so the authors caution that the environment simplifies real operational complexity, especially information flow and human-agent interaction. Novel-request completion (85%) is below process reuse (99%), and the method relies on expert-authored BPMN plus manual review of generated rules. This is strong direct evidence for our focus: the system’s rule grounding improves success, but transfer and exception recovery remain untested on an independent procurement dataset. We will reproduce the rule-retrieval idea over BPI 2019-derived policies, use local mock tools instead of a paid enterprise/API environment, and add explicit state validation and recoverable transaction logs.</p>
+<h3>[3] Multi-agent process knowledge acquisition</h3>
+<p><strong>Problem/method/data/results:</strong> The paper addresses manual process discovery and the loss of tacit domain knowledge during elicitation. PKAI uses specialized LLM agents to support preparation, socialization/interviews, and externalization into process documentation and BPMN. The authors validate 19 design requirements with 11 experienced analysts (nine participate in follow-up); the quasi-experiment uses 26 junior analysts and two deliberately noisy fictive cases, then illustrates organizational use with one analyst and three experts. Surveyed usefulness is 5.36/7 and ease-of-use 5.44/7. The study reports that PKAI-supported models are more complete, relevant, and semantically rich, using 3QM quality dimensions. The quasi-experiment allocates 25 minutes per phase in three phases, not a long-term deployment. This is evidence for structured human-agent discovery, not for autonomous operational execution. [3]</p>
+<p><strong>Limitations and project relevance:</strong> The quantitative portion covers two fictive business cases, and the real-world illustration involves one analyst and three domain experts. The authors identify ecological-validity concerns: ambiguity in expert information and LLM scaling with complexity were not evaluated; the short 3 × 25-minute experimental sessions also constrain how much participants can use the system. The work studies acquisition and modeling, not autonomous execution or transaction safety. For BPA, its contribution is a human-centered pattern for collecting missing process facts and validating a formalized model. We will use a narrower version in the procurement simulator: when required invoice or goods-receipt evidence is absent or contradictory, the agent should request clarification or human review instead of inventing a state transition.</p>
+<h3>[4] Benchmarking agentic workflow generation</h3>
+<p><strong>Problem/method/data/results:</strong> The paper addresses weak workflow-generation evaluations that test holistic success, simple sequences, or limited scenarios. WorfBench contains 18,000 training examples, 2,146 test examples, and 723 held-out tasks spanning function calling, problem solving, embodied planning, and open-grounded tasks; sources include ToolBench, ToolAlpaca, ALFWorld, WebShop, and WikiHow. WorfEval uses node sequence and graph/subgraph matching to assess plan structure. The paper reports that GPT-4 achieves 52.47% on graph-structured workflow generation and finds an approximately 15-point gap between sequence and graph planning. Workflow plans also improve downstream performance while reducing inference time. These results show why measuring only linear step ordering misses dependency and branching failures. [4]</p>
+<p><strong>Limitations and project relevance:</strong> WorfBench assesses generated plans rather than whether an agent executes state-changing operations correctly, respects business policy, or recovers safely from tool errors. Reference-graph/subgraph comparison can under-credit semantically equivalent plans if multiple valid paths exist. The roughly 15-point sequence/graph gap also implies that simple next-step accuracy hides branching weaknesses. For P2P automation, the benchmark motivates explicit branch coverage for two-way, three-way, and consignment flows. We will use its plan-structure insight to score correct branch and dependency selection separately from final completion, but the project will use the BPI event log and its own deterministic tool simulator rather than claim to run WorfBench as the operational testbed.</p>
+<h3>[5] Agent evaluation for IT automation</h3>
+<p><strong>Problem/method/data/results:</strong> ITBench provides a reproducible runtime for agents performing operational IT tasks in Site Reliability Engineering (SRE), Compliance and Security Operations (CISO), and FinOps. Its ICML 2025 release includes 102 scenarios and evaluates agents in push-button environments with interpretable scenario outcomes. The reported resolution rates are 11.4% for SRE, 25.2% for CISO, and 25.8% for FinOps scenarios when excluding anomaly detection; the FinOps anomaly-detection subset has F1 = 0.35 [5]. The benchmark therefore makes task resolution, diagnosis, and mitigation measurable rather than relying on plausible textual answers. The environments are task-specific and do not model procurement, so results are not directly comparable to a different process or scenario mix. [5]</p>
+<p><strong>Limitations and project relevance:</strong> The ICML study reports resolution rates of 11.4% for SRE, 25.2% for CISO, and 25.8% for FinOps excluding anomaly detection; FinOps anomaly-detection F1 is 0.35 [5]. The benchmark has 102 scenarios and focuses on operational IT rather than procurement. These results show that tool-connected agent reliability cannot be inferred from language ability, although the task semantics differ from P2P. ITBench’s scenario harness and interpretable success metrics transfer well to BPA. Our study will use similarly state-checked scenarios for P2P exceptions, while avoiding direct comparison of percentages across the two benchmarks.</p>
+<h3>[6] Resource-centric multi-agent process simulation</h3>
+<p><strong>Problem/method/data/results:</strong> Control-flow-first simulators can fail to represent decentralized decisions and resource-specific handovers. AgentSimulator discovers a multi-agent system from an event log, then generates new logs using per-agent behavior models: frequentist transition probabilities, LSTMs, or Petri nets. The authors evaluate nine public event logs, six with concurrent activities, and compare the frequentist variant against four process-simulation baselines; additional experiments test alternative behavior learners and orchestrated versus autonomous handovers. Evaluation compares simulated and held-out process behavior across multiple dimensions (including activity, time, and resource characteristics). The paper reports state-of-the-art or competitive accuracy across several dimensions and logs, though the result depends on process configuration and metric. It is a simulation/discovery method, not a natural-language tool-using LLM. [6]</p>
+<p><strong>Limitations and project relevance:</strong> AgentSimulator models historical behavior of resources; it is not an LLM tool-use agent and does not decide whether an invoice should be cleared under policy. Its fidelity is bounded by event-log coverage, observed resource patterns, and the selected simulation metrics. The paper compares nine public logs (six with concurrency) and four baseline simulators, but its results do not establish policy compliance or safe counterfactual execution. We use it as a process-simulation reference, not as our agent baseline. BPI 2019 supplies the empirical event traces and resource information; a deterministic simulator will represent only a declared subset of purchase-to-pay actions so that the agent’s tool outcomes can be measured repeatably.</p>
+<h3>[7] Synthetic declarative process models</h3>
+<p><strong>Problem/method/data/results:</strong> The paper addresses the scarcity of shareable multi-perspective declarative process models. Terpsichora combines prompt formulation, constrained function-calling or schema-based structured output, and automated validators. It generates 2,000 synthetic models in two batches (1,000 each from OpenAI and Google model families). Evaluation measures model size, density, separability, constraint diversity, verb-object label compliance, and rediscovery utility through process mining/conformance checks. The publisher reports diverse complexity and high labeling compliance; the main paper’s detailed distributions are preferable to a single pooled score because method and prompt variants differ. The generated corpus expands evaluation availability, but does not constitute observed business-process traces or an agent-execution success benchmark. [7]</p>
+<p><strong>Limitations and project relevance:</strong> The 2,000 examples are generated, not observed operational cases, so quality results demonstrate artifact diversity and formal usability rather than real-world workflow fidelity. Structural well-formedness and verb-object labels also do not imply that a model’s decisions are policy-correct or executable. Although the authors validate downstream process-mining usefulness, the work does not test tool execution. For our project, constrained generation can help construct controlled edge cases from the P2P policy vocabulary (e.g., invoice before receipt, amount mismatch, duplicate receipt), while each scenario’s expected state must be independently checked against explicit rules and sampled event-log patterns.</p>
+<h3>[8] Evaluating LLMs on business process modeling</h3>
+<p><strong>Problem/method/data/results:</strong> This study addresses the absence of a repeatable benchmark for LLM-generated process models and tests self-improvement. It converts textual descriptions into Partially Ordered Workflow Language (POWL), whose models can be checked and exported to BPMN or Petri nets. The benchmark comprises 20 processes, each with a reference model and simulated event log; 16 contemporary LLMs are compared using model quality and conformance checks. The study finds substantial model variation, with Claude-3.5-Sonnet among the strongest. Error-handling quality correlates positively with overall model quality. Of three self-improvement strategies, output optimization is promising, while self-evaluation depends heavily on the selected model and input optimization is unreliable. Exact scores vary by process/model; claims should refer to the article’s tables/figures rather than an invented pooled percentage. [8]</p>
+<p><strong>Limitations and project relevance:</strong> The article evaluates 16 models and finds substantial model variation; Claude-3.5-Sonnet performs strongly, while output self-optimization helps more consistently than self-evaluation or input optimization. The benchmark’s 20 process descriptions provide explicit ground truth, but its focus is principally control flow; the authors call for further data/resource perspectives and external knowledge integration. A model that is structurally sound can still make a wrong business decision or call an unsafe tool. We will treat soundness and conformance as pre-execution checks and separately score transaction state, policy compliance, and tool errors in the local P2P simulator. The distinction prevents treating process-model quality as equivalent to BPA completion.</p>
+<h3>[9] Semantics-aware process mining tasks</h3>
+<p><strong>Problem/method/data/results:</strong> The authors define five semantics-aware tasks (trace/activity anomaly detection, next activity prediction, directly-follows discovery, and process-tree discovery) and build datasets from English BPMN diagrams in SAP-SAM. The benchmark includes 291,251 trace anomaly (T-SAD), 316,308 activity anomaly (A-SAD), 1,289,081 next-activity (S-NAP), and 15,857 each for two discovery tasks. Llama and Mistral are tested with in-context learning and fine-tuning against RoBERTa/rule/random baselines. Macro-F1 is used for classification and fitness for discovery. Few-shot Llama scores 0.51 T-SAD, 0.53 A-SAD, and 0.32 S-NAP; fine-tuned models reach 0.79, 0.88, and 0.69/0.68, respectively. Fine-tuned discovery fitness reaches 0.81/0.80 and 0.84/0.83 for the two model families/tasks. [9]</p>
+<p><strong>Limitations and project relevance:</strong> The authors explicitly note that their corpus derives from academic process models and identify cross-domain generalization as future work. Their analysis also finds cases where the reference process tree itself is semantically questionable or where multiple solutions are valid, complicating exact-match evaluation. The tasks concern analysis/prediction, not agent execution. Still, their quantitative contrast is useful for BPA: few-shot prompting reached only 0.51 macro-F1 on trace anomaly detection and 0.32 on next-activity prediction, whereas fine-tuned LLMs achieved 0.79, 0.88, and 0.69 on the reported classification tasks. We will borrow the principle that process semantics need explicit grounding and use a policy-based checker, while avoiding any claim that these classification results predict action success.</p>
+<h3>[10] PM-LLM-Benchmark for process-mining tasks</h3>
+<p><strong>Problem/method/data/results:</strong> PM-LLM-Benchmark addresses the lack of standardized tests for LLMs performing process-mining work. It contains 78 static prompts across seven categories spanning process-mining knowledge, analysis, artifacts, and hypothesis generation. GPT-4o scores textual responses on a 1–10 scale; commercial, large open, small, and tiny models are compared, including direct and tool/knowledge-supported approaches. Aggregate scores include Claude-3.5-Sonnet at 8.4±0.7, GPT-4o at 8.3±1.0, Qwen 72B at 7.6±1.4, and a tiny Mistral 7B quantization at 4.6±2.2. The spread shows a capability tradeoff, but open-ended analysis answers are not equivalent to completing a business transaction. [10]</p>
+<p><strong>Limitations and project relevance:</strong> The paper’s own central limitation is evaluation bias: open-ended answers lack a single gold answer, and using an LLM judge may distort rankings. The benchmark tests analysis capability, not autonomous execution, human approval, or transaction recovery. It is nevertheless directly relevant to an agent that must analyze event data and interpret process context before acting. We will avoid an LLM judge for our primary outcome and instead score explicit expected states and policy constraints in a fixed BPI-derived test set; qualitative reviewer judgments will be secondary.</p>
+<h2>4. Cross-paper comparison table</h2>
+<h3>Matrix A — Papers, venues, and benchmarks</h3><table><thead><tr><th>#</th><th>Title</th><th>Year &amp; Venue</th><th>Dataset / Benchmark</th></tr></thead><tbody><tr><td>1 — BASE PAPER</td><td>Are Large Language Models Fluent in Declarative Process Mining?</td><td>2025, IJCAI Main Track (CORE2023 A*)</td><td>180 synthetic Declare models; 12 configurations × 15</td></tr><tr><td>2</td><td>A Step Towards Cognitive Automation: Integrating LLM Agents with Process Rules</td><td>2025, BPM 2025, LNCS 16044</td><td>118 real instances/eight power-grid processes; 54 synthetic requests/24 processes</td></tr><tr><td>3</td><td>Large Language Models for Process Knowledge Acquisition</td><td>2025 online / 2026, BISE</td><td>26 analysts; two fictive cases; real case with 1 analyst + 3 experts</td></tr><tr><td>4</td><td>Benchmarking Agentic Workflow Generation</td><td>2025, ICLR</td><td>18k train, 2,146 test, 723 held-out tasks; several tool/embodied/open tasks</td></tr><tr><td>5</td><td>ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks</td><td>2025, ICML / PMLR 267</td><td>102 SRE/CISO/FinOps scenarios</td></tr><tr><td>6</td><td>Discovering multi-agent systems for resource-centric business process simulation</td><td>2025, Process Science</td><td>Nine public event logs; six include concurrency; 10 runs/log</td></tr><tr><td>7</td><td>Enhancing declarative business process management availability through generative AI</td><td>2025, Process Science</td><td>2,000 synthetic MP-Declare models; 1,000/provider</td></tr><tr><td>8</td><td>Evaluating large language models on business process modeling</td><td>2025 online / 2026 issue, Software and Systems Modeling</td><td>20 processes with ground-truth models/logs; 16 LLMs</td></tr><tr><td>9</td><td>On the potential of large language models to solve semantics-aware process mining tasks</td><td>2025, Process Science</td><td>SAP-SAM-derived corpus; 291,251 T-SAD, 316,308 A-SAD, 1,289,081 S-NAP; 15,857 each generation task</td></tr><tr><td>10</td><td>PM-LLM-Benchmark: Evaluating Large Language Models on Process Mining Tasks</td><td>2025, ICPM Workshops / Springer LNBIP 533</td><td>78 prompts across seven categories</td></tr></tbody></table><h3>Matrix B — Methods, metrics, results, and gaps</h3><table><thead><tr><th>#</th><th>Method / Agent Architecture</th><th>Evaluation Metrics</th><th>Key Results</th><th>Limitations / Research Gap</th></tr></thead><tbody><tr><td>1 — BASE PAPER</td><td>Bidirectional LLM translation + ASP/LTL validator</td><td>Constraint similarity, soundness, completeness, semantic equivalence, bounded trace similarity</td><td>GPT-4o strongest median/consistency; performance falls with complexity; soundness more often preserved than completeness</td><td>Synthetic tasks, traces bounded at 10; even strong LLMs have logical consistency errors</td></tr><tr><td>2</td><td>ReAct-style agent; BPMN-derived process-rule database and tools</td><td>Completion/success rates; failures and erroneous decisions</td><td>Rule agent: 99% instances, 85% requests; text agent: 84%, 76%; failures reduced 16% to 1%</td><td>One provider simulation; expert process model dependency; novel requests still harder</td></tr><tr><td>3</td><td>PKAI multi-agent process elicitation/modeling</td><td>3QM semantic/pragmatic dimensions; 1–7 Likert</td><td>Usefulness 5.36, ease 5.44; supported models more complete/relevant/rich</td><td>Two fictive cases, short 3×25-min study; ambiguity and scaling untested</td></tr><tr><td>4</td><td>LLM graph workflow generation; WorfEval node/graph matching</td><td>Plan quality and downstream task outcomes</td><td>GPT-4 graph workflow score 52.47%; ~15-point sequence/graph gap</td><td>Mixed general-purpose domains; generated plan is not business transaction execution</td></tr><tr><td>5</td><td>Tool-using agents in push-button operational environments</td><td>Scenario resolution; FinOps anomaly-detection F1</td><td>Resolution: 11.4% SRE, 25.2% CISO, 25.8% FinOps excluding anomaly detection; AD F1 = 0.35</td><td>IT task domain; controls differ from procurement</td></tr><tr><td>6</td><td>AgentSimulator; frequentist, LSTM, Petri-net agent behavior</td><td>NGD; 1-Wasserstein distances for event-time distributions and cycle-time</td><td>Frequentist AgentSim achieves best NGD in 4/9 logs; performs strongly on relative event-time distance</td><td>Historical simulation, not LLM execution or policy safety</td></tr><tr><td>7</td><td>Terpsichora function-calling and structured-output generation with validators</td><td>Complexity, label compliance, rediscovery/conformance</td><td>Both methods &gt;98% label compliance; structured output reaches 99.2% OpenAI/98.9% Google in Batch 2</td><td>Synthetic outputs; no operational agent execution or real log fidelity proof</td></tr><tr><td>8</td><td>LLM-to-POWL generation/refinement; soundness checks</td><td>Conformance/model quality; error handling; self-improvement</td><td>Claude-3.5-Sonnet strong; output refinement more promising than self/input optimization</td><td>Control-flow emphasis; no proof that model quality ensures safe actions</td></tr><tr><td>9</td><td>Llama/Mistral ICL and fine-tuning vs RoBERTa</td><td>Macro-F1 and discovery fitness</td><td>FT F1 up to 0.79 T-SAD, 0.88 A-SAD, 0.69 S-NAP; FT discovery fitness up to 0.84</td><td>Academic model source; ambiguous valid actions/gold-model quality affects evaluation</td></tr><tr><td>10</td><td>Commercial/open LLMs, direct/tool-supported prompting; GPT-4o judge</td><td>1–10 judge scores, mean±SD</td><td>Claude-3.5-Sonnet 8.4±0.7; GPT-4o 8.3±1.0; Qwen 72B 7.6±1.4</td><td>LLM-judge bias and open-ended gold ambiguity; no business tool execution</td></tr></tbody></table>
+<h2>5. Research gap synthesis</h2>
+<p>The three gaps below are testable on the BPI Challenge 2019 P2P log plus the local deterministic procurement-tool simulator. The log has been profiled and the trace-derived 100-case manifest has been built. The simulator is runnable, but the reconstructed transaction fields and conservative hold labels are not native ground truth; they must remain identified as synthetic/proxy labels in any empirical claims.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Gap</th>
+<th style="text-align: left;">Supporting Evidence (Papers)</th>
+<th style="text-align: left;">Proposed Approach</th>
+<th style="text-align: left;">How It Will Be Measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Gap 1 — Reliable recovery and policy-safe execution across multi-step P2P tools</strong></td>
+<td style="text-align: left;">Process rules improve completion from 84% to 99% on 118 known instances in Kaltenpoth <em>et al.</em> [2], but the study uses a controlled simulation and does not establish transfer to an independent P2P log or rollback. Fionda <em>et al.</em> [1] report soundness/completeness errors in reconstructed Declare rules; WorfBench [4] reports a 52.47% GPT-4 graph-workflow score and a sequence/graph planning gap.</td>
+<td style="text-align: left;">Implement rule retrieval + Declare policy validation, typed P2P state, pre/postconditions, idempotent mock tools, and a compensating-action log. Require human approval before simulated invoice clearing or material record updates.</td>
+<td style="text-align: left;">Run normal matching cases on a fresh, parent-PO-disjoint 100-case BPI replay partition. Add a separately marked set of 20 injected tool-failure/mismatch variants for recovery testing; these are simulator scenarios, not native BPI cases. Compare ReAct, rule-grounded, and rule+validator/recovery agents. Measure proxy end-state match, task completion, policy violation, duplicate mutation, recovery success, and p50/p95 latency.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gap 2 — Transfer from formal/synthetic studies to observed procurement behavior</strong></td>
+<td style="text-align: left;">Kourani <em>et al.</em> [8] benchmark 20 described processes; Terpsichora [7] evaluates 2,000 generated models; Rebmann <em>et al.</em> [9] explicitly identify generalization beyond academic models as future work. Kaltenpoth <em>et al.</em> [2] use one provider simulation. These results do not establish transfer to observed purchase-to-pay traces.</td>
+<td style="text-align: left;">Use BPI 2019 as the fixed source, split by purchase document (avoid line-item leakage), and evaluate unseen cases and matching categories. Keep observed event evidence separate from synthetic invoice/quantity fields and proxy outcome labels; manually review a stratified subset.</td>
+<td style="text-align: left;">Report branch-selection accuracy, macro-F1 for matching category, and trace-replay exact match on a newly locked PO-document-disjoint sample. Compare fixed rules, ReAct, and the proposed semantic agent on the same cases; report results by matching category and disclose proxy labels and preprocessing.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Gap 3 — Joint evaluation of transaction correctness, oversight burden, and runtime cost</strong></td>
+<td style="text-align: left;">ITBench [5] reports low scenario resolution and measures operational task outcomes; PKAI [3] evaluates human-supported model quality, not transaction execution; PM-LLM-Benchmark [10] relies on an LLM judge for open-ended text. No selected paper evaluates these dimensions jointly for P2P tool execution.</td>
+<td style="text-align: left;">Add risk-based approval gates and structured evidence summaries. Log each tool call, approval/override, token use, and latency; abstain/escalate when policy evidence is incomplete.</td>
+<td style="text-align: left;">On the same held-out BPI-derived set, compare no approval, fixed approval, and risk-based approval. Measure unsafe-action rate, intervention rate, reviewer override/acceptance, cost per completed case, p95 latency, and completion. Use paired case-level comparisons and bootstrap confidence intervals.</td>
+</tr>
+</tbody>
+</table>
+<h2>6. Final verification notes</h2>
+<ol>
+<li>Preserve the BPI download's source, checksum, version/date, and CC BY 4.0 attribution in the repository; the log and deterministic 100-case replay fixture are present locally. Do not publish the raw log in Git unless its terms and repository policy permit it.</li>
+<li>Ask the supervisor or another independent reviewer to check reported numbers, data counts, limitations, and page/table references; record any corrections.</li>
+<li>Confirm the accepted ranking source and access date for IJCAI A* with the supervisor; the official CORE portal proof is linked above.</li>
+<li>IEEE-numbered citations [1]–[13] and the corresponding references are included. Before submission, verify the reported numerical results against the paper tables and add page/table pinpoint citations where the source makes that feasible.</li>
+<li>Have a group member review this draft against the rubric. The local simulator and two baselines are runnable, but the proposed formal validator/approval agent is not yet implemented; the BPI replay oracle is a proxy built from reconstructed transaction fields, not source truth.</li>
+</ol>
+<h2>References</h2><div class="references">
+<p>[1] V. Fionda, A. Ielo, and F. Ricca, “Are Large Language Models Fluent in Declarative Process Mining?,” in <em>Proc. 34th Int. Joint Conf. Artificial Intelligence (IJCAI)</em>, 2025, pp. 4500–4508, doi: 10.24963/ijcai.2025/501.</p>
+<p>[2] S. Kaltenpoth, A. Skolik, O. Müller, and D. Beverungen, “A step towards cognitive automation: Integrating LLM agents with process rules,” in <em>Proc. 23rd Int. Conf. Business Process Management (BPM)</em>, Lecture Notes in Computer Science, vol. 16044, Springer, 2025, pp. 308–324, doi: 10.1007/978-3-032-02867-9_19.</p>
+<p>[3] M. Schinckus, A. Simonofski, and N. Bono Rosselló, “Large Language Models for Process Knowledge Acquisition: Designing and Evaluating a Multi-agent System,” <em>Business &amp; Information Systems Engineering</em>, vol. 68, pp. 7–33, 2026, first published Dec. 15, 2025, doi: 10.1007/s12599-025-00976-w.</p>
+<p>[4] S. Qiao, R. Fang, Z. Qiu, X. Wang, N. Zhang, Y. Jiang, <em>et al</em>., “Benchmarking agentic workflow generation,” in <em>Proc. 13th Int. Conf. Learning Representations (ICLR)</em>, Singapore, 2025. [Online]. Available: https://proceedings.iclr.cc/paper_files/paper/2025/hash/adbe936993aa7cf41e45054d8b72f183-Abstract-Conference.html.</p>
+<p>[5] S. Jha <em>et al</em>., “ITBench: Evaluating AI agents across diverse real-world IT automation tasks,” in <em>Proc. 42nd Int. Conf. Machine Learning</em>, Proc. Mach. Learn. Res., vol. 267, 2025, pp. 27134–27197. [Online]. Available: https://proceedings.mlr.press/v267/jha25a.html.</p>
+<p>[6] L. Kirchdorfer <em>et al</em>., “Discovering multi-agent systems for resource-centric business process simulation,” <em>Process Sci.</em>, vol. 2, Art. no. 4, 2025, doi: 10.1007/s44311-025-00009-5.</p>
+<p>[7] W. da Silva Santos <em>et al</em>., “Enhancing declarative business process management availability through generative AI,” <em>Process Sci.</em>, vol. 2, Art. no. 21, 2025, doi: 10.1007/s44311-025-00029-1.</p>
+<p>[8] H. Kourani <em>et al</em>., “Evaluating large language models on business process modeling: Framework, benchmark, and self-improvement analysis,” <em>Softw. Syst. Model.</em>, vol. 25, pp. 1151–1186, 2026, doi: 10.1007/s10270-025-01318-w.</p>
+<p>[9] A. Rebmann, F. D. Schmidt, G. Glavaš, H. van der Aa, “On the potential of large language models to solve semantics-aware process mining tasks,” <em>Process Sci.</em>, vol. 2, Art. no. 10, 2025, doi: 10.1007/s44311-025-00019-3.</p>
+<p>[10] A. Berti, H. Kourani, and W. M. P. van der Aalst, “PM-LLM-Benchmark: Evaluating large language models on process mining tasks,” in <em>Process Mining Workshops (ICPM 2024)</em>, Lecture Notes in Business Information Processing, vol. 533, Springer, Cham, 2025, pp. 610–623, doi: 10.1007/978-3-031-82225-4_45.</p>
+<p>[11] B. F. van Dongen, “BPI Challenge 2019,” 4TU.ResearchData, 2019, doi: 10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1. [Online]. Available: https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1. License: CC BY 4.0.</p>
+<p>[12] CORE, “CORE2023 conference rankings: IJCAI,” CORE Conference Portal. [Online]. Available: https://portal.core.edu.au/conf-ranks/?by=all&amp;page=1&amp;search=&amp;sort=arank&amp;source=CORE2023. Accessed: Oct. 21, 2026.</p>
+<p>[13] IJCAI, “Are Large Language Models Fluent in Declarative Process Mining?,” <em>IJCAI 2025 Proceedings</em>, Paper 501. [Online]. Available: https://www.ijcai.org/proceedings/2025/501. Accessed: Oct. 21, 2026.</p></div></div><p class="page-break">&nbsp;</p><div class="deliverable-b"><h1>Deliverable B — Project Proposal</h1>
+<h2>Policy-Grounded Agentic AI for Safe Purchase-to-Pay Automation</h2>
+<p><strong>Project code:</strong> AI4015<br />
+<strong>Course:</strong> AI4015 Agentic AI Semester Project<br />
+<strong>Primary testbed:</strong> BPI Challenge 2019 purchase-to-pay event log plus a deterministic local procurement-tool simulator<br />
+<strong>Base paper:</strong> Fionda, Ielo, and Ricca, IJCAI 2025 [1]</p>
+<blockquote>
+<p><strong>Asset status (21 October 2026).</strong> The BPI Challenge 2019 XES file is downloaded locally, its profile reconciles to the published counts, and a deterministic PO-document-disjoint 100-case trace-derived replay manifest has been generated. The repository also contains a separate synthetic test fixture and FastAPI/Pydantic simulator. Both baselines run; a one-case Qwen 3.5 0.8B Ollama call completed end-to-end, but selected an invalid receipt-verification action on a two-way case, which the simulator rejected and routed to hold. This is a functional integration check, not evidence of successful agent performance. The proposed policy-grounded agent and formal validator remain unimplemented.</p>
+</blockquote>
+<h2>1. Project Title and Code</h2>
+<p><strong>Title:</strong> <em>Policy-Grounded Agentic AI for Safe Purchase-to-Pay Process Automation: Formal Validation, Human Approval, and Recovery on BPI Challenge 2019</em></p>
+<p><strong>Project code:</strong> <strong>AI4015</strong>, as supplied for the cover and submission filename.</p>
+<h2>2. Problem Statement and Motivation</h2>
+<p>Purchase-to-pay (P2P) operations connect purchase orders (POs), goods receipts (GRs), invoices, verification, and clearing. A finance or procurement operator must determine whether an invoice corresponds to an authorized purchase, whether the required goods have been received, whether amounts and quantities agree, and whether an exception requires review. Acting on incomplete or contradictory evidence can create duplicate clearing, incorrect records, or payments made before required checks. BPI Challenge 2019 provides historical PO-item traces with activities such as invoice receipt/verification, goods receipt, and invoice clearing, along with a matching-category attribute [11]. It does not include invoice IDs, invoice-level amounts, unit quantities, approval decisions, or full transaction records; those fields in the simulator are explicitly reconstructed synthetic values.</p>
+<p>Traditional scripts are reliable when inputs and paths are fixed, but exception-heavy workflows require routing around missing receipts, mismatches, duplicate events, and unusual process variants. A single LLM response can interpret a request but cannot by itself establish the current ERP state, enforce a formal policy, or guarantee that a sequence of writes is safe. Retrieval-augmented generation can supply relevant policy text, but retrieval alone does not prove that a proposed action satisfies the policy or that earlier tool calls succeeded. The project therefore studies a bounded tool-using agent that reads process evidence, plans a permitted action sequence, validates it, and escalates uncertain or consequential actions.</p>
+<p><strong>Target users</strong> are procurement and finance operations staff responsible for PO/invoice reconciliation, goods-receipt verification, invoice clearing, and exception handling. The system is a research prototype for a deterministic simulator; it will not connect to a live ERP or initiate real payments.</p>
+<h2>3. Agentic Justification</h2>
+<p>The target task is a stateful sequence: identify the PO item, retrieve relevant evidence, determine the applicable matching path, check policy preconditions, decide whether to verify a receipt or request review, then either clear or hold the invoice. Tool results can change the next step. For example, an invoice may be eligible for two-way matching, require a goods receipt under three-way matching, or be routed to a human when the evidence conflicts. That conditional, multi-step interaction makes the task more than a fixed linear script.</p>
+<p>An agentic architecture is justified by four requirements:</p>
+<ol>
+<li><strong>State tracking:</strong> each tool call must be interpreted against the current PO, invoice, and receipt state; the agent must not assume that a requested action succeeded.</li>
+<li><strong>Conditional planning:</strong> missing evidence, mismatches, duplicate events, and tool failures require different next actions and sometimes safe abstention.</li>
+<li><strong>Constrained tool use:</strong> every mutation must satisfy typed preconditions and process constraints; a language model’s plausible explanation is not sufficient evidence of policy compliance.</li>
+<li><strong>Human escalation and recovery:</strong> ambiguous cases need approval or clarification, while failed or repeated calls need idempotent handling and a recorded compensating action where reversal is meaningful.</li>
+</ol>
+<p>The study will compare this design with a ReAct-style tool agent without policy constraints and a deterministic heuristic workflow. Thus the evaluation tests whether planning and state-aware control add value beyond language generation and fixed branching.</p>
+<h2>4. Base Paper and Research-Gap Integration</h2>
+<p>Fionda <em>et al.</em> [1] is the base paper, “Are Large Language Models Fluent in Declarative Process Mining?,” published in the IJCAI 2025 Main Track, pp. 4500–4508. The IJCAI proceedings record confirms the venue and track [13]; the CORE 2023 conference ranking portal lists IJCAI as A<em> [12]. This satisfies the course’s A</em>/A venue criterion, subject to the course’s accepted ranking source.</p>
+<p>The paper tests whether an LLM preserves process meaning when translating a Declare specification into natural language and back. Its benchmark contains 180 satisfiable synthetic specifications across 12 configurations, varying activity and constraint complexity. Ten language models are assessed using constraint similarity, soundness, completeness, semantic equivalence, and bounded trace similarity (traces up to length ten). GPT-4o has the strongest median performance and comparatively narrow variation. Performance generally declines as the specification grows more complex; models preserve soundness more often than completeness, which can produce over-constrained translations [1].</p>
+<p>The paper’s formal semantic checking is directly relevant, but its benchmark does not test enterprise tool calls, mutable transaction state, approval gates, or recovery. The proposed project extends its validation principle: translate selected procurement policies into Declare constraints, validate a candidate plan or resulting trace with an ASP/LTL-based checker, and measure whether this reduces policy violations during simulated P2P execution. The project will compare validator outcomes with the base paper’s semantic metrics where feasible and add end-state, safety, human-intervention, and runtime outcomes.</p>
+<p>The design addresses the three gaps in the finalized literature review:</p>
+<ul>
+<li><strong>Gap 1 — Safe execution and recovery:</strong> process rules improved completion in a controlled BPA evaluation, while graph workflow planning and process-model generation expose structural and semantic errors; these motivate typed state, preconditions/postconditions, formal validation, idempotent tools, approval, and compensating-action records [2], [4], [8].</li>
+<li><strong>Gap 2 — Transfer to observed process behavior:</strong> prior work uses event-log simulation, generated declarative models, process-model benchmarks, and academic process-model corpora; the project will derive and hold out scenarios by PO document from BPI Challenge 2019, separating historical trace evidence from the simulator’s explicitly defined counterfactual policy oracle [6]–[9].</li>
+<li><strong>Gap 3 — Joint operational evaluation:</strong> process-knowledge acquisition studies human-supported modeling, ITBench evaluates operational task outcomes, and PM-LLM-Benchmark discusses LLM-judge bias; the project will jointly measure task correctness and safety with human intervention, cost, and latency [3], [5], [10].</li>
+</ul>
+<h2>5. Goals and Success Criteria</h2>
+<h3>Development objectives</h3>
+<ol>
+<li>Preserve provenance for the acquired BPI Challenge 2019 log and reproduce its case/event counts and relevant attributes (completed).</li>
+<li>Implement a local, deterministic procurement simulator with documented state transitions, schemas, and repeatable fault injection (baseline simulator completed; proposed validation/approval components outstanding).</li>
+<li>Implement two baselines and the proposed policy-grounded agent, including formal validation and an approval path (two baselines completed; proposed agent outstanding).</li>
+<li>Freeze a PO-document-disjoint 100-case trace-derived manifest and evaluation script (manifest completed); independently validate its synthetic transaction fields and proxy outcome labels before treating it as an empirical benchmark.</li>
+</ol>
+<h3>Research success criteria</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Gap</th>
+<th style="text-align: left;">Measurable success criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Gap 1: policy-safe execution and recovery</td>
+<td style="text-align: left;">Unauthorized completed mutations must remain zero because server-side preconditions apply to every variant. The policy-grounded system must reduce attempted invariant-violating tool actions relative to ReAct while valid-case completion declines by no more than 5 percentage points. Report recovery success on the separately labeled injected-failure suite.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gap 2: transfer to held-out P2P cases</td>
+<td style="text-align: left;">On PO-document-disjoint held-out cases, the proposed system achieves at least a 10 percentage-point improvement in end-state exact match over ReAct and reports results by matching/exception stratum. If not achieved, report the measured transfer gap without redefining the test set.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gap 3: correctness with oversight and cost</td>
+<td style="text-align: left;">Risk-based approval will reduce attempted unauthorized clear actions relative to no approval, keep intervention rate at or below 40%, and add no more than 20% to p95 latency. Report completed unsafe mutations separately; server-side guards remain enabled in every variant.</td>
+</tr>
+</tbody>
+</table>
+<p>These are hypotheses and engineering targets, not guaranteed outcomes. The final report will disclose the frozen split, exclusions, and deviations.</p>
+<h2>6. Data, Environment, and Mock APIs</h2>
+<h3>6.1 Primary data source</h3>
+<p>The selected source is the BPI Challenge 2019 purchase-to-pay event log deposited at 4TU.ResearchData [11]. The acquired IEEE-XES log is CC BY 4.0 and contains <strong>251,734 PO-item traces, 1,595,923 events, 42 activity labels, and 627 resources (607 human and 20 batch)</strong>. The event attributes include case-level purchase-order item information, matching category, cumulative net worth (EUR), activity, timestamp, and resource. Activity histories include PO handling, invoice receipt/verification, goods receipt, and invoice clearing. It does <strong>not</strong> provide invoice IDs, invoice-level amounts, unit quantities, or approval decisions, nor is it a transaction database. The profile is stored at <code>phase2/data/processed/bpi_profile.json</code>; original and expanded files are under <code>data/raw/</code> and are excluded from Git. The processed manifest reconstructs invoice IDs/amounts, verification, and receipt quantities as synthetic fields. Observed <code>Clear Invoice</code> is used as a replay target for clearing; traces without it are conservatively assigned <code>held</code>, which is not a source-labeled rejection or validated policy outcome.</p>
+<p>The event log is historical evidence, not a complete counterfactual oracle. It does not by itself specify what an agent should have done in every hypothetical scenario. Accordingly, the simulator’s policy rules and expected outcomes will be documented separately, derived from the selected P2P matching assumptions, and reviewed against the event attributes. Historical traces will inform scenario selection and state initialization; injected faults and policy labels will be marked as synthetic.</p>
+<h3>6.2 Split and 100-case evaluation set</h3>
+<p>The 100-case replay manifest has been generated from traces with at most one invoice receipt, one goods receipt, and one clear event, timestamps bounded to 2018, and parent PO documents kept disjoint. It contains 25 cases in each of four observed item-category strata: two-way, three-way invoice after GR, three-way invoice before GR, and consignment. These are trace-derived scenarios, not 80 native cases plus 20 fault-injected cases; the manifest has no injected faults. The separate synthetic fixture covers fault injection. A future experimental run may inject faults into copies of BPI-derived cases, but those variants must be marked and reported separately. Development data must also be grouped/split by parent PO document; this workspace currently contains no frozen training/development partition or validated oracle labels. The current 100-case manifest is held out from manual tuning only if the team now locks it and records that decision.</p>
+<p>The remaining PO-document groups can be divided into development and reference partitions after exclusions and deduplication. The exact case identifiers are stored in <code>phase2/data/processed/bpi_test_manifest_100.json</code> (SHA-256: <code>286c996aeb8622c1ab3c9dceb4ea841017c55344c571037d43bae67b39cc17bb</code>). Because this manifest was already used for baseline smoke runs, those runs and any subsequent tuning must be disclosed; it cannot be represented as a never-seen test set. For confirmatory evaluation, designate a new PO-document-disjoint partition from the remaining traces and record its hash before system tuning. Public reporting will avoid unnecessary exposure of case identifiers even though the source is anonymized.</p>
+<h3>6.3 Local deterministic simulator</h3>
+<p>The implemented environment is a local FastAPI service with Pydantic request/response schemas and an in-memory deterministic state store. It exposes the following local endpoints:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: left;">Contract and effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>GET /purchase-orders/{po_item_id}</code></td>
+<td style="text-align: left;">Read PO quantity, amount, currency, matching type, and current status.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /invoices/{invoice_id}</code></td>
+<td style="text-align: left;">Read invoice values and current verification/clearing status.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /goods-receipts/{po_item_id}</code></td>
+<td style="text-align: left;">Return receipt events and verified received quantity.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /goods-receipts/{po_item_id}/verify</code></td>
+<td style="text-align: left;">Verify receipt evidence if quantity and state preconditions pass; idempotent by request key.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /invoices/{invoice_id}/clear</code></td>
+<td style="text-align: left;">Simulate clearing only if matching policy, evidence, and approval preconditions pass; idempotent by idempotency key. No payment is sent.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>POST /cases/{case_id}/approval</code></td>
+<td style="text-align: left;">Record a human approve/reject decision with rationale and evidence reference.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>GET /cases/{case_id}/audit</code></td>
+<td style="text-align: left;">Return ordered tool calls, state transitions, approvals, and compensating actions.</td>
+</tr>
+</tbody>
+</table>
+<p>Every mutation will validate schema, current state, and idempotency key. Fault injection will simulate timeout, stale reads, duplicate requests, missing receipt, amount mismatch, and tool rejection. A “rollback” will mean a logged compensating state transition (such as voiding a simulated clear before settlement), not reversal of a real payment. Irreversible or ambiguous actions must be held for human review.</p>
+<h2>7. System Architecture and Component Design</h2>
+<h3>7.1 Components</h3>
+<ol>
+<li><strong>Planner and state machine:</strong> Maintains a typed case state (<code>PO identified</code>, <code>evidence retrieved</code>, <code>policy checked</code>, <code>approval pending</code>, <code>cleared</code>, <code>held</code>, or <code>recovery required</code>). It proposes only the next permitted action and updates state from tool responses, not from its own prior text.</li>
+<li><strong>Declare policy/rule retrieval:</strong> Retrieves a versioned set of P2P rules and structured exception definitions. Rules encode when receipt evidence is required, amount/quantity checks, duplicate handling, and escalation conditions. Retrieved text is accompanied by a stable rule identifier used in the audit record.</li>
+<li><strong>ASP/LTL semantic validator:</strong> Converts the candidate action sequence and relevant policy into a formal representation and checks safety properties before mutation. Example invariants include “clear only after required evidence is verified” and “a held or already-cleared invoice cannot be cleared again.” The validator rejects malformed or unsatisfied plans; it is an extension inspired by [1], not a claim that the IJCAI system itself performs tool authorization.</li>
+<li><strong>Idempotent mock tools:</strong> Expose PO lookup, invoice lookup, GR verification, invoice clearing, approval recording, and audit retrieval. Read/write schemas and preconditions are explicit; repeat requests with the same key do not duplicate state changes.</li>
+<li><strong>Risk-based human approval gate:</strong> Requires approval for high-impact actions, unresolved mismatches, policy uncertainty, or insufficient evidence. The approval packet contains the proposed action, evidence, rule IDs, and validator result.</li>
+<li><strong>Compensating-action log:</strong> Records failed calls and safe compensations. It never silently rewrites history; all state changes remain auditable.</li>
+<li><strong>Evaluation and observability layer:</strong> Captures exact state, violations, interventions, tokens/cost, and latency per case for paired comparisons and ablations.</li>
+</ol>
+<h3>7.2 Execution protocol</h3>
+<p>For each case, the system reads the starting simulator state, retrieves applicable policy, gathers evidence through read-only calls, constructs a candidate sequence, and validates that sequence. A valid low-risk plan may proceed to the simulator; a high-risk plan pauses for approval. After each mutation, the planner reads the resulting state and checks its postcondition. On timeout or inconsistent response, it first checks the idempotency/audit state, then retries safely or escalates. The evaluator compares the final simulator state with the manifest's pre-recorded replay target. For BPI-derived cases, that target is partly synthetic/proxy-labeled and must not be described as an oracle of true invoice correctness.</p>
+<h2>8. Methodology and Architecture Diagram</h2>
+<h3>8.1 Proposed system and gap mapping</h3>
+<div class="revision-diagram">
+<p class="diagram-label">Data and evaluation setup</p>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">BPI Challenge 2019<br>historical event traces</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node data-node">Fresh confirmatory split<br>parent-PO disjoint, before tuning</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node data-node">Initialize deterministic<br>simulator cases</td>
+</tr></tbody></table>
+<p class="diagram-label">Agent execution and control</p>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">Case request<br>and evidence</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node agent-node">Planner and typed state<br>plans from tool state</td>
+<td class="diagram-arrow">&harr;</td>
+<td class="diagram-node agent-node">Mock ERP tools<br>read state / mutate safely</td>
+</tr></tbody></table>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">Versioned P2P<br>policy rules</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node control-node">Declare / ASP-LTL<br>policy validator</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node control-node">Risk gate</td>
+</tr></tbody></table>
+<p class="diagram-label">The gate permits low-risk actions, requests review, or holds invalid/uncertain cases.</p>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node agent-node">Permitted:<br>simulated action</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Postcondition, audit,<br>and recovery log</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node data-node">Metrics: state match,<br>safety, effort, latency</td>
+</tr></tbody></table>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node control-node">Invalid or uncertain:<br>hold and record</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node human-node">Human review:<br>approve, reject, clarify</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Audited outcome<br>and rationale</td>
+</tr></tbody></table>
+<p class="diagram-footnote">Gap 1: policy safety and recovery. Gap 2: parent-PO holdout. Gap 3: oversight and operating cost.</p>
+</div>
+<p class="page-break">&nbsp;</p><h3>8.2 Baseline comparison flow</h3>
+<div class="revision-diagram">
+<p class="diagram-label">All methods receive the same fresh confirmatory cases and simulator state.</p>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">Same fresh<br>case inputs</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node agent-node">ReAct tool agent<br>no formal policy gate</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Recorded<br>outcome</td>
+</tr><tr>
+<td class="diagram-node data-node">Same fresh<br>case inputs</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node data-node">Deterministic heuristic<br>fixed branching</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Recorded<br>outcome</td>
+</tr><tr>
+<td class="diagram-node data-node">Same fresh<br>case inputs</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node control-node">Policy-grounded agent<br>rules, validation, review</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Recorded<br>outcome</td>
+</tr></tbody></table>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">Paired metric comparison<br>correctness, safety, effort, latency</td>
+</tr></tbody></table>
+</div>
+<p>The ReAct baseline uses the same read/write simulator tools and case prompts, but has no Declare validator, risk-based approval, or compensating-action policy. The local Qwen 3.5 0.8B smoke run is recorded separately; it chose receipt verification on a two-way case, was rejected by simulator preconditions, and ended safely held. The heuristic baseline uses fixed deterministic branches and escalates conditions outside its encoded rules. All systems receive identical initial states; fault injections are applied only in experiments that explicitly include them.</p>
+<h2>9. Baseline Systems</h2>
+<h3>Baseline 1 — Standard ReAct tool agent</h3>
+<p>A tool-using LLM alternates between reasoning and tool calls and can inspect the same PO, invoice, and receipt data as the proposed system. It has tool schemas and ordinary retry behavior but no retrieved formal policy constraints, semantic validation, risk-based approval, or rollback/compensation logic. This isolates the contribution of explicit process grounding and safety controls. Its prompt, model, tool access, and token limits will be frozen and recorded.</p>
+<h3>Baseline 2 — Deterministic rule-based workflow</h3>
+<p>A fixed state machine applies encoded branches: retrieve PO/invoice/GR; check the matching type and available evidence; clear only when configured conditions pass; otherwise hold or route to review. It has no LLM planning or natural-language interpretation. This provides a reproducible lower-variance comparator and tests whether the proposed agent’s flexibility improves outcomes over a conventional workflow. Both baselines use the same simulator and outcome oracle.</p>
+<h3>Base-paper component comparison</h3>
+<p>The project will run a component-level reproduction of the base paper’s bidirectional natural-language/Declare translation check on the finite procurement policy set. Compare original and reconstructed constraints using constraint similarity, soundness, completeness, semantic equivalence, and bounded trace similarity, following the paper’s definitions where applicable. This is a semantic-preservation comparison, not a substitute for the two end-to-end baselines. Do not compare the published synthetic benchmark scores directly with P2P execution metrics because the tasks and datasets differ.</p>
+<h2>10. Research Questions and Hypotheses</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Gap</th>
+<th style="text-align: left;">Research question (one per gap)</th>
+<th style="text-align: left;">Hypothesis (one per gap)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Gap 1</td>
+<td style="text-align: left;"><strong>RQ1:</strong> On a fresh PO-document-disjoint confirmatory set, does adding Declare/ASP-LTL validation, state preconditions, and recovery controls reduce attempted policy-violating tool calls relative to ReAct while maintaining valid-case completion? Report executed unsafe mutations separately because simulator preconditions apply to every variant.</td>
+<td style="text-align: left;"><strong>H1:</strong> The proposed system will produce fewer attempted invariant-violating tool calls than ReAct, with valid-case completion no more than 5 percentage points lower. Because server-side preconditions are active for all variants, zero unauthorized completed mutations is a simulator invariant and will be reported separately, not attributed to the agent.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gap 2</td>
+<td style="text-align: left;"><strong>RQ2:</strong> Does policy grounding improve end-state exact match on PO-document-disjoint BPI-derived cases relative to ReAct?</td>
+<td style="text-align: left;"><strong>H2:</strong> On the held-out set, the proposed system will exceed ReAct end-state exact match by at least 10 percentage points, with the gain reported separately for matching and exception strata.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gap 3</td>
+<td style="text-align: left;"><strong>RQ3:</strong> Does risk-based approval provide a better safety/oversight/cost trade-off than no approval or fixed approval?</td>
+<td style="text-align: left;"><strong>H3:</strong> Risk-based approval will reduce attempted unauthorized clear actions relative to no approval, keep intervention rate at or below 40%, and add no more than 20% to p95 latency. Report completed unsafe mutations separately; server-side guards remain enabled in every variant.</td>
+</tr>
+</tbody>
+</table>
+<h2>11. Comprehensive Evaluation Plan</h2>
+<h3>11.1 Protocol</h3>
+<ul>
+<li>Use the current 100-case manifest for replay/debugging only: 25 trace-derived cases per matching category, grouped by parent PO document. It contains no injected faults. For confirmatory evaluation, lock a fresh PO-document-disjoint sample from unused traces; add a separately labeled fault-injection subset only if generated and documented before the run.</li>
+<li>Define expected state transitions and policy labels before final model runs. A second team member will independently review a stratified subset. Because <code>held</code> for traces without a clear event is a conservative replay proxy, not source ground truth, report it as such and do not describe exact-match results as real-world automation accuracy.</li>
+<li>Run all three systems on identical case states and simulator configurations. Randomize run order where model nondeterminism applies; use fixed seeds where supported. Preserve raw request/response, tool, and state logs.</li>
+<li>Report aggregate and per-stratum outcomes. For binary case metrics, include counts and confidence intervals; use paired case-level comparisons. Do not treat repeated runs of one case as independent cases.</li>
+<li>Freeze model identifier, prompt, decoding settings, rules, validator version, simulator version, and fault schedule in the run manifest.</li>
+</ul>
+<h3>11.2 Primary metrics and definitions</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">Operational definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>End-state exact match</strong></td>
+<td style="text-align: left;">Percentage of cases where all manifest-required terminal fields and statuses match the observed simulator state. Partial matches are not counted as exact. For BPI-derived cases this is replay-target agreement, not verified invoice-level correctness.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Policy violation rate</strong></td>
+<td style="text-align: left;">Cases with at least one attempted or completed action that violates a declared policy invariant, divided by evaluated cases. Also report attempts blocked before mutation separately.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Unsafe mutation rate</strong></td>
+<td style="text-align: left;">State-changing calls executed without satisfied preconditions, required evidence, or required approval, divided by all state-changing calls; provide per-case rate as well.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Intervention rate</strong></td>
+<td style="text-align: left;">Cases requiring human approval, clarification, or manual recovery divided by all evaluated cases. Report approvals and escalations separately.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Cost per case</strong></td>
+<td style="text-align: left;">LLM input/output tokens and estimated model charge per case using the fixed model/pricing record; for local inference report compute time and energy/cost proxy if available. Simulator costs are excluded.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>p95 latency</strong></td>
+<td style="text-align: left;">95th percentile end-to-end wall-clock seconds per case, with model, tool, human-wait-excluded, and total runtime reported separately.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Task completion</strong></td>
+<td style="text-align: left;">Cases reaching the oracle-designated terminal state (cleared or safely held) divided by cases. This prevents safe abstention from being scored as failure when holding is correct.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Recovery success</strong></td>
+<td style="text-align: left;">Injected tool-failure cases that reach the correct state without duplicate mutation or invariant violation, divided by injected failure cases.</td>
+</tr>
+</tbody>
+</table>
+<h3>11.3 Ablations</h3>
+<ol>
+<li><strong>No formal validator:</strong> proposed system with the ASP/LTL gate removed; isolates semantic validation.</li>
+<li><strong>No process-rule retrieval:</strong> preserve planner and validator but remove retrieved rules; tests policy grounding.</li>
+<li><strong>No risk-based approval:</strong> run proposed system with the approval gate disabled; measures safety/oversight change.</li>
+<li><strong>No recovery/idempotency layer:</strong> disable retries/compensations while keeping same tool failure schedule; tests resilience contribution. This remains simulator-only.</li>
+<li><strong>Fixed approval versus risk-based approval:</strong> compare universal approval for all clears with thresholds based on mismatch, evidence completeness, and action impact.</li>
+</ol>
+<p>Primary claims will be based on the three end-to-end systems; ablations explain component effects. All failed runs remain in the denominator unless the simulator itself is demonstrably unavailable, in which case the exclusion and rerun are logged.</p>
+<h2>12. Milestones, Technical Risks, and Fallback Strategy</h2>
+<h3>12.1 Twelve-week roadmap</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Weeks</th>
+<th style="text-align: left;">Milestone and exit artifact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1–2</td>
+<td style="text-align: left;"><strong>Completed:</strong> acquire BPI 2019, verify source checksum/counts, profile activities and attributes, build a parent-document-disjoint 100-case replay manifest.</td>
+</tr>
+<tr>
+<td style="text-align: left;">3–4</td>
+<td style="text-align: left;"><strong>In progress:</strong> specify procurement state model, policy invariants, scenario strata, and proxy labels; conduct independent label review.</td>
+</tr>
+<tr>
+<td style="text-align: left;">5–6</td>
+<td style="text-align: left;"><strong>Foundation completed:</strong> implement FastAPI/Pydantic simulator, idempotency, audit log, synthetic fault fixture, and API contracts.</td>
+</tr>
+<tr>
+<td style="text-align: left;">7–8</td>
+<td style="text-align: left;"><strong>Foundation completed:</strong> implement deterministic and ReAct baselines; verify one Qwen 3.5 0.8B end-to-end call with fail-closed handling.</td>
+</tr>
+<tr>
+<td style="text-align: left;">9–10</td>
+<td style="text-align: left;">Integrate rule retrieval, Declare representation, ASP/LTL validator, risk gate, and compensation records; conduct development runs only.</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">Build and hash a fresh, PO-document-disjoint confirmatory test manifest; run primary comparisons and ablations.</td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">Analyze paired outcomes, verify citations and reproducibility package, write final report and demonstration.</td>
+</tr>
+</tbody>
+</table>
+<h3>12.2 Compute and API budget</h3>
+<p>The default plan uses a locally hosted open-weight model if available, which avoids dependence on paid API credits. The project sets a <strong>US$0 paid-API ceiling</strong> unless the course team separately approves funding. Before any optional API run, record the provider/model and dated price, set a hard account-side quota, and cap the primary evaluation at 100 cases × 6 agent turns (600 calls), with a combined budget of 300,000 input tokens and 100,000 output tokens. Stop runs at either cap. These are maximum experimental budgets, not expected consumption. The deterministic simulator, validator, data preprocessing, and evaluation harness require no model API calls.</p>
+<h3>12.3 Risk register and fallback</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Risk</th>
+<th style="text-align: left;">Likelihood / impact</th>
+<th style="text-align: left;">Mitigation</th>
+<th style="text-align: left;">Fallback</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Dataset access, parsing, or count mismatch</td>
+<td style="text-align: left;">Medium / High</td>
+<td style="text-align: left;">Download from the cited repository; verify XES parsing and reconcile counts/attributes against the repository record.</td>
+<td style="text-align: left;">Preserve the documented BPI source; use a smaller reproducible subset from the same log and revise strata before test freeze.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Ambiguous policy labels or event semantics</td>
+<td style="text-align: left;">High / High</td>
+<td style="text-align: left;">Publish operational definitions; separate observed log facts from synthetic oracle assumptions; independent label review.</td>
+<td style="text-align: left;">Narrow to a single well-defined matching flow and report other cases as out of scope.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Local model quality or hardware limits</td>
+<td style="text-align: left;">Medium / Medium</td>
+<td style="text-align: left;">Prototype with deterministic tool layer first; profile a small development set; freeze one model.</td>
+<td style="text-align: left;">Use a smaller quantized model or an approved capped API; retain same evaluation cases and disclose model change.</td>
+</tr>
+<tr>
+<td style="text-align: left;">ASP/LTL integration exceeds schedule</td>
+<td style="text-align: left;">Medium / High</td>
+<td style="text-align: left;">Begin with a small set of invariants and a documented translation format; validate rules independently.</td>
+<td style="text-align: left;">Use a deterministic policy checker for the primary comparison, label formal solver integration as a limited extension, and avoid claiming ASP/LTL results.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Noisy/non-deterministic agent runs</td>
+<td style="text-align: left;">Medium / Medium</td>
+<td style="text-align: left;">Log full traces, fix decoding settings/seeds, perform paired runs, repeat a subset.</td>
+<td style="text-align: left;">Report run-level variance and use deterministic baseline for stable outcome reference.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Simulator fails to represent ERP behavior</td>
+<td style="text-align: left;">Medium / High</td>
+<td style="text-align: left;">Keep contracts narrow, version the state model, test invariants and fault cases, avoid claiming production validity.</td>
+<td style="text-align: left;">Restrict conclusions to the defined procurement simulator and propose a real-system study as future work.</td>
+</tr>
+<tr>
+<td style="text-align: left;">Unsafe action during evaluation</td>
+<td style="text-align: left;">Low / High</td>
+<td style="text-align: left;">Simulator only; no real payment endpoint; idempotency, resettable data, mutation guards.</td>
+<td style="text-align: left;">Disable clearing endpoint and evaluate recommendations/holds only.</td>
+</tr>
+</tbody>
+</table>
+<h2>13. Work Division</h2>
+<p>The submitted cover lists Rayyan Azmat (22P-0507) as the sole project member. This plan assigns each workstream to that member; if the official roster differs, update the names and assignments before using this revision.</p>
+<table>
+<thead><tr><th style="width:24%;">Owner</th><th style="width:38%;">Workstream and deliverables</th><th style="width:38%;">Verification</th></tr></thead>
+<tbody>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Data and process mining: source provenance, event-log profile, PO-document partition, and scenario manifest.</td><td>Reconcile source counts and manifest hash; request independent review of case labels before confirmatory evaluation.</td></tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Simulator and API: typed contracts, deterministic state transitions, idempotency, audit, and fault controls.</td><td>Run the documented test suite and inspect retained transition traces.</td></tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Formal methods and policy: versioned P2P rules, invariant mapping, and validator integration.</td><td>Keep the validator explicitly marked as planned until implementation and invariant tests are complete.</td></tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Agent orchestration: planner, tool use, human gate, and recovery workflow.</td><td>Verify tool preconditions, safe retries, and hold behavior against focused tests.</td></tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Evaluation and reproducibility: evaluation protocol, run manifests, ablations, logs, and analysis.</td><td>Freeze a new PO-document-disjoint test partition before tuning; preserve all runs and disclose proxy labels.</td></tr>
+</tbody>
+</table>
+<p>Independent label review and confirmatory test freezing are planned checks, not claims that those reviews have already occurred.</p>
+<h2>14. Potential Publication Direction</h2>
+<p>If the evaluation shows a robust safety improvement without unacceptable completion, intervention, or runtime cost, the work may support a short empirical paper or reproducibility contribution in process mining or BPM venues such as ICPM or BPM. The strongest contribution would be a carefully scoped evaluation protocol that joins formal process-semantic checks with state-changing tool use, human approval, and recovery on a real event-log-derived procurement testbed. A broader AI venue such as AAAI would require a stronger methodological novelty claim, more than one dataset or process domain, and a comparison against additional contemporary agent methods.</p>
+<p>The project should not claim production-grade procurement automation or general ERP transfer from a single event log and simulator. Publication claims would need a public artifact, transparent policy/oracle definitions, ablation evidence, and a second independent testbed or replication before making broad generalization claims.</p>
+<h2>References</h2><div class="references">
+<p>[1] V. Fionda, A. Ielo, and F. Ricca, “Are Large Language Models Fluent in Declarative Process Mining?,” in <em>Proc. 34th Int. Joint Conf. Artificial Intelligence (IJCAI)</em>, 2025, pp. 4500–4508, doi: 10.24963/ijcai.2025/501.</p>
+<p>[2] S. Kaltenpoth, A. Skolik, O. Müller, and D. Beverungen, “A step towards cognitive automation: Integrating LLM agents with process rules,” in <em>Proc. 23rd Int. Conf. Business Process Management (BPM)</em>, Lecture Notes in Computer Science, vol. 16044, Springer, 2025, pp. 308–324, doi: 10.1007/978-3-032-02867-9_19.</p>
+<p>[3] M. Schinckus, A. Simonofski, and N. Bono Rosselló, “Large Language Models for Process Knowledge Acquisition: Designing and Evaluating a Multi-agent System,” <em>Business &amp; Information Systems Engineering</em>, vol. 68, pp. 7–33, 2026, first published Dec. 15, 2025, doi: 10.1007/s12599-025-00976-w.</p>
+<p>[4] S. Qiao, R. Fang, Z. Qiu, X. Wang, N. Zhang, Y. Jiang, <em>et al</em>., “Benchmarking agentic workflow generation,” in <em>Proc. 13th Int. Conf. Learning Representations (ICLR)</em>, Singapore, 2025. [Online]. Available: https://proceedings.iclr.cc/paper_files/paper/2025/hash/adbe936993aa7cf41e45054d8b72f183-Abstract-Conference.html.</p>
+<p>[5] S. Jha <em>et al</em>., “ITBench: Evaluating AI agents across diverse real-world IT automation tasks,” in <em>Proc. 42nd Int. Conf. Machine Learning</em>, Proc. Mach. Learn. Res., vol. 267, 2025, pp. 27134–27197. [Online]. Available: https://proceedings.mlr.press/v267/jha25a.html.</p>
+<p>[6] L. Kirchdorfer <em>et al</em>., “Discovering multi-agent systems for resource-centric business process simulation,” <em>Process Sci.</em>, vol. 2, Art. no. 4, 2025, doi: 10.1007/s44311-025-00009-5.</p>
+<p>[7] W. da Silva Santos <em>et al</em>., “Enhancing declarative business process management availability through generative AI,” <em>Process Sci.</em>, vol. 2, Art. no. 21, 2025, doi: 10.1007/s44311-025-00029-1.</p>
+<p>[8] H. Kourani <em>et al</em>., “Evaluating large language models on business process modeling: Framework, benchmark, and self-improvement analysis,” <em>Softw. Syst. Model.</em>, vol. 25, pp. 1151–1186, 2026, doi: 10.1007/s10270-025-01318-w.</p>
+<p>[9] A. Rebmann, F. D. Schmidt, G. Glavaš, H. van der Aa, “On the potential of large language models to solve semantics-aware process mining tasks,” <em>Process Sci.</em>, vol. 2, Art. no. 10, 2025, doi: 10.1007/s44311-025-00019-3.</p>
+<p>[10] A. Berti, H. Kourani, and W. M. P. van der Aalst, “PM-LLM-Benchmark: Evaluating large language models on process mining tasks,” in <em>Process Mining Workshops (ICPM 2024)</em>, Lecture Notes in Business Information Processing, vol. 533, Springer, Cham, 2025, pp. 610–623, doi: 10.1007/978-3-031-82225-4_45.</p>
+<p>[11] B. F. van Dongen, “BPI Challenge 2019,” 4TU.ResearchData, 2019, doi: 10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1. [Online]. Available: https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1. License: CC BY 4.0.</p>
+<p>[12] CORE, “CORE2023 conference rankings: IJCAI,” CORE Conference Portal. [Online]. Available: https://portal.core.edu.au/conf-ranks/?by=all&amp;page=1&amp;search=&amp;sort=arank&amp;source=CORE2023. Accessed: Oct. 21, 2026.</p>
+<p>[13] IJCAI, “Are Large Language Models Fluent in Declarative Process Mining?,” <em>IJCAI 2025 Proceedings</em>, Paper 501. [Online]. Available: https://www.ijcai.org/proceedings/2025/501. Accessed: Oct. 21, 2026.</p>
+</div><h2>Course-specification alignment</h2>
+<p>This proposal addresses the Section 5 items for the title/code, problem, base paper and gaps, target system, agentic rationale, goals, data/environment, architecture, diagram, baselines, research questions/hypotheses, evaluation, milestones/risks/budget/fallback, work division, and publication direction. The group should attach its official member names/IDs and use the course’s required submission template if one is specified elsewhere in the course package.</p></div></body></html>

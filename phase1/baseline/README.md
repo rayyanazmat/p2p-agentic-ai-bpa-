@@ -139,7 +139,7 @@ Make meaningful commits under each contributor's own account; a single generated
 
 ## Limitations and next implementation steps
 
-- BPI Challenge 2019 has not been downloaded or parsed in this repository yet.
+- Raw BPI Challenge 2019 files are not included in this initial baseline snapshot and are excluded from Git. The combined Phase 1 report records later local acquisition and profiling; its derived transaction fields and replay outcomes are proxies, not source ground truth.
 - The checked-in synthetic oracle is intentionally simple and must not be presented as a validated procurement policy or production behavior.
 - Hosted model integration is optional and cannot run without provider credentials; the default offline backend does not count as an LLM experiment.
 - The simulator records approval decisions but the initial baselines do not implement the proposed risk-based approval policy, Declare retrieval, ASP/LTL validation, or compensating-action workflow. Those are the next system increments.

@@ -10,6 +10,10 @@ This folder preserves the Phase 1 deliverables and the technical baseline that P
 
 The original proposal is included in the combined report. The later Phase 2-updated proposal draft is not represented as the original Phase 1 submission.
 
+## Post-submission revision
+
+The [revised review PDF](revision/Phase1_AI4015_22P-0507_revised_not_submitted.pdf) and [HTML source](revision/Phase1_AI4015_22P-0507_revised_not_submitted.html) render the architecture flows as diagrams and align work division to the sole member listed on the submitted cover. Rebuild with [`build_revised_report.py`](revision/build_revised_report.py). The submitted PDF and HTML above remain unchanged; the revised copy is not represented as a course resubmission. See [`revision/README.md`](revision/README.md) for limitations.
+
 ## Baseline code
 
 [`baseline/`](baseline/) is a snapshot of the initial technical foundation from commit `b32bceb` in the repository history. It contains the deterministic P2P simulator, initial heuristic and ReAct-style baselines, synthetic test manifest, README, and tests. Phase 2's evolved implementation is in [`../phase2/`](../phase2/).
