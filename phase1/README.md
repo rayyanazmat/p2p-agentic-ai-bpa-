@@ -12,7 +12,7 @@ The original proposal is included in the combined report. The later Phase 2-upda
 
 ## Phase 1 report
 
-The report PDF and HTML above are the current Phase 1 versions. They render the architecture and comparison flows as diagrams, align the work plan with the listed author, and clarify the comparison and safety hypotheses. Rebuild them in place with [`build_phase1_report.py`](build_phase1_report.py) (requires LibreOffice). Repository updates do not change the copy previously submitted through the course portal; the original versions remain available in Git history.
+The report PDF and HTML above are the current Phase 1 versions. They use a restrained academic serif layout, consistent headings, readable tables, and clean page breaks; the architecture and comparison flows are rendered as diagrams. The work plan aligns with the listed author, and the comparison and safety hypotheses are clarified. Rebuild in place with [`build_phase1_report.py`](build_phase1_report.py) (requires LibreOffice). Repository updates do not change the copy previously submitted through the course portal; the original versions remain available in Git history.
 
 ## Baseline code
 

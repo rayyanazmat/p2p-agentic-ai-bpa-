@@ -11,6 +11,81 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "Phase1_AI4015_22P-0507.html"
 
+REPORT_STYLE = """
+@page { size: A4 portrait; margin: 22mm 22mm 20mm; }
+body { font-family: 'Liberation Serif', serif; font-size: 11pt;
+       line-height: 1.22; color: #111; text-align: justify; }
+h1, h2, h3, h4 { color: #111; page-break-after: avoid; }
+h1 { font-size: 17pt; margin: 0 0 12pt; }
+h2 { font-size: 13.5pt; margin: 14pt 0 6pt; }
+h3 { font-size: 11.5pt; margin: 10pt 0 4pt; }
+h4 { font-size: 11pt; margin: 8pt 0 3pt; }
+p { margin: 0 0 6pt; text-indent: 1em; orphans: 2; widows: 2; }
+li { margin: 2pt 0; }
+blockquote { border-left: 2pt solid #777; margin: 8pt 0;
+             padding: 4pt 10pt; background: #f5f5f5; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt;
+        font-size: 9.5pt; line-height: 1.15; table-layout: auto; }
+th, td { border-top: 0.5pt solid #777; border-bottom: 0.5pt solid #777;
+         border-left: 0; border-right: 0; padding: 4pt;
+         vertical-align: top; overflow-wrap: anywhere; text-align: left; }
+th { background: #f0f0f0; color: #111; text-align: left; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+pre { background: #f5f5f5; border: 0.5pt solid #aaa; padding: 7pt;
+      white-space: pre-wrap; font-family: 'Liberation Mono', monospace;
+      font-size: 9pt; line-height: 1.15; }
+code { font-family: 'Liberation Mono', monospace; font-size: 0.9em; }
+a { color: #111; text-decoration: none; }
+hr { border: 0; border-top: 0.7pt solid #777; margin: 12pt 0; }
+.cover { min-height: 245mm; padding: 8mm 5mm 0; box-sizing: border-box;
+         page-break-after: avoid; text-align: left; }
+.cover p { text-indent: 0; }
+.cover-head { border-bottom: 1pt solid #222; padding: 0 0 12pt;
+              margin-bottom: 34pt; color: #111; }
+.cover-head .course-code { font-family: sans-serif; font-size: 10pt;
+                           font-weight: bold; letter-spacing: 1.5pt;
+                           margin: 0 0 3pt; }
+.cover-head .course-name { font-size: 15pt; font-weight: bold; margin: 0; }
+.cover-main { margin: 0 0 27pt; }
+.cover-main .eyebrow { font-family: sans-serif; font-size: 9pt;
+                       font-weight: bold; letter-spacing: 1.2pt;
+                       margin: 0 0 10pt; }
+.cover h1 { font-size: 26pt; line-height: 1.12; margin: 0 0 9pt;
+            max-width: 155mm; }
+.cover-main .subtitle { color: #444; font-size: 14pt; margin: 0; }
+.cover-rule { width: 27mm; border-top: 2pt solid #222; margin: 16pt 0 0; }
+.cover-details { width: 100%; margin: 0 0 22pt; text-align: left;
+                 font-size: 10pt; table-layout: fixed; }
+.cover-details th { width: 34mm; background: #f0f0f0; font-family: sans-serif;
+                    font-size: 8pt; letter-spacing: 0.3pt;
+                    text-transform: uppercase; }
+.cover-details td { background: #fff; }
+.cover-deliverables { border-top: 0.7pt solid #777; padding-top: 11pt;
+                      color: #444; font-size: 9.5pt; text-align: left; }
+.cover-deliverables strong { color: #111; }
+.cover-footer { margin-top: 28pt; color: #555; font-size: 9pt; }
+.references p { font-size: 10pt; line-height: 1.15; margin: 3pt 0;
+                padding-left: 22pt; text-indent: -22pt; text-align: left; }
+.section { page-break-before: always; }
+.page-break { page-break-before: always; break-before: page; margin: 0;
+              padding: 0; height: 0; font-size: 0; }
+.source-note { color: #444; font-size: 9pt; }
+.phase1-diagram { margin: 8pt 0 12pt; page-break-inside: avoid; }
+.diagram-label { margin: 6pt 0 2pt; color: #333; font: bold 9pt sans-serif;
+                 text-indent: 0; }
+.diagram-table { width: 100%; margin: 4pt 0; border-collapse: collapse;
+                 table-layout: auto; font-size: 9pt; }
+.diagram-table td { border: 0.7pt solid #666; padding: 5pt 4pt;
+                    vertical-align: middle; text-align: center; }
+.diagram-table .diagram-node { color: #111; background: #f7f7f7; }
+.diagram-table td.diagram-arrow { width: 6%; padding: 2pt 1pt;
+                                   border: 0; color: #222;
+                                   font: bold 13pt sans-serif; }
+.diagram-footnote { color: #444; font: 8pt sans-serif; margin: 5pt 0;
+                    text-indent: 0; }
+"""
+
 DIAGRAMS = (
     """<div class="phase1-diagram">
 <p class="diagram-label">Data and evaluation setup</p>
@@ -125,6 +200,19 @@ def main() -> None:
             '<p class="page-break">&nbsp;</p>' + comparison_heading,
             1,
         )
+    page_break_headings = (
+        "<h3>Matrix B — Methods, metrics, results, and gaps</h3>",
+        "<h2>8. Methodology and Architecture Diagram</h2>",
+    )
+    for heading in page_break_headings:
+        if html.count(heading) != 1:
+            raise ValueError(f"Expected one report heading: {heading}")
+        if '<p class="page-break">&nbsp;</p>' + heading not in html:
+            html = html.replace(
+                heading,
+                '<p class="page-break">&nbsp;</p>' + heading,
+                1,
+            )
     html, diagram_table_count = re.subn(
         r'<table class="diagram-table">',
         '<table class="diagram-table" border="1" bordercolor="#9aa9b8">',
@@ -197,42 +285,25 @@ def main() -> None:
         elif revised not in html:
             raise ValueError(f"Expected original or updated report text: {original[:80]!r}")
 
-    update_note = (
-        '<div class="phase1-update-note"><strong>PHASE 1 REPORT — UPDATED IN THE PROJECT REPOSITORY.</strong> '
-        "The repository copy includes clearer rendered diagrams, a roster-aligned work plan, and "
-        "more precise comparison and safety hypotheses. Updates here do not change the copy "
-        "previously submitted through the course portal.</div>"
+    html, note_count = re.subn(
+        r'<div class="phase1-update-note">.*?</div>',
+        "",
+        html,
+        count=1,
+        flags=re.DOTALL,
     )
-    if 'class="phase1-update-note"' not in html:
-        if "<body>" not in html:
-            raise ValueError("Could not locate the report body")
-        html = html.replace("<body>", "<body>" + update_note, 1)
+    if note_count > 1:
+        raise ValueError("Expected at most one repository update note")
 
-    style = """
-.phase1-update-note { margin: 8pt 0 12pt; padding: 8pt 10pt;
-                 border: 1.5pt solid #b9852d; background: #fff4df;
-                 color: #684c1b; font: bold 9pt sans-serif; }
-.phase1-diagram { margin: 8pt 0 12pt; page-break-inside: avoid; }
-.diagram-label { margin: 6pt 0 2pt; color: #536779; font: bold 9pt sans-serif; }
-.diagram-table { width: 100%; margin: 3pt 0; border-collapse: separate;
-                 border-spacing: 3pt; table-layout: fixed; }
-.diagram-table td { padding: 5pt; vertical-align: middle;
-                    text-align: center; }
-.diagram-table .diagram-node { border: 1.2pt solid #657587; border-radius: 7pt;
-                               font: 9pt sans-serif; color: #243746; }
-.diagram-table .data-node { background-color: #edf4fb; border-color: #3973a5; }
-.diagram-table .agent-node { background-color: #eaf5f2; border-color: #31826f; }
-.diagram-table .control-node { background-color: #fff4df; border-color: #b9852d; }
-.diagram-table .human-node { background-color: #f4effa; border-color: #8062a6; }
-.diagram-table .audit-node { background-color: #eef1f4; border-color: #657587; }
-.diagram-table .diagram-arrow { width: 6%; padding: 2pt 0; color: #42627f;
-                                font: bold 15pt sans-serif; }
-.diagram-footnote { color: #536779; font: 8pt sans-serif; margin: 5pt 0; }
-"""
-    if ".phase1-update-note {" not in html:
-        if "</style>" not in html:
-            raise ValueError("Could not locate the report stylesheet")
-        html = html.replace("</style>", style + "</style>", 1)
+    html, style_count = re.subn(
+        r"<style>.*?</style>",
+        "<style>" + REPORT_STYLE + "</style>",
+        html,
+        count=1,
+        flags=re.DOTALL,
+    )
+    if style_count != 1:
+        raise ValueError("Expected one report stylesheet to replace")
     OUTPUT.write_text(html, encoding="utf-8")
 
     with tempfile.TemporaryDirectory(prefix="lo-phase1-report-") as profile:

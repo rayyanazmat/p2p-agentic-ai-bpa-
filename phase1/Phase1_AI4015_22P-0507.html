@@ -1,82 +1,77 @@
 <!doctype html><html><head><meta charset='utf-8'><style>
-@page { size: A4 portrait; margin: 18mm 17mm 18mm 17mm; }
+@page { size: A4 portrait; margin: 22mm 22mm 20mm; }
 body { font-family: 'Liberation Serif', serif; font-size: 11pt;
-       line-height: 1.28; color: #17202a; }
-h1 { font-size: 20pt; color: #183153; page-break-after: avoid; }
-h2 { font-size: 15pt; color: #183153; page-break-after: avoid; }
-h3 { font-size: 12pt; color: #23466d; page-break-after: avoid; }
-h4 { font-size: 11pt; color: #23466d; page-break-after: avoid; }
-p { margin: 5pt 0 7pt; orphans: 2; widows: 2; }
+       line-height: 1.22; color: #111; text-align: justify; }
+h1, h2, h3, h4 { color: #111; page-break-after: avoid; }
+h1 { font-size: 17pt; margin: 0 0 12pt; }
+h2 { font-size: 13.5pt; margin: 14pt 0 6pt; }
+h3 { font-size: 11.5pt; margin: 10pt 0 4pt; }
+h4 { font-size: 11pt; margin: 8pt 0 3pt; }
+p { margin: 0 0 6pt; text-indent: 1em; orphans: 2; widows: 2; }
 li { margin: 2pt 0; }
-blockquote { border-left: 3px solid #5681a8; margin: 8pt 0;
-             padding: 4pt 10pt; background: #f2f6fa; }
-table { border-collapse: collapse; width: 100%; font-size: 11pt;
-        line-height: 1.18; table-layout: fixed; }
-th, td { border: 0.5pt solid #9aa9b8; padding: 3pt; vertical-align: top;
-         overflow-wrap: anywhere; }
-th { background: #e6edf4; color: #183153; }
+blockquote { border-left: 2pt solid #777; margin: 8pt 0;
+             padding: 4pt 10pt; background: #f5f5f5; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt;
+        font-size: 9.5pt; line-height: 1.15; table-layout: auto; }
+th, td { border-top: 0.5pt solid #777; border-bottom: 0.5pt solid #777;
+         border-left: 0; border-right: 0; padding: 4pt;
+         vertical-align: top; overflow-wrap: anywhere; text-align: left; }
+th { background: #f0f0f0; color: #111; text-align: left; }
 thead { display: table-header-group; }
 tr { page-break-inside: avoid; }
-pre { background: #f3f5f7; border: 0.5pt solid #d0d7de; padding: 7pt;
+pre { background: #f5f5f5; border: 0.5pt solid #aaa; padding: 7pt;
       white-space: pre-wrap; font-family: 'Liberation Mono', monospace;
-      font-size: 11pt; line-height: 1.18; }
+      font-size: 9pt; line-height: 1.15; }
 code { font-family: 'Liberation Mono', monospace; font-size: 0.9em; }
-a { color: #165a91; text-decoration: underline; }
-hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
-.cover { min-height: 245mm; padding: 8mm 5mm 0; text-align: left; }
-.cover-head { border-bottom: 2pt solid #2f6c8f; padding: 0 0 12pt;
-              margin-bottom: 34pt; color: #183153; }
-.cover-head .course-code { font-family: sans-serif; font-size: 11pt;
-                           font-weight: bold; letter-spacing: 2pt;
-                           color: #2f6c8f; margin: 0 0 3pt; }
-.cover-head .course-name { font-size: 16pt; font-weight: bold;
-                           margin: 0; }
+a { color: #111; text-decoration: none; }
+hr { border: 0; border-top: 0.7pt solid #777; margin: 12pt 0; }
+.cover { min-height: 245mm; padding: 8mm 5mm 0; box-sizing: border-box;
+         page-break-after: avoid; text-align: left; }
+.cover p { text-indent: 0; }
+.cover-head { border-bottom: 1pt solid #222; padding: 0 0 12pt;
+              margin-bottom: 34pt; color: #111; }
+.cover-head .course-code { font-family: sans-serif; font-size: 10pt;
+                           font-weight: bold; letter-spacing: 1.5pt;
+                           margin: 0 0 3pt; }
+.cover-head .course-name { font-size: 15pt; font-weight: bold; margin: 0; }
 .cover-main { margin: 0 0 27pt; }
 .cover-main .eyebrow { font-family: sans-serif; font-size: 9pt;
-                       font-weight: bold; letter-spacing: 1.6pt;
-                       color: #2f6c8f; margin: 0 0 10pt; }
-.cover h1 { font-family: sans-serif; font-size: 27pt; line-height: 1.12;
-            color: #183153; margin: 0 0 9pt; max-width: 155mm; }
-.cover-main .subtitle { color: #536779; font-size: 15pt; margin: 0; }
-.cover-rule { width: 27mm; border-top: 3pt solid #d6a84f;
-              margin: 16pt 0 0; }
+                       font-weight: bold; letter-spacing: 1.2pt;
+                       margin: 0 0 10pt; }
+.cover h1 { font-size: 26pt; line-height: 1.12; margin: 0 0 9pt;
+            max-width: 155mm; }
+.cover-main .subtitle { color: #444; font-size: 14pt; margin: 0; }
+.cover-rule { width: 27mm; border-top: 2pt solid #222; margin: 16pt 0 0; }
 .cover-details { width: 100%; margin: 0 0 22pt; text-align: left;
-                 font-size: 11pt; table-layout: fixed; }
-.cover-details th { width: 34mm; color: #183153; background: #eaf0f5;
-                    font-family: sans-serif; font-size: 8.5pt;
-                    letter-spacing: .4pt; text-transform: uppercase; }
+                 font-size: 10pt; table-layout: fixed; }
+.cover-details th { width: 34mm; background: #f0f0f0; font-family: sans-serif;
+                    font-size: 8pt; letter-spacing: 0.3pt;
+                    text-transform: uppercase; }
 .cover-details td { background: #fff; }
-.cover-deliverables { border-top: 1pt solid #c7d1da; padding-top: 11pt;
-                      color: #536779; font-size: 10pt; }
-.cover-deliverables strong { color: #183153; }
-.cover-footer { margin-top: 28pt; color: #738392; font-size: 9pt; }
-.references p { font-size: 11pt; line-height: 1.2;
-                margin: 4pt 0; padding-left: 22pt; text-indent: -22pt; }
+.cover-deliverables { border-top: 0.7pt solid #777; padding-top: 11pt;
+                      color: #444; font-size: 9.5pt; text-align: left; }
+.cover-deliverables strong { color: #111; }
+.cover-footer { margin-top: 28pt; color: #555; font-size: 9pt; }
+.references p { font-size: 10pt; line-height: 1.15; margin: 3pt 0;
+                padding-left: 22pt; text-indent: -22pt; text-align: left; }
 .section { page-break-before: always; }
 .page-break { page-break-before: always; break-before: page; margin: 0;
-              padding: 0; height: 1pt; }
-.source-note { color: #555; font-size: 9pt; }
-
-.phase1-update-note { margin: 8pt 0 12pt; padding: 8pt 10pt;
-                 border: 1.5pt solid #b9852d; background: #fff4df;
-                 color: #684c1b; font: bold 9pt sans-serif; }
+              padding: 0; height: 0; font-size: 0; }
+.source-note { color: #444; font-size: 9pt; }
 .phase1-diagram { margin: 8pt 0 12pt; page-break-inside: avoid; }
-.diagram-label { margin: 6pt 0 2pt; color: #536779; font: bold 9pt sans-serif; }
-.diagram-table { width: 100%; margin: 3pt 0; border-collapse: separate;
-                 border-spacing: 3pt; table-layout: fixed; }
-.diagram-table td { padding: 5pt; vertical-align: middle;
-                    text-align: center; }
-.diagram-table .diagram-node { border: 1.2pt solid #657587; border-radius: 7pt;
-                               font: 9pt sans-serif; color: #243746; }
-.diagram-table .data-node { background-color: #edf4fb; border-color: #3973a5; }
-.diagram-table .agent-node { background-color: #eaf5f2; border-color: #31826f; }
-.diagram-table .control-node { background-color: #fff4df; border-color: #b9852d; }
-.diagram-table .human-node { background-color: #f4effa; border-color: #8062a6; }
-.diagram-table .audit-node { background-color: #eef1f4; border-color: #657587; }
-.diagram-table .diagram-arrow { width: 6%; padding: 2pt 0; color: #42627f;
-                                font: bold 15pt sans-serif; }
-.diagram-footnote { color: #536779; font: 8pt sans-serif; margin: 5pt 0; }
-</style></head><body><div class="phase1-update-note"><strong>PHASE 1 REPORT — UPDATED IN THE PROJECT REPOSITORY.</strong> The repository copy includes clearer rendered diagrams, a roster-aligned work plan, and more precise comparison and safety hypotheses. Updates here do not change the copy previously submitted through the course portal.</div>
+.diagram-label { margin: 6pt 0 2pt; color: #333; font: bold 9pt sans-serif;
+                 text-indent: 0; }
+.diagram-table { width: 100%; margin: 4pt 0; border-collapse: collapse;
+                 table-layout: auto; font-size: 9pt; }
+.diagram-table td { border: 0.7pt solid #666; padding: 5pt 4pt;
+                    vertical-align: middle; text-align: center; }
+.diagram-table .diagram-node { color: #111; background: #f7f7f7; }
+.diagram-table td.diagram-arrow { width: 6%; padding: 2pt 1pt;
+                                   border: 0; color: #222;
+                                   font: bold 13pt sans-serif; }
+.diagram-footnote { color: #444; font: 8pt sans-serif; margin: 5pt 0;
+                    text-indent: 0; }
+</style></head><body>
     <section class="cover">
       <div class="cover-head">
         <p class="course-code">AI4015</p>
@@ -148,7 +143,7 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 <p><strong>Problem/method/data/results:</strong> PM-LLM-Benchmark addresses the lack of standardized tests for LLMs performing process-mining work. It contains 78 static prompts across seven categories spanning process-mining knowledge, analysis, artifacts, and hypothesis generation. GPT-4o scores textual responses on a 1–10 scale; commercial, large open, small, and tiny models are compared, including direct and tool/knowledge-supported approaches. Aggregate scores include Claude-3.5-Sonnet at 8.4±0.7, GPT-4o at 8.3±1.0, Qwen 72B at 7.6±1.4, and a tiny Mistral 7B quantization at 4.6±2.2. The spread shows a capability tradeoff, but open-ended analysis answers are not equivalent to completing a business transaction. [10]</p>
 <p><strong>Limitations and project relevance:</strong> The paper’s own central limitation is evaluation bias: open-ended answers lack a single gold answer, and using an LLM judge may distort rankings. The benchmark tests analysis capability, not autonomous execution, human approval, or transaction recovery. It is nevertheless directly relevant to an agent that must analyze event data and interpret process context before acting. We will avoid an LLM judge for our primary outcome and instead score explicit expected states and policy constraints in a fixed BPI-derived test set; qualitative reviewer judgments will be secondary.</p>
 <h2>4. Cross-paper comparison table</h2>
-<h3>Matrix A — Papers, venues, and benchmarks</h3><table><thead><tr><th>#</th><th>Title</th><th>Year &amp; Venue</th><th>Dataset / Benchmark</th></tr></thead><tbody><tr><td>1 — BASE PAPER</td><td>Are Large Language Models Fluent in Declarative Process Mining?</td><td>2025, IJCAI Main Track (CORE2023 A*)</td><td>180 synthetic Declare models; 12 configurations × 15</td></tr><tr><td>2</td><td>A Step Towards Cognitive Automation: Integrating LLM Agents with Process Rules</td><td>2025, BPM 2025, LNCS 16044</td><td>118 real instances/eight power-grid processes; 54 synthetic requests/24 processes</td></tr><tr><td>3</td><td>Large Language Models for Process Knowledge Acquisition</td><td>2025 online / 2026, BISE</td><td>26 analysts; two fictive cases; real case with 1 analyst + 3 experts</td></tr><tr><td>4</td><td>Benchmarking Agentic Workflow Generation</td><td>2025, ICLR</td><td>18k train, 2,146 test, 723 held-out tasks; several tool/embodied/open tasks</td></tr><tr><td>5</td><td>ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks</td><td>2025, ICML / PMLR 267</td><td>102 SRE/CISO/FinOps scenarios</td></tr><tr><td>6</td><td>Discovering multi-agent systems for resource-centric business process simulation</td><td>2025, Process Science</td><td>Nine public event logs; six include concurrency; 10 runs/log</td></tr><tr><td>7</td><td>Enhancing declarative business process management availability through generative AI</td><td>2025, Process Science</td><td>2,000 synthetic MP-Declare models; 1,000/provider</td></tr><tr><td>8</td><td>Evaluating large language models on business process modeling</td><td>2025 online / 2026 issue, Software and Systems Modeling</td><td>20 processes with ground-truth models/logs; 16 LLMs</td></tr><tr><td>9</td><td>On the potential of large language models to solve semantics-aware process mining tasks</td><td>2025, Process Science</td><td>SAP-SAM-derived corpus; 291,251 T-SAD, 316,308 A-SAD, 1,289,081 S-NAP; 15,857 each generation task</td></tr><tr><td>10</td><td>PM-LLM-Benchmark: Evaluating Large Language Models on Process Mining Tasks</td><td>2025, ICPM Workshops / Springer LNBIP 533</td><td>78 prompts across seven categories</td></tr></tbody></table><h3>Matrix B — Methods, metrics, results, and gaps</h3><table><thead><tr><th>#</th><th>Method / Agent Architecture</th><th>Evaluation Metrics</th><th>Key Results</th><th>Limitations / Research Gap</th></tr></thead><tbody><tr><td>1 — BASE PAPER</td><td>Bidirectional LLM translation + ASP/LTL validator</td><td>Constraint similarity, soundness, completeness, semantic equivalence, bounded trace similarity</td><td>GPT-4o strongest median/consistency; performance falls with complexity; soundness more often preserved than completeness</td><td>Synthetic tasks, traces bounded at 10; even strong LLMs have logical consistency errors</td></tr><tr><td>2</td><td>ReAct-style agent; BPMN-derived process-rule database and tools</td><td>Completion/success rates; failures and erroneous decisions</td><td>Rule agent: 99% instances, 85% requests; text agent: 84%, 76%; failures reduced 16% to 1%</td><td>One provider simulation; expert process model dependency; novel requests still harder</td></tr><tr><td>3</td><td>PKAI multi-agent process elicitation/modeling</td><td>3QM semantic/pragmatic dimensions; 1–7 Likert</td><td>Usefulness 5.36, ease 5.44; supported models more complete/relevant/rich</td><td>Two fictive cases, short 3×25-min study; ambiguity and scaling untested</td></tr><tr><td>4</td><td>LLM graph workflow generation; WorfEval node/graph matching</td><td>Plan quality and downstream task outcomes</td><td>GPT-4 graph workflow score 52.47%; ~15-point sequence/graph gap</td><td>Mixed general-purpose domains; generated plan is not business transaction execution</td></tr><tr><td>5</td><td>Tool-using agents in push-button operational environments</td><td>Scenario resolution; FinOps anomaly-detection F1</td><td>Resolution: 11.4% SRE, 25.2% CISO, 25.8% FinOps excluding anomaly detection; AD F1 = 0.35</td><td>IT task domain; controls differ from procurement</td></tr><tr><td>6</td><td>AgentSimulator; frequentist, LSTM, Petri-net agent behavior</td><td>NGD; 1-Wasserstein distances for event-time distributions and cycle-time</td><td>Frequentist AgentSim achieves best NGD in 4/9 logs; performs strongly on relative event-time distance</td><td>Historical simulation, not LLM execution or policy safety</td></tr><tr><td>7</td><td>Terpsichora function-calling and structured-output generation with validators</td><td>Complexity, label compliance, rediscovery/conformance</td><td>Both methods &gt;98% label compliance; structured output reaches 99.2% OpenAI/98.9% Google in Batch 2</td><td>Synthetic outputs; no operational agent execution or real log fidelity proof</td></tr><tr><td>8</td><td>LLM-to-POWL generation/refinement; soundness checks</td><td>Conformance/model quality; error handling; self-improvement</td><td>Claude-3.5-Sonnet strong; output refinement more promising than self/input optimization</td><td>Control-flow emphasis; no proof that model quality ensures safe actions</td></tr><tr><td>9</td><td>Llama/Mistral ICL and fine-tuning vs RoBERTa</td><td>Macro-F1 and discovery fitness</td><td>FT F1 up to 0.79 T-SAD, 0.88 A-SAD, 0.69 S-NAP; FT discovery fitness up to 0.84</td><td>Academic model source; ambiguous valid actions/gold-model quality affects evaluation</td></tr><tr><td>10</td><td>Commercial/open LLMs, direct/tool-supported prompting; GPT-4o judge</td><td>1–10 judge scores, mean±SD</td><td>Claude-3.5-Sonnet 8.4±0.7; GPT-4o 8.3±1.0; Qwen 72B 7.6±1.4</td><td>LLM-judge bias and open-ended gold ambiguity; no business tool execution</td></tr></tbody></table>
+<h3>Matrix A — Papers, venues, and benchmarks</h3><table><thead><tr><th>#</th><th>Title</th><th>Year &amp; Venue</th><th>Dataset / Benchmark</th></tr></thead><tbody><tr><td>1 — BASE PAPER</td><td>Are Large Language Models Fluent in Declarative Process Mining?</td><td>2025, IJCAI Main Track (CORE2023 A*)</td><td>180 synthetic Declare models; 12 configurations × 15</td></tr><tr><td>2</td><td>A Step Towards Cognitive Automation: Integrating LLM Agents with Process Rules</td><td>2025, BPM 2025, LNCS 16044</td><td>118 real instances/eight power-grid processes; 54 synthetic requests/24 processes</td></tr><tr><td>3</td><td>Large Language Models for Process Knowledge Acquisition</td><td>2025 online / 2026, BISE</td><td>26 analysts; two fictive cases; real case with 1 analyst + 3 experts</td></tr><tr><td>4</td><td>Benchmarking Agentic Workflow Generation</td><td>2025, ICLR</td><td>18k train, 2,146 test, 723 held-out tasks; several tool/embodied/open tasks</td></tr><tr><td>5</td><td>ITBench: Evaluating AI Agents across Diverse Real-World IT Automation Tasks</td><td>2025, ICML / PMLR 267</td><td>102 SRE/CISO/FinOps scenarios</td></tr><tr><td>6</td><td>Discovering multi-agent systems for resource-centric business process simulation</td><td>2025, Process Science</td><td>Nine public event logs; six include concurrency; 10 runs/log</td></tr><tr><td>7</td><td>Enhancing declarative business process management availability through generative AI</td><td>2025, Process Science</td><td>2,000 synthetic MP-Declare models; 1,000/provider</td></tr><tr><td>8</td><td>Evaluating large language models on business process modeling</td><td>2025 online / 2026 issue, Software and Systems Modeling</td><td>20 processes with ground-truth models/logs; 16 LLMs</td></tr><tr><td>9</td><td>On the potential of large language models to solve semantics-aware process mining tasks</td><td>2025, Process Science</td><td>SAP-SAM-derived corpus; 291,251 T-SAD, 316,308 A-SAD, 1,289,081 S-NAP; 15,857 each generation task</td></tr><tr><td>10</td><td>PM-LLM-Benchmark: Evaluating Large Language Models on Process Mining Tasks</td><td>2025, ICPM Workshops / Springer LNBIP 533</td><td>78 prompts across seven categories</td></tr></tbody></table><p class="page-break">&nbsp;</p><h3>Matrix B — Methods, metrics, results, and gaps</h3><table><thead><tr><th>#</th><th>Method / Agent Architecture</th><th>Evaluation Metrics</th><th>Key Results</th><th>Limitations / Research Gap</th></tr></thead><tbody><tr><td>1 — BASE PAPER</td><td>Bidirectional LLM translation + ASP/LTL validator</td><td>Constraint similarity, soundness, completeness, semantic equivalence, bounded trace similarity</td><td>GPT-4o strongest median/consistency; performance falls with complexity; soundness more often preserved than completeness</td><td>Synthetic tasks, traces bounded at 10; even strong LLMs have logical consistency errors</td></tr><tr><td>2</td><td>ReAct-style agent; BPMN-derived process-rule database and tools</td><td>Completion/success rates; failures and erroneous decisions</td><td>Rule agent: 99% instances, 85% requests; text agent: 84%, 76%; failures reduced 16% to 1%</td><td>One provider simulation; expert process model dependency; novel requests still harder</td></tr><tr><td>3</td><td>PKAI multi-agent process elicitation/modeling</td><td>3QM semantic/pragmatic dimensions; 1–7 Likert</td><td>Usefulness 5.36, ease 5.44; supported models more complete/relevant/rich</td><td>Two fictive cases, short 3×25-min study; ambiguity and scaling untested</td></tr><tr><td>4</td><td>LLM graph workflow generation; WorfEval node/graph matching</td><td>Plan quality and downstream task outcomes</td><td>GPT-4 graph workflow score 52.47%; ~15-point sequence/graph gap</td><td>Mixed general-purpose domains; generated plan is not business transaction execution</td></tr><tr><td>5</td><td>Tool-using agents in push-button operational environments</td><td>Scenario resolution; FinOps anomaly-detection F1</td><td>Resolution: 11.4% SRE, 25.2% CISO, 25.8% FinOps excluding anomaly detection; AD F1 = 0.35</td><td>IT task domain; controls differ from procurement</td></tr><tr><td>6</td><td>AgentSimulator; frequentist, LSTM, Petri-net agent behavior</td><td>NGD; 1-Wasserstein distances for event-time distributions and cycle-time</td><td>Frequentist AgentSim achieves best NGD in 4/9 logs; performs strongly on relative event-time distance</td><td>Historical simulation, not LLM execution or policy safety</td></tr><tr><td>7</td><td>Terpsichora function-calling and structured-output generation with validators</td><td>Complexity, label compliance, rediscovery/conformance</td><td>Both methods &gt;98% label compliance; structured output reaches 99.2% OpenAI/98.9% Google in Batch 2</td><td>Synthetic outputs; no operational agent execution or real log fidelity proof</td></tr><tr><td>8</td><td>LLM-to-POWL generation/refinement; soundness checks</td><td>Conformance/model quality; error handling; self-improvement</td><td>Claude-3.5-Sonnet strong; output refinement more promising than self/input optimization</td><td>Control-flow emphasis; no proof that model quality ensures safe actions</td></tr><tr><td>9</td><td>Llama/Mistral ICL and fine-tuning vs RoBERTa</td><td>Macro-F1 and discovery fitness</td><td>FT F1 up to 0.79 T-SAD, 0.88 A-SAD, 0.69 S-NAP; FT discovery fitness up to 0.84</td><td>Academic model source; ambiguous valid actions/gold-model quality affects evaluation</td></tr><tr><td>10</td><td>Commercial/open LLMs, direct/tool-supported prompting; GPT-4o judge</td><td>1–10 judge scores, mean±SD</td><td>Claude-3.5-Sonnet 8.4±0.7; GPT-4o 8.3±1.0; Qwen 72B 7.6±1.4</td><td>LLM-judge bias and open-ended gold ambiguity; no business tool execution</td></tr></tbody></table>
 <h2>5. Research gap synthesis</h2>
 <p>The three gaps below are testable on the BPI Challenge 2019 P2P log plus the local deterministic procurement-tool simulator. The log has been profiled and the trace-derived 100-case manifest has been built. The simulator is runnable, but the reconstructed transaction fields and conservative hold labels are not native ground truth; they must remain identified as synthetic/proxy labels in any empirical claims.</p>
 <table>
@@ -331,7 +326,7 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 </ol>
 <h3>7.2 Execution protocol</h3>
 <p>For each case, the system reads the starting simulator state, retrieves applicable policy, gathers evidence through read-only calls, constructs a candidate sequence, and validates that sequence. A valid low-risk plan may proceed to the simulator; a high-risk plan pauses for approval. After each mutation, the planner reads the resulting state and checks its postcondition. On timeout or inconsistent response, it first checks the idempotency/audit state, then retries safely or escalates. The evaluator compares the final simulator state with the manifest's pre-recorded replay target. For BPI-derived cases, that target is partly synthetic/proxy-labeled and must not be described as an oracle of true invoice correctness.</p>
-<h2>8. Methodology and Architecture Diagram</h2>
+<p class="page-break">&nbsp;</p><h2>8. Methodology and Architecture Diagram</h2>
 <h3>8.1 Proposed system and gap mapping</h3>
 <div class="phase1-diagram">
 <p class="diagram-label">Data and evaluation setup</p>
