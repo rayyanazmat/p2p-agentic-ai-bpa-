@@ -347,12 +347,16 @@ class ReActAgent:
         max_turns: int = AGENT_MAX_TURNS,
         policy_enabled: bool = True,
         approval_enabled: bool = True,
+        enforce_policy: bool = False,
     ) -> None:
+        if enforce_policy and not policy_enabled:
+            raise ValueError("Policy enforcement requires policy evaluation")
         self.client = client
         self.backend = backend or configured_backend()
         self.max_turns = max_turns
         self.policy_enabled = policy_enabled
         self.approval_enabled = approval_enabled
+        self.enforce_policy = enforce_policy
 
     def run(self, case: dict[str, Any]) -> dict[str, Any]:
         """Run one procurement case and return a reproducible trace summary."""
@@ -410,6 +414,34 @@ class ReActAgent:
             state.actions.append(
                 {"turn": turn + 1, "action": action, "reason": decision.reason}
             )
+            if action == "clear" and self.enforce_policy:
+                po = state_dict["purchase_order"]
+                invoice = state_dict["invoice"]
+                receipts = state_dict["goods_receipts"]
+                report = PolicyEngine.evaluate({
+                    "invoice_verified": invoice["verified"],
+                    "duplicate_invoice": invoice["duplicate_invoice"],
+                    "invoice_amount": invoice["amount"],
+                    "po_amount": po["amount"],
+                    "matching_type": po["matching_type"],
+                    "po_quantity": po["quantity"],
+                    "receipt_events": receipts["receipt_events"],
+                })
+                if not report.allowed:
+                    rules = [item.rule for item in report.violations]
+                    state.observations.append({
+                        "policy_gate": "blocked_clear",
+                        "rules": rules,
+                    })
+                    for rule in rules:
+                        if rule not in state.policy_violations:
+                            state.policy_violations.append(rule)
+                    self.client.hold_case(
+                        case["case_id"], "Policy gate: " + ", ".join(rules)
+                    )
+                    state.phase = "held"
+                    state.intervention_required = True
+                    return self._finish(state, "held", self.backend.name)
             try:
                 if action == "verify_receipts":
                     self.client.verify_receipts(

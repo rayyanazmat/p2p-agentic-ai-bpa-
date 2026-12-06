@@ -50,7 +50,14 @@ def main() -> None:
     parser.add_argument(
         "--archive", type=Path, default=ROOT / "data/raw/invoice_po_external.zip",
     )
+    parser.add_argument("--enforce-policy", action="store_true")
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.enforce_policy and args.output is None:
+        parser.error("--enforce-policy requires --output to preserve the original results")
+    original_path = ROOT / "results" / f"independent_invoice_llm_{args.split}.json"
+    if args.enforce_policy and args.output.resolve() == original_path.resolve():
+        parser.error("--output must not overwrite the original model result")
     if MODEL_PROVIDER != "ollama":
         raise ValueError("Set P2P_MODEL_PROVIDER=ollama for the local LLM evaluation")
     model = local_model_info(OLLAMA_BASE_URL, OLLAMA_MODEL)
@@ -64,7 +71,8 @@ def main() -> None:
         cases.append(simulator_case(row["id"], checks, expected, True))
     with isolated_simulator(ROOT) as client:
         result = Evaluator(client).run(
-            "Local LLM ReAct, document verification on", cases, ReActAgent
+            "Local LLM ReAct, document verification on", cases,
+            lambda active: ReActAgent(active, enforce_policy=args.enforce_policy),
         )
     for run, row in zip(result["runs"], rows):
         run["source_pair_id"] = row["id"]
@@ -74,6 +82,16 @@ def main() -> None:
     result["planner_failures"] = sum(
         any(item.startswith("Planner failed closed") for item in run["agent"]["policy_violations"])
         for run in result["runs"]
+    )
+    result["gate_blocked_clear_requests"] = sum(
+        observation.get("policy_gate") == "blocked_clear"
+        for run in result["runs"]
+        for observation in run["agent"]["agent_state"]["observations"]
+    )
+    result["rejected_clear_requests"] = sum(
+        call["tool"] == "clear_invoice" and call["status_code"] == 409
+        for run in result["runs"]
+        for call in run["audit"]["tool_calls"]
     )
     output = {
         "source": "Think AI First (2026), Invoice against purchase order matching, CC BY 4.0",
@@ -92,6 +110,7 @@ def main() -> None:
             "keep_alive": OLLAMA_KEEP_ALIVE,
             "max_turns": AGENT_MAX_TURNS,
             "model_call_budget": MODEL_CALL_BUDGET,
+            "enforce_policy": args.enforce_policy,
         },
         "adapter_sha256": hashlib.sha256(
             (ROOT / "src/pipeline/document_matching.py").read_bytes()
@@ -110,7 +129,7 @@ def main() -> None:
         ),
         "result": result,
     }
-    output_path = ROOT / "results" / f"independent_invoice_llm_{args.split}.json"
+    output_path = args.output or original_path
     output_path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
     print(
         f"{args.split}: {result['case_count']} cases, "

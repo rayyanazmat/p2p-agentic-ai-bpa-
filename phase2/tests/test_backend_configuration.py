@@ -2,6 +2,7 @@
 
 import io
 import json
+import sys
 
 import pytest
 
@@ -83,3 +84,21 @@ def test_invoice_llm_evaluation_records_installed_model_digest(monkeypatch) -> N
     ) == {"name": "example", "digest": "abc123"}
     with pytest.raises(ValueError, match="unavailable"):
         independent_invoice_llm.local_model_info("http://127.0.0.1:11434/v1", "other")
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [[], ["--output", "results/independent_invoice_llm_development.json"]],
+)
+def test_policy_run_does_not_overwrite_original_result(monkeypatch, extra) -> None:
+    from experiments import independent_invoice_llm
+
+    original = independent_invoice_llm.ROOT / "results/independent_invoice_llm_development.json"
+    if extra:
+        extra = ["--output", str(original)]
+    monkeypatch.setattr(
+        sys, "argv", ["runner", "--split", "development", "--enforce-policy", *extra]
+    )
+    with pytest.raises(SystemExit) as exc:
+        independent_invoice_llm.main()
+    assert exc.value.code == 2
