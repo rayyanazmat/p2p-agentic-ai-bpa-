@@ -44,3 +44,5 @@ The Phase 1 folder contains the A/B report and the initial simulator, baselines,
 The Phase 2 folder contains the evolved source code, E1–E6 scripts and saved results, representative traces, development log, gap-resolution table, 8-page paper source, bibliography, and a source ZIP. Important research limitations are documented, including the absence of a like-for-like base-paper reproduction and the use of reconstructed BPI proxy labels.
 
 The exact target-named final paper PDF and the two Turnitin report PDFs were not found in this repository workspace. The available compiled paper PDF predates the latest LaTeX source edits, so it is clearly identified as a draft rather than the final submitted version. The GitHub archive cannot verify files uploaded separately to the course.
+
+See the [item-by-item Phase 2 checklist review](phase2/docs/phase2_checklist_status.md) for the status and evidence behind these points.
