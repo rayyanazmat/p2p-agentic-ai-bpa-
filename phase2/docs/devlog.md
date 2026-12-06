@@ -74,6 +74,14 @@ The two remaining development disagreements are different: F02-C4 is held althou
 
 With the same fixed setup, the model pipeline agreed with 42/42 validation and 77/84 test labels, with no planner-format failures. The seven test disagreements comprise four contradictory source-label pairs and three source-approved cases held. The simulator rejected 11 model-requested test clearances before the agent held those cases; final-state agreement should not be attributed to the model alone.
 
+## 2026-12-06 — Pre-action policy gate and paired replay
+
+The 11 rejected test requests exposed that the original ReAct policy layer reported risks but did not enforce them before a `clear` tool call. Added an opt-in gate that evaluates retrieved tool observations using the existing policy engine, records the proposed action and violating rules, and holds a case before a violating clear request reaches the simulator. The default remains reporting-only for compatibility with the earlier experiments. The gate uses retrieved snapshots and does not replace simulator-side checks.
+
+To measure the change without drawing a different set of model actions, replayed all 84 saved test proposals with the gate off and on. Gate-off reproduces each original action, final state and rejected-clear count. The gate-on variant intercepts 11 proposed clearances; server rejections fall from 11 to zero, while every final state and 77/84 source-label agreement remain unchanged. The gate was added after those test failures were inspected; this is exploratory retrospective evidence, not a blinded test, a new model run, or evidence of reduced unsafe payments.
+
+A separate fresh gated model run on the 42 development pairs agreed with 40 source labels, intercepted 12 proposed clearances and had zero simulator-rejected clear requests or planner-format failures. Its generated actions and reasons and all final states matched the earlier ungated development execution, where 12 clearance requests were rejected by the server. These are two temperature-zero executions on development data; no claim of stochastic reliability follows.
+
 ## Current evidence limits
 
 - A prefix-only E4 replaces the leaked historical replay. It selects 75 distinct BPI test documents (25 per eligible two-way/three-way category); consignment has no invoice-receipt anchor. Both controllers agree with subsequent recorded clearance on 26/75 cases. This is event alignment, not invoice safety.

@@ -68,6 +68,7 @@ Phase 2 retained the purchase-to-pay scope and local baseline while extending it
 - a deterministic mock procurement API for purchase orders, invoices, receipts, holds, approvals, and audit history;
 - a bounded structured-action ReAct loop alongside the original deterministic heuristic controller;
 - policy checks and risk-based approval recommendations with separate policy and approval switches for ablation;
+- an optional pre-action policy gate that holds a proposed clearance when retrieved evidence violates a policy rule; the original runs retain the reporting-only default;
 - simulator-side enforcement of invoice verification, duplicate-invoice, amount-match, and receipt-completeness preconditions;
 - failure handling for invalid planner output, rejected mutations, and eligible retry/reconciliation cases;
 - explicit model-provider validation so missing credentials and unknown providers fail visibly instead of silently selecting the offline planner;
@@ -178,6 +179,14 @@ The same fixed invoice groups were evaluated using local `qwen3.5:0.8b` (digest 
 
 On test, **11 attempted clearances were rejected by simulator guards** before the agent held the case. Four of the seven source-label disagreements involve the contradictory document pairs noted above; the other three are source-approved cases held by the model. In F13-C0, for example, the model chose hold even though its reason stated the invoice matched. This is a pipeline evaluation, not unaided model accuracy or evidence of real payment safety. Test mean latency was 5.901 seconds per case and p95 was 8.190 seconds locally, excluding document parsing; one run at temperature zero cannot measure stochastic reliability. The previously evaluated test split was not blinded to the project. Full trajectories, model digest, code hashes and per-condition outcomes are in [`results/independent_invoice_llm_test.json`](results/independent_invoice_llm_test.json).
 
+### Exploratory pre-action policy gate
+
+After inspecting the original test failures, we added an opt-in ReAct policy gate. On a proposed `clear`, it evaluates the latest PO, invoice and receipt observations using the existing policy rules; if any rule fails, it logs the proposed action and violated rules and holds the case without sending a clearance request. The simulator remains the final authority: the gate uses snapshots and does not cover every server precondition, including receipt verification. It is not suitable for real payments. The original E1–E6 and local-model results used reporting only; the new gate is disabled by default.
+
+An exploratory paired replay applies the **same 84 recorded model actions and reasons**, with no new model inference, to gate-off and gate-on variants. Gate-off reproduces the original outcome, action and rejection count for each case. With the gate off, the simulator rejected 11 clear requests; with it on, the gate intercepted those 11 before the server and none was rejected by the server. All 84 final states were unchanged; both variants agreed with 77/84 source labels. All 11 blocks involved an unverified invoice; three also had amount mismatches. The gate was introduced **after** these test failures were inspected, so this is not a blinded test or evidence of reduced unsafe completed transactions. Source labels remain contradictory, and replay latency excludes model inference. See [`results/policy_gate_replay_test.json`](results/policy_gate_replay_test.json) for the paired trajectories and hashes.
+
+In a separate fresh local-model run on the 42 development pairs, the gated pipeline matched 40/42 source labels, intercepted 12 clear requests and had no simulator-rejected clear requests or planner-format failures. The generated actions and reasons and all final states matched the earlier ungated development run; the latter had 12 server-rejected clear requests. Both were single temperature-zero runs on development data, not a stochastic reliability study or independent test. See [`results/independent_invoice_llm_policy_gate_development.json`](results/independent_invoice_llm_policy_gate_development.json).
+
 ### New synthetic split evaluation
 
 The separately frozen [`data/synthetic_splits_v1.json`](data/synthetic_splits_v1.json) contains 200 train, 40 validation, and 80 test cases, stratified across eight scenario types. Case, PO, and invoice IDs are disjoint between splits and from the original 100-case fixture. The split was generated after the earlier evaluation, before running this new test; the existing rule-based controllers were not trained or tuned on these new splits. They were, however, developed using the original fixture and the same scenario templates. The train and validation subsets are reserved for future development; no training was performed.
@@ -250,7 +259,7 @@ E3 had no terminal-state mismatch among the 100 synthetic cases. The saved repre
 
 | Research gap / motivation | Implemented method | Evidence and result | Status |
 |---|---|---|---|
-| Explicit safety and policy control for multi-step P2P automation | Evidence-based policy checks, approval recommendation, and simulator-side transition guards | E3 flagged 40/100 synthetic cases; terminal mismatches and unsafe mutations were 0. Server-side guards remained active in every condition, so the result does not establish a causal reduction in unsafe transitions by the policy layer. | Partial |
+| Explicit safety and policy control for multi-step P2P automation | Evidence-based policy checks, optional pre-action gate, approval recommendation, and simulator-side transition guards | E3 flagged 40/100 synthetic cases. In a post-hoc replay, the gate intercepted 11 recorded proposals before server rejection; final states did not change. Server guards remained active, so this does not establish a reduction in unsafe completed transactions. | Partial |
 | Test process-oriented ideas against procurement traces | Prefix-only BPI replay and independent synthetic invoice/PO preflight | E4 aligns with recorded events on 26/75; independent synthetic test agreement is 80/84 with preflight. Neither establishes real-invoice transfer. E2 does not reproduce the base paper. | Partial |
 | Measure oversight, risk visibility, and operating effort beyond final-state correctness | Separate metrics, audit traces, E5 policy/approval factorial, and E6 local efficiency report | Policy toggling changed alerts; approval toggling did not affect aggregate metrics. No human-review study was run, and offline cost/latency do not predict hosted or production performance. | Partial |
 
@@ -343,6 +352,21 @@ python experiments/independent_invoice_llm.py --split test
 
 The runner only permits a loopback Ollama endpoint, verifies the source archive, and records the model digest, settings, source hashes and trajectories. These commands overwrite their respective result files. Exact reproduction requires the recorded model digest; timings and generated text may vary. The prompt and action schema were revised using development cases only, but the same validation/test data had already been evaluated by the offline controllers, so these splits were not blinded to the project. The model receives preflight-derived simulator fields, not the original documents.
 
+To reproduce the exploratory paired replay (no Ollama required):
+
+```bash
+python experiments/replay_policy_gate.py
+```
+
+This verifies the original recorded test result against the unchanged document adapter, replays both variants, checks gate-off outcomes against the original, and overwrites `results/policy_gate_replay_test.json`. To run the local model with the optional gate, pass `--enforce-policy --output PATH`; an explicit non-original output path is required. Earlier local-model artifacts record the historical agent and runner hashes; their exact code is in the published `phase2-final` snapshot, rather than the later files on `main`.
+
+For example, reproduce the fresh gated development run without overwriting the original:
+
+```bash
+P2P_MODEL_PROVIDER=ollama OLLAMA_KEEP_ALIVE=30s python experiments/independent_invoice_llm.py \
+  --split development --enforce-policy --output results/independent_invoice_llm_policy_gate_development.json
+```
+
 Each experiment can also be run separately:
 
 ```bash
@@ -414,7 +438,7 @@ These two commands build and run the **historical outcome-leaking fixture**, not
 
 The paper source is [`submission/paper.tex`](submission/paper.tex), with a 30-entry bibliography in [`submission/references.bib`](submission/references.bib). The [LaTeX source ZIP](submission/Phase2_AI4015_P220507_Paper_source.zip) matches those source files. The current source was compiled to the 8-page [`submission/paper.pdf`](submission/paper.pdf) and the target-named [`submission/Phase2_AI4015_P220507_Paper.pdf`](submission/Phase2_AI4015_P220507_Paper.pdf). The Turnitin similarity and AI-writing reports are not present in this workspace.
 
-The [`phase2-final` GitHub release](https://github.com/rayyanazmat/p2p-agentic-ai-bpa-/releases/tag/phase2-final) identifies the code-and-evidence snapshot and includes the paper artifacts. It does not certify course submission, external reports, or resolution of the limitations below.
+The [`phase2-final` GitHub release](https://github.com/rayyanazmat/p2p-agentic-ai-bpa-/releases/tag/phase2-final) is the earlier code-and-evidence snapshot at `3a25973`; it does not include the subsequent policy-gate changes or revised paper on `main`. It does not certify course submission, external reports, or resolution of the limitations below.
 
 ## Phase 2 assignment coverage and current status
 
@@ -437,7 +461,7 @@ The `.gitignore` excludes local virtual environments, caches, secrets, raw and g
 - **Base-paper comparability:** E2 is not a reproduction of Fionda et al.'s Declare translation and symbolic checking. The two tasks and metrics are not like-for-like.
 - **Synthetic environment:** most outcomes come from deterministic fixtures designed around the implemented rules. The simulator is not an ERP and makes no real payments.
 - **Proxy data and outcome leakage:** The archived historical BPI replay leaks eventual clearance into inputs. Current E4 avoids that leakage but uses assumed transaction fields and compares actions to later recorded events, not invoice safety. The independent document dataset is synthetic and contains conflicting source labels.
-- **Causal attribution:** simulator-side invariants remain enabled for all ablation variants and independently reject unsafe clearances. The current experiments cannot attribute the zero unsafe-mutation rate to policy or approval alone.
+- **Causal attribution:** simulator-side invariants remain enabled in every ablation and independently reject unsafe clearances. The post-hoc paired replay isolates intercepted requests on already inspected cases, not the effect on completed unsafe transactions.
 - **Approval effect:** E5 found no aggregate difference when toggling approval in this fixture. No human reviewer study, workload measurement, or approval-quality evaluation was conducted.
 - **Model scope:** E1–E6 use an offline scripted planner. The separate local-model evaluation uses deterministic document preflight and state-constrained actions; simulator guards rejected 11 test clear requests. It does not establish unaided model reasoning quality or real-world safety.
 - **Evaluation protocol:** E1–E3 and E5–E6 use the original 100-case synthetic manifest without a separate validation split. The additional synthetic splits reuse scenario families; the independent synthetic invoice benchmark uses disjoint invoice groups. BPI test groups were previously used for event forecasting. No stochastic model trials were run.

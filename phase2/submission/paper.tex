@@ -40,13 +40,13 @@ Purchase-to-pay, agentic AI, workflow governance, safety, invoice verification, 
 
 \section{Introduction}
 
-Agentic systems are increasingly used to automate operational workflows in enterprise settings; however, in domains such as procurement, financial controls, and audit-sensitive processing, a superficially plausible action can still be unsafe in practice. The key challenge is not only whether a system reaches a valid terminal state, but also whether it avoids policy-breaking transitions, exposes contradictory evidence, and supports human review when the evidence is incomplete or risky. This is especially important in purchase-to-pay (P2P) workflows, where an invoice can be cleared too early, a receipt may be incomplete, or duplicate evidence may be ignored.
+In procurement, a superficially plausible agent action can still be unsafe. A workflow must reach a valid terminal state while avoiding policy-breaking transitions, exposing contradictory evidence, and supporting review. Purchase-to-pay (P2P) risks include early invoice clearance, incomplete receipts, and ignored duplicate evidence.
 
 This paper studies the following question: how do explicit policy checks and review controls affect end-state correctness, policy-risk visibility, and execution cost in a P2P workflow? Three gaps motivate the evaluation. First, tool-using workflows need explicit controls around multi-step state changes. Second, results from formal or synthetic process studies need to be tested against procurement traces, while distinguishing observed event data from reconstructed transaction labels. Third, correctness alone does not capture review burden, risk visibility, or execution cost.
 
 We implement a deterministic local simulator, an explicit policy engine, an approval controller, and compensation safeguards. The experiments compare an ungated ReAct configuration with the policy- and approval-enabled configuration, a deterministic heuristic comparator, and a factorial ablation. We also evaluate an independent synthetic invoice benchmark and replace an outcome-leaking historical BPI replay with a prefix-only event-alignment study; neither establishes real-invoice transfer.
 
-The contributions are (1) a locally reproducible P2P simulator and fixed synthetic manifest; (2) policy, review, and recovery modules whose state is observable through tool traces; and (3) a comparative evaluation reporting end-state match, policy-risk alerts, unsafe mutations, interventions, latency, token estimates, and tool calls. The experiments do not establish that the governance components improve terminal accuracy: all variants attain 1.00 match on this deterministic fixture, and the simulator independently blocks invalid mutations. The narrower empirical result is that policy checks surface risky input cases without reducing measured correctness.
+The contributions are (1) a locally reproducible P2P simulator and fixed synthetic manifest; (2) policy, review, and recovery modules whose state is observable through tool traces; and (3) a comparative evaluation reporting end-state match, policy-risk alerts, unsafe mutations, interventions, latency, token estimates, and tool calls. The original experiments do not establish that governance components improve terminal accuracy: all variants attain 1.00 match on this deterministic fixture, and the simulator independently blocks invalid mutations. A post-hoc replay additionally measures a new optional pre-action policy gate.
 
 \section{Related Work}
 
@@ -62,11 +62,11 @@ Let a case $c$ be represented by a purchase-order state $PO$, an invoice state $
 
 The system monitors several important failure modes. These include duplicate or contradictory evidence, invoice-to-PO amount mismatch, incomplete receipt quantities, missing verification before final clearance, and unsafe post-hoc clearance after a warning or hold. Formally, the objective is not simply to maximize clearance rate, but to maximize safe, audit-ready transitions while minimizing policy violations and uncontrolled automation.
 
-The goal is therefore a constrained decision problem: choose actions that preserve end-state correctness while maintaining explicit checks on evidence quality and policy compliance. This distinction is crucial because high throughput and high correctness are not equivalent to safe operation in procurement contexts.
+The goal is a constrained decision problem: preserve end-state correctness while checking evidence quality and policy compliance. Throughput and correctness alone do not establish safe operation.
 
 For experimental reporting, the state of a case at step \(t\) is represented as \(s_t=(p_t,i_t,g_t,h_t,a_t)\): purchase-order evidence, invoice state, goods-receipt evidence, hold/review state, and audit history. An agent proposes \(a_t\in\mathcal{A}\), and the simulator applies a transition function \(T(s_t,a_t)\) only when its server-side preconditions pass. The policy evaluator separately maps the observed state to a set \(r(s_t)\) of risk rules. This yields three non-equivalent outcomes: a risk report \(r(s_t)\ne\emptyset\), a rejected mutation where \(T\) does not apply, or an applied mutation that ends in an unexpected terminal state. This paper measures each separately rather than collapsing them into a single "failure" label.
 
-We do not combine the measures into a weighted utility function because no stakeholder-approved trade-off weights are available. Instead, we report a metric vector \((\mathrm{EM}, \mathrm{alert}, \mathrm{unsafe}, \mathrm{intervention}, \mathrm{latency}, \mathrm{calls}, \mathrm{tokens})\) for each configuration. This preserves the distinction between transaction outcome, detection behavior, oversight signal, and computational effort. In particular, a higher alert or intervention rate is not inherently better: its interpretation depends on the risk prevalence and the quality and cost of subsequent human review, neither of which is estimated from these simulator experiments.
+We report a metric vector \((\mathrm{EM}, \mathrm{alert}, \mathrm{unsafe}, \mathrm{intervention}, \mathrm{latency}, \mathrm{calls}, \mathrm{tokens})\), rather than a weighted utility without stakeholder-approved weights. Higher alert or intervention rates are not inherently better: their interpretation depends on risk prevalence and the quality and cost of review, which we do not estimate.
 
 \section{System Architecture and Methodology}
 
@@ -91,7 +91,7 @@ The evaluated workflow separates state observation, decision logic, and environm
 \draw[arrow] (policy) -- (guard);
 \draw[arrow] (guard) -- (eval);
 \end{tikzpicture}
-\caption{Local deterministic P2P workflow evaluated in this study. The simulator remains the final authority on accepted state transitions.}
+\caption{Local P2P workflow. Original ReAct runs report policy findings but do not enforce them; the optional gate is evaluated separately. The simulator remains the final authority on transitions.}
 \label{fig:architecture}
 \end{figure}
 
@@ -124,13 +124,13 @@ The BPI Challenge 2019 event log \cite{vandongen2019bpi} lacks invoice-level amo
 
 \subsection{Policy engine}
 
-The policy layer inspects each case before a final decision is taken. It checks invoice verification, duplicate evidence, amount mismatches, and incomplete receipt quantities. These checks are represented explicitly in code and are therefore auditable. In practice, this means the system does not simply rely on the agent to infer whether an action is safe; it also applies rule-based constraints before the final state transition can occur.
+The policy layer checks invoice verification, duplicate evidence, amount mismatches, and incomplete receipt quantities. In the original ReAct experiments these checks report risks but do not block proposed actions; the simulator enforces its own transition preconditions. A subsequently added, optional pre-action gate evaluates the latest retrieved tool evidence when the planner requests clearance and holds cases with a policy violation. It records both the proposal and the gate's rules. The default remains off to preserve the original experiments.
 
 For a case \(c\), let \(r(c)\) be the set of policy rules violated by its input evidence. The policy layer emits an alert when \(r(c)\neq\emptyset\). The action controller may then request verification or hold the case; the simulator independently validates each state-changing request. The present code's reported policy-violation metric is operationally a \textit{policy-risk alert rate}: it counts cases with a policy report or a relevant rejected tool request. It does not mean that an unsafe transaction was completed. This distinction is especially important in the policy-off ablation, where the alerting component is disabled and therefore cannot be interpreted as a zero underlying-risk rate.
 
 \subsection{Approval and intervention logic}
 
-The orchestration layer decides whether a case should be held, reviewed, or escalated. This is essential in ambiguous cases where the evidence is partial or contradictory. The controller converts policy violations into operational interventions rather than silently allowing the workflow to continue. In this way, the system makes the intervention rate a measurable quantity instead of an implicit side effect.
+The orchestration layer recommends whether a case should be approved, reviewed, or held. In the original ReAct configuration a non-approval recommendation sets an intervention flag; it is not itself a clearance gate. The heuristic controller uses the recommendation in its decision, and the optional new ReAct policy gate is evaluated separately. No human review is implied by an automated flag.
 
 The approval controller assigns fixed risk weights: 35 points for an unverified invoice, 55 for duplicate evidence, 40 for an amount mismatch, and 35 for incomplete quantity under three-way or consignment matching. An already-held invoice adds 20 points; the total is capped at 100. Expected terminal labels are withheld from controller inputs and used only by the evaluator after execution. If no policy rule is violated and the score is below 30, the controller recommends approval. A score of at least 60 or a critical policy result recommends a hold; a remaining policy violation recommends review. These thresholds are implementation constants, not empirically calibrated probabilities, and the score should not be interpreted as a statistical risk estimate.
 
@@ -144,7 +144,7 @@ The simulator also checks transition preconditions on the server side. In partic
 
 \subsection{Decision and enforcement boundaries}
 
-The workflow has three control points. First, the agent reads the case state and proposes an action. Second, policy evaluation determines whether the observed fields match configured risk rules and whether the action should be held or escalated. Third, the simulator validates the requested state change against independent invariants and records accepted transitions in the audit history. Keeping these points distinct allows the evaluation to report what was detected, what was requested, and what state change actually occurred.
+The workflow has three control points. First, the agent reads the case state and proposes an action. Second, policy evaluation reports configured risk rules; the optional new gate can hold a proposed clearance. Third, the simulator validates the requested state change against independent invariants and records accepted transitions in the audit history. Keeping these points distinct allows the evaluation to report what was detected, what was requested, and what state change actually occurred.
 
 This design also sets a limit on the causal conclusions available from the experiment. Disabling the policy layer does not remove the simulator's state-transition invariants, and disabling approval does not alter the case manifest or the acceptance rules of the simulator. The off conditions are therefore not equivalent to an unguarded payment environment. An experiment that removed both controller checks and server invariants would require a separately isolated sandbox, because permitting unsafe state changes in a live payment system would be unacceptable. The current benchmark prioritizes safe local testing over that stronger causal intervention.
 
@@ -165,6 +165,8 @@ E1--E3 and E5--E6 use a frozen synthetic manifest of 100 cases (seed 2019). A se
 Think AI First's 2026 CC BY 4.0 invoice/PO dataset\footnote{\url{https://think-ai-first.com/datasets/invoice-po-matching-2026-09}} contains 168 independently authored synthetic text pairs. We assign invoice groups F01--F06 to development, F07--F12 to validation, and F13--F24 to test. A deterministic preflight compares document references, currency, descriptions, quantities and unit prices; its implementation was fixed before validation and test. The agent sees neither source condition codes nor labels. The flag-off ablation retains document-derived coverage amounts, and timings exclude parsing. Four identical test document pairs have contradictory source labels; none are removed or relabeled.
 
 We also evaluate the local Qwen3.5 0.8B model through Ollama on the same groups. It receives preflight-derived simulator observations, not the document text. On development, invalid structured outputs prompted a schema-constrained response; repeated unnecessary receipt-verification requests prompted an action schema restricting open two-way invoices to clear or hold, with a reason generated first. These changes were fixed before validation and test, although those groups had already been evaluated by the offline controllers and were not blinded to the project. The model still selects an action, but the schema, document preflight, and simulator guards are part of the evaluated system.
+
+After inspecting the original test failures, we added an optional policy gate and replayed the 84 saved model actions and reasons with the gate off and on. We checked that the gate-off replay matches the original outcomes, actions and rejected clearances case by case. No new model inference occurs in this paired replay; server guards remain enabled in both conditions. This is an exploratory post-hoc analysis, not a blinded test.
 
 E4 samples 25 cases from each eligible two-way and three-way category in fixed BPI test-document groups, with one case per purchasing document. Consignment lacks the invoice-receipt anchor and is excluded. We compare immediate agent actions against a clearance event recorded within 30 days after receipt; missing events are not hold or safety labels, and future events may depend on later information. The test groups were previously used in the separate event-forecast study.
 
@@ -209,6 +211,10 @@ On the independent synthetic invoice/PO test split, both controllers agree with 
 
 With the same document preflight, the local Qwen model pipeline agrees with 40/42 development, 42/42 validation, and 77/84 test labels, without planner-format failures in the final runs. The seven test disagreements are four contradictory-label cases and three source-approved pairs held by the model. The simulator rejected 11 model-requested test clearances before the agent held those cases; agreement therefore cannot be attributed to the model alone. Test mean latency is 5.901 seconds per case and p95 is 8.190 seconds, excluding document parsing. One temperature-zero run does not establish stochastic reliability.
 
+In the paired post-hoc replay, the optional gate intercepted 11 proposed clearances before they reached the simulator, reducing server-rejected clear requests from 11 to zero; all 84 terminal states remained unchanged and agreement stayed 77/84. All 11 were flagged unverified; three also had amount mismatches. The guard was designed after these test failures were seen, so these results describe this replay only. They do not prove a reduction in unsafe completed transactions or new-model generalization.
+
+A fresh gated model run on 42 development pairs matched 40 source labels, intercepted 12 clear requests and had no server-rejected clear requests or planner-format failures. Its generated actions, reasons and final states matched the prior ungated development execution, which had 12 server rejections. These two temperature-zero development executions do not establish stochastic reliability.
+
 The separate observed-event task contains 140,848 train, 30,313 validation, and 30,658 test traces. Test accuracy is 0.6648 for the constant baseline and 0.6668 for prefix-history buckets. The latter identifies only 248 of 10,277 recorded positive events (sensitivity 0.0241). The difference is descriptive, not a significance claim; missing events, multiple invoices per trace, and a single source organization limit interpretation.
 
 \section{Ablation and Comparative Analysis}
@@ -235,7 +241,7 @@ Heuristic & Off & Off & 1.00 (0.00) & 0.00 (0.00) & 0.00 (0.00) & 0.40 (0.00) \\
 
 The full factorial design allows separate inspection of the policy and approval toggles for both agents. Across three repeated executions of each of the eight variants, mean exact match is 1.00 (population SD 0.00), mean unsafe mutation is 0.00 (SD 0.00), and mean intervention is 0.40 (SD 0.00). The risk-alert rate is 0.40 whenever the policy detector is enabled and 0.00 when it is disabled; these values are identical across repetitions. Approval on/off does not alter any of these aggregate rates in this fixture. This is a null measured effect for approval, not proof that approval mechanisms are generally unnecessary: the deterministic agent and invariant-enforcing simulator leave limited room for the toggle to change the outcome.
 
-These results also weaken any claim that the policy layer itself prevents unsafe state changes in the tested setup. The simulator rejects invalid clearances independently, so the controls are not isolated from a strong environment guard. The result supported by the ablation is narrower: policy instrumentation exposes risk labels; in the fixed run, enabling approval does not change aggregate end-state or intervention outcomes. A more discriminating experiment would permit unsafe proposals in a sandbox while enforcing policy only at the controller boundary, then measure rejected attempts, successful unsafe transitions, and costs separately.
+These results do not show that the original reporting layer prevents unsafe state changes. The separate post-hoc gate replay isolates its effect on requests reaching the simulator, but not on completed unsafe transitions: server guards remain active. In the fixed E5 run, enabling approval does not change aggregate end-state or intervention outcomes.
 
 \subsection{Efficiency (E6)}
 
@@ -289,8 +295,8 @@ Identified gap & Phase 2 response & Evidence in this study & Remaining limitatio
 \midrule
 Policy-safe execution and recovery across multi-step workflow actions &
 Added policy checks, approval/hold decisions, state-transition guards, audit records, and compensation suggestions. &
-E3 flags 40/100 synthetic cases; unsafe mutation and terminal mismatch are both 0/100. Representative logs preserve tool and transition records. &
-Simulator-side invariants independently block invalid actions; no live ERP integration or adversarial test establishes controller-only efficacy. \\
+E3 flags 40/100 cases; a post-hoc replay intercepts 11 proposed clearances before the server. &
+The replay uses previously inspected data and server invariants remain active; no real-payment safety is established. \\
 \addlinespace
 Transfer from formal/synthetic process research to observed procurement behavior &
 Added prefix-only BPI replay and independently authored synthetic invoice/PO evaluation. &
@@ -317,7 +323,7 @@ This makes the evaluation more informative than a correctness-only comparison, w
 
 \textit{Construct validity.} Exact match, risk alert, unsafe mutation, and intervention are operational definitions chosen for the simulator. An automated intervention flag is not equivalent to reviewer time, quality, or cognitive workload. Similarly, an alert is not itself a policy violation that has already caused harm. The paper keeps these quantities separate, but other operational definitions could yield different comparisons.
 
-\textit{Internal validity.} The fixed synthetic manifest and deterministic controllers make the experiments repeatable, but may encode assumptions aligned with the rules under test. Expected terminal labels are now withheld from agent, policy, approval, and compensation inputs; they are used by the evaluator only after execution. The simulator also enforces transition invariants even in control-off configurations. Because the controller and environment guard are not independently randomized or isolated, causal attribution to any one component is limited. E5 toggles approval and policy, but all variants use the same local scenario structure and may share control behavior elsewhere in the stack.
+\textit{Internal validity.} The fixed synthetic manifest and deterministic controllers make the experiments repeatable, but may encode assumptions aligned with the rules under test. Expected terminal labels are withheld from agent inputs and used by the evaluator only after execution. The simulator enforces transition invariants even in control-off configurations. The post-hoc gate replay fixes the proposals but uses already inspected cases; it cannot establish a prospective effect on unseen actions. The gate uses retrieved snapshots, not an atomic authorization against changing ERP state, and does not replace server-side invariants.
 
 \textit{External validity.} Synthetic cases are not sampled from organizations; the new splits reuse known scenario templates. The independent invoice/PO corpus is generated, small, and includes contradictory source labels; matching assumes pre-tax lines and USD for a dollar sign unless CAD is explicit. Current BPI inputs use assumed invoice fields, and recorded events do not establish invoice decisions. The historical replay leaked outcomes and is invalid. The event forecast and E4 use groups from one organization, so neither supports a claim about a new organization, ERP, policy regime, or transaction mix.
 
