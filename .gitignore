@@ -44,6 +44,7 @@ Phase1_AI4015_22P-0507.pdf
 *.pdf
 *.zip
 !submission/paper.pdf
+!phase1/Phase1_AI4015_22P-0507.pdf
 
 # Generated LaTeX outputs and stale/compiled paper exports
 submission/*.aux

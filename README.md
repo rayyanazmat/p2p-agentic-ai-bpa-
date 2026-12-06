@@ -21,6 +21,13 @@ The study examines how explicit policy checks and review controls affect invoice
 | Reproduction summary | [`results/phase2_summary.md`](results/phase2_summary.md) |
 | Machine-readable evidence | [`results/phase2_evidence.json`](results/phase2_evidence.json) |
 
+## Phase 1 submission
+
+The submitted Phase 1 literature review and proposal are archived as the original PDF and its HTML source:
+
+- [Phase 1 report (PDF)](phase1/Phase1_AI4015_22P-0507.pdf)
+- [Phase 1 report source (HTML)](phase1/Phase1_AI4015_22P-0507.html)
+
 ## Research question and motivation
 
 P2P automation changes financial workflow state. A wrong invoice clearance can create financial, compliance, or audit risk even when the agent's action appears plausible. The study asks:
