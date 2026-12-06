@@ -18,6 +18,7 @@ Run the commands below from this `phase2/` directory.
 | Primary benchmark | Fixed 100-case synthetic manifest, seed 2019 |
 | BPI replay | 75 document-disjoint test cases; prefix-only inputs compared with recorded future events, not invoice-safety labels |
 | Independent invoice benchmark | 84 independently authored synthetic test pairs across 12 invoice groups; source labels contain four contradictory pairs |
+| Real invoice reference extraction | 245 held-out historical invoice OCR documents with independently annotated fields; a separate component study, not agentic matching |
 | Observed BPI event forecast | Separate, leakage-controlled event-log task using document-grouped train/validation/test splits; not an agent or invoice-safety evaluation |
 | Main experiments | E1 baseline, E2 domain comparator, E3 proposed configuration, E4 prefix replay, E5 factorial ablation, E6 efficiency and reliability |
 | Additional synthetic splits | 200 train, 40 validation, 80 test cases across eight synthetic scenario strata |
@@ -42,6 +43,8 @@ P2P automation changes financial workflow state. A wrong invoice clearance can c
 > How do explicit policy checks and review controls affect end-state correctness, policy-risk visibility, and execution cost in a simulated P2P workflow?
 
 The Phase 1 base paper selected for the course is Fionda, Ielo, and Ricca's 2025 IJCAI study of language-model translation of Declare process constraints and symbolic semantic checking. That work addresses a different task from executing procurement transactions. This repository does not implement its Declare-translation method. Experiment E2 is transparently labeled a **heuristic domain comparator**, not a reproduction of the base paper. A like-for-like E2 remains open work and the results below must not be presented as a comparison against the base paper.
+
+The [base paper](https://doi.org/10.24963/ijcai.2025/501) describes 180 satisfiable Declare specifications across 12 constraint/activity combinations, two model translations per specification, Jaccard constraint similarity, unbounded semantic checks with aaltaf, and trace similarity through length 10 using answer-set model counting. E2 instead evaluates terminal invoice states on 100 P2P cases. The paper says its data, prompts and code are in supplementary material, but those materials were not found on the proceedings page or in the PDF attachments. Recreating different specifications or prompts would be a new approximation, not the requested same-data reproduction. A valid comparison still requires the original materials or an explicitly approved comparable protocol and implementation.
 
 The project evaluates three related research motivations:
 
@@ -186,6 +189,14 @@ After inspecting the original test failures, we added an opt-in ReAct policy gat
 An exploratory paired replay applies the **same 84 recorded model actions and reasons**, with no new model inference, to gate-off and gate-on variants. Gate-off reproduces the original outcome, action and rejection count for each case. With the gate off, the simulator rejected 11 clear requests; with it on, the gate intercepted those 11 before the server and none was rejected by the server. All 84 final states were unchanged; both variants agreed with 77/84 source labels. All 11 blocks involved an unverified invoice; three also had amount mismatches. The gate was introduced **after** these test failures were inspected, so this is not a blinded test or evidence of reduced unsafe completed transactions. Source labels remain contradictory, and replay latency excludes model inference. See [`results/policy_gate_replay_test.json`](results/policy_gate_replay_test.json) for the paired trajectories and hashes.
 
 In a separate fresh local-model run on the 42 development pairs, the gated pipeline matched 40/42 source labels, intercepted 12 clear requests and had no simulator-rejected clear requests or planner-format failures. The generated actions and reasons and all final states matched the earlier ungated development run; the latter had 12 server-rejected clear requests. Both were single temperature-zero runs on development data, not a stochastic reliability study or independent test. See [`results/independent_invoice_llm_policy_gate_development.json`](results/independent_invoice_llm_policy_gate_development.json).
+
+### Real-invoice OCR reference extraction
+
+The [INV-CDIP dataset](https://github.com/salesforce/inv-cdip), from Gao et al. ([DOI](https://doi.org/10.18653/v1/2022.spanlp-1.4)), contains independently annotated historical real invoices. We use the authors' [preprocessed OCR test set](https://github.com/salesforce/fieldExtractor/tree/2ea73faee09c782a426e848842c350d29f674c3c/datasets), not their trained model. The dataset is CC BY-NC 4.0; the underlying documents have separate rights. The source test set of 350 invoices is partitioned deterministically by document into 70 development, 35 validation and 245 test documents; suppliers are not disjoint. The simple header-and-layout extractor was frozen after development, before validation and test.
+
+On the 245 test documents, the extractor returned an exact normalized invoice number for **110/237 annotated invoices** (153 predictions: 110 correct and 43 incorrect; 84 abstentions). It returned an exact purchase-order reference for **5/63 annotated invoices** (22 predictions: 5 correct and 17 incorrect; 41 abstentions). The remaining documents lack the corresponding annotation; they are not presumed to lack the field and are excluded from these denominators. Exact matching ignores case and punctuation. [Full sanitized results](results/real_invoice_references_test.json) retain per-document correctness and provenance, but no original text, field values, or document IDs.
+
+This is a **standalone experimental reference extractor**, not the existing invoice/PO preflight or a test of the agent's clearance decisions. The supplied OCR, not OCR generation, is evaluated. The data contain no paired purchase-order documents or independently adjudicated hold/clear labels. These weak results do not support operational use or real-world matching safety, and the extractor is not enabled in the agent.
 
 ### New synthetic split evaluation
 
@@ -367,6 +378,19 @@ P2P_MODEL_PROVIDER=ollama OLLAMA_KEEP_ALIVE=30s python experiments/independent_i
   --split development --enforce-policy --output results/independent_invoice_llm_policy_gate_development.json
 ```
 
+To reproduce the separate real-invoice reference experiment, obtain the four preprocessed files from the pinned public source (the raw documents and annotations are not included here):
+
+```bash
+mkdir -p data/raw/inv-cdip
+curl -fL https://raw.githubusercontent.com/salesforce/fieldExtractor/2ea73faee09c782a426e848842c350d29f674c3c/datasets/inv_cdip_test.txt -o data/raw/inv-cdip/inv_cdip_test.txt
+curl -fL https://raw.githubusercontent.com/salesforce/fieldExtractor/2ea73faee09c782a426e848842c350d29f674c3c/datasets/inv_cdip_test_box.txt -o data/raw/inv-cdip/inv_cdip_test_box.txt
+curl -fL https://raw.githubusercontent.com/salesforce/fieldExtractor/2ea73faee09c782a426e848842c350d29f674c3c/datasets/inv_cdip_test_image.txt -o data/raw/inv-cdip/inv_cdip_test_image.txt
+curl -fL https://raw.githubusercontent.com/salesforce/fieldExtractor/2ea73faee09c782a426e848842c350d29f674c3c/datasets/inv_cdip_test_labels.txt -o data/raw/inv-cdip/inv_cdip_test_labels.txt
+python experiments/real_invoice_references.py --data-dir data/raw/inv-cdip --split test --output results/real_invoice_references_test.json
+```
+
+The runner checks all four SHA-256 hashes and alignment, strips source labels before extraction, and writes no invoice text or reference values. The command overwrites its output. The same command with `--split development` or `--split validation` reproduces the other splits; use a different output path. Respect both the dataset and underlying document rights.
+
 Each experiment can also be run separately:
 
 ```bash
@@ -460,7 +484,7 @@ The `.gitignore` excludes local virtual environments, caches, secrets, raw and g
 
 - **Base-paper comparability:** E2 is not a reproduction of Fionda et al.'s Declare translation and symbolic checking. The two tasks and metrics are not like-for-like.
 - **Synthetic environment:** most outcomes come from deterministic fixtures designed around the implemented rules. The simulator is not an ERP and makes no real payments.
-- **Proxy data and outcome leakage:** The archived historical BPI replay leaks eventual clearance into inputs. Current E4 avoids that leakage but uses assumed transaction fields and compares actions to later recorded events, not invoice safety. The independent document dataset is synthetic and contains conflicting source labels.
+- **Proxy data and outcome leakage:** The archived historical BPI replay leaks eventual clearance into inputs. Current E4 avoids that leakage but uses assumed transaction fields and compares actions to later recorded events, not invoice safety. The independent paired document dataset is synthetic and contains conflicting source labels. INV-CDIP supplies real invoices and field annotations but no paired POs or clearance labels.
 - **Causal attribution:** simulator-side invariants remain enabled in every ablation and independently reject unsafe clearances. The post-hoc paired replay isolates intercepted requests on already inspected cases, not the effect on completed unsafe transactions.
 - **Approval effect:** E5 found no aggregate difference when toggling approval in this fixture. No human reviewer study, workload measurement, or approval-quality evaluation was conducted.
 - **Model scope:** E1–E6 use an offline scripted planner. The separate local-model evaluation uses deterministic document preflight and state-constrained actions; simulator guards rejected 11 test clear requests. It does not establish unaided model reasoning quality or real-world safety.
@@ -470,4 +494,4 @@ The `.gitignore` excludes local virtual environments, caches, secrets, raw and g
 
 ## License and data
 
-No project-specific software license is currently declared. BPI Challenge 2019 and the Think AI First invoice/PO dataset are separately licensed under CC BY 4.0; follow their source terms when using or redistributing them. Raw dataset files are excluded from this repository.
+No project-specific software license is currently declared. BPI Challenge 2019 and the Think AI First invoice/PO dataset are separately licensed under CC BY 4.0. INV-CDIP is CC BY-NC 4.0 and its underlying source documents have separate rights. Follow the source terms when using or redistributing these datasets. Raw dataset files are excluded from this repository.

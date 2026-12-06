@@ -82,6 +82,12 @@ To measure the change without drawing a different set of model actions, replayed
 
 A separate fresh gated model run on the 42 development pairs agreed with 40 source labels, intercepted 12 proposed clearances and had zero simulator-rejected clear requests or planner-format failures. Its generated actions and reasons and all final states matched the earlier ungated development execution, where 12 clearance requests were rejected by the server. These are two temperature-zero executions on development data; no claim of stochastic reliability follows.
 
+## 2026-12-06 — Independent real-invoice reference extraction
+
+Added a separate experimental extractor and evaluation using the public INV-CDIP preprocessed real-invoice OCR and independent field annotations. The author's 350-document test set was partitioned by a fixed index hash into 70 development, 35 validation and 245 test documents. The extractor and protocol were committed before validation/test. On development, 38/68 annotated invoice numbers and 2/16 annotated PO references matched exactly after case/punctuation normalization. A development-only variant adding more header patterns did not improve annotated matches and increased predictions on unannotated PO fields, so it was reverted before freezing.
+
+On the held-out 245 documents, invoice numbers matched 110/237 annotated cases (43 incorrect predictions, 84 abstentions); PO references matched 5/63 (17 incorrect, 41 abstentions). The remaining fields lack annotations, not necessarily values. These poor results highlight the need for review and better extraction. The source supplies OCR and no paired PO documents or clearance labels; this separate component is not an end-to-end agent evaluation and was not integrated into payment decisions.
+
 ## Current evidence limits
 
 - A prefix-only E4 replaces the leaked historical replay. It selects 75 distinct BPI test documents (25 per eligible two-way/three-way category); consignment has no invoice-receipt anchor. Both controllers agree with subsequent recorded clearance on 26/75 cases. This is event alignment, not invoice safety.

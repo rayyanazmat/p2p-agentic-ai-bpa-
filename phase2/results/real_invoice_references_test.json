@@ -1,0 +1,3710 @@
+{
+  "dataset": "INV-CDIP, real historical invoice OCR, Salesforce; CC BY-NC 4.0",
+  "source_url": "https://github.com/salesforce/fieldExtractor",
+  "source_commit": "2ea73faee09c782a426e848842c350d29f674c3c",
+  "source_hashes": {
+    "inv_cdip_test.txt": "e9410b0915008bfc6447b7de8611aa4dc0ffee288a7729a7a32f01a59c310fea",
+    "inv_cdip_test_box.txt": "e024148f212a70becaf3b0795f61f21e2a4b47218c53a0348f9294d7deed811d",
+    "inv_cdip_test_image.txt": "be3414c95ce89a058caa791308ba3b0b5984d99381242161f2d44728a9bb0a3b",
+    "inv_cdip_test_labels.txt": "81955b1cddf05f267d0eba552981b54f7b844d8bbcfa45947c0e2bcc9abc6590"
+  },
+  "split": "test",
+  "split_protocol": "SHA-256 ranking of original document index: 70 development, 35 validation, 245 test.",
+  "extractor_sha256": "a0d265fbfccb56d352d5004ea6c904c125702a28269432581ab04928247f1e8f",
+  "runner_sha256": "ac63d8a353eb380960707564df63c26c1d89aca9763526c87ecbbdfdfaee3002",
+  "limitations": "Independent human field annotations on historical real invoice OCR, not purchase orders, clearance labels, or the end-to-end agent. Unannotated fields are unknown, not necessarily absent. Exact comparison ignores case and punctuation. This study does not measure OCR, invoice matching, payment safety, or organizational transfer. Split groups documents, not suppliers. No raw text, values, boxes or source IDs are saved.",
+  "case_count": 245,
+  "summary": {
+    "invoice_number": {
+      "annotated": 237,
+      "predicted_when_annotated": 153,
+      "exact_when_annotated": 110,
+      "predicted_when_unannotated": 1,
+      "unannotated": 8
+    },
+    "purchase_order": {
+      "annotated": 63,
+      "predicted_when_annotated": 22,
+      "exact_when_annotated": 5,
+      "predicted_when_unannotated": 40,
+      "unannotated": 182
+    }
+  },
+  "cases": [
+    {
+      "case_index": 272,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 149,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 306,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 201,
+      "fields": {
+        "invoice_number": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 320,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 108,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 230,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 112,
+      "fields": {
+        "invoice_number": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 268,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 109,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 228,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 196,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 120,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 280,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 236,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 99,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 260,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 293,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 284,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 67,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 337,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 189,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 131,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 271,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 146,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 336,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 107,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 176,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 51,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 188,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 2,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 344,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 66,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 203,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 148,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 282,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 225,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 267,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 62,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 76,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        }
+      }
+    },
+    {
+      "case_index": 144,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 24,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 84,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 39,
+      "fields": {
+        "invoice_number": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 100,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 45,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 169,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 101,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 31,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 152,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 174,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 34,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 95,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 145,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 20,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 129,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 220,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 128,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 222,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 194,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 137,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 237,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 160,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 147,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 118,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 295,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 311,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 43,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 79,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 314,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 345,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 48,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 348,
+      "fields": {
+        "invoice_number": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 143,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 64,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 233,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 103,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 158,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 244,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 170,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        }
+      }
+    },
+    {
+      "case_index": 96,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 294,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 269,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 57,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 49,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 339,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 308,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 87,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 61,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 264,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 202,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 326,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 278,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 261,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 307,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 175,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 290,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 319,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 288,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 190,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 312,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 248,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 80,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 50,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 157,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 304,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 318,
+      "fields": {
+        "invoice_number": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 63,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 54,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 86,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 138,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 105,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 153,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 212,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 298,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 324,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 59,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 117,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 289,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 90,
+      "fields": {
+        "invoice_number": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 16,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 182,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 235,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 126,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 335,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 187,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 315,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 81,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 259,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 340,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 23,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 241,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 116,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 83,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 167,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 323,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 221,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 12,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 35,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        }
+      }
+    },
+    {
+      "case_index": 114,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 300,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 183,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 163,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 40,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 166,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 199,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 305,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 206,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 71,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 58,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 277,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 185,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 207,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 224,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 136,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        }
+      }
+    },
+    {
+      "case_index": 127,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 72,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 46,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 247,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 151,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 8,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 208,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 270,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 91,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 37,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 249,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 9,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 283,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 179,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 292,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 73,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 186,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 238,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 33,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 215,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 211,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 234,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 240,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 155,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 198,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 316,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 341,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 122,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 217,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 227,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 255,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 251,
+      "fields": {
+        "invoice_number": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 36,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 302,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 219,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 309,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 14,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 13,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 262,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 141,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 343,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 332,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 154,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 223,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 330,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 124,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 349,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 301,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 181,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 347,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 317,
+      "fields": {
+        "invoice_number": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 135,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 22,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 242,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 156,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 119,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 253,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        }
+      }
+    },
+    {
+      "case_index": 279,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 184,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 325,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 180,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 53,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 123,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 18,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 104,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 1,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 287,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 106,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 273,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 216,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 265,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 333,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 30,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 140,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 177,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 77,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 60,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 229,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 297,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 274,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 191,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 254,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 88,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 205,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 142,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": true,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 252,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 250,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 204,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 200,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": false
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": false,
+          "exact": false
+        }
+      }
+    },
+    {
+      "case_index": 168,
+      "fields": {
+        "invoice_number": {
+          "annotated": true,
+          "predicted": true,
+          "exact": true
+        },
+        "purchase_order": {
+          "annotated": false,
+          "predicted": true,
+          "exact": false
+        }
+      }
+    }
+  ]
+}
