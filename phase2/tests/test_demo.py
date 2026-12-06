@@ -16,12 +16,15 @@ def test_workspace_pages_support_direct_navigation() -> None:
     with TestClient(app) as client:
         simulation = client.get("/")
         experiments = client.get("/experiments")
-    assert simulation.status_code == experiments.status_code == 200
-    assert simulation.text == experiments.text
+        real_data = client.get("/real-data")
+    assert simulation.status_code == experiments.status_code == real_data.status_code == 200
+    assert simulation.text == experiments.text == real_data.text
     assert 'href="/" data-page="simulation"' in simulation.text
     assert 'href="/experiments" data-page="experiments"' in experiments.text
+    assert 'href="/real-data" data-page="real-data"' in real_data.text
     assert 'id="simulation-page" hidden' in simulation.text
     assert 'id="experiments-page" hidden' in experiments.text
+    assert 'id="real-data-page" hidden' in real_data.text
 
 
 @pytest.mark.parametrize(
@@ -195,3 +198,43 @@ def test_dashboard_reads_correct_saved_artifacts() -> None:
         "server_rejections_gate_on": 0,
         "changed_final_states": 0,
     }
+
+
+def test_real_data_dashboard_uses_saved_aggregate_results_only() -> None:
+    results = Path(__file__).resolve().parents[1] / "results"
+    with TestClient(app) as client:
+        response = client.get("/api/real-data")
+    assert response.status_code == 200
+    data = response.json()
+    for split in ("development", "validation", "test"):
+        filename = f"real_invoice_references_{split}.json"
+        saved = json.loads((results / filename).read_text())
+        assert data["invoice_splits"][split] == {
+            "source": filename,
+            "case_count": saved["case_count"],
+            "summary": saved["summary"],
+        }
+    test = data["invoice_splits"]["test"]
+    assert test["case_count"] == 245
+    assert (test["summary"]["invoice_number"]["exact_when_annotated"], test["summary"]["invoice_number"]["annotated"]) == (110, 237)
+    assert (test["summary"]["purchase_order"]["exact_when_annotated"], test["summary"]["purchase_order"]["annotated"]) == (5, 63)
+    forecast = json.loads((results / "bpi_observed_event_forecast.json").read_text())["results"]["test"]
+    assert data["bpi_forecast"]["prefix"] == forecast["prefix_history_buckets"]
+    assert data["bpi_forecast"]["baseline"] == forecast["constant_baseline"]
+    assert data["bpi_forecast"]["documents"] == forecast["documents"]
+    e4 = json.loads((results / "E4_gapwise.json").read_text())["results"][0]
+    assert data["bpi_replay"]["agreement"] == e4["recorded_event_agreement"]
+    assert data["bpi_replay"]["case_count"] == e4["case_count"]
+    assert "cases" not in test
+
+
+def test_real_data_dashboard_surfaces_missing_artifacts(monkeypatch) -> None:
+    import src.demo.app as demo
+
+    def missing_result(name: str) -> dict:
+        raise FileNotFoundError(name)
+
+    monkeypatch.setattr(demo, "saved_result", missing_result)
+    with TestClient(app, raise_server_exceptions=False) as client:
+        response = client.get("/api/real-data")
+    assert response.status_code == 500

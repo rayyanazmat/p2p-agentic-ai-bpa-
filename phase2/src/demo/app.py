@@ -162,6 +162,7 @@ class ObservedBackend:
 
 @app.get("/", include_in_schema=False)
 @app.get("/experiments", include_in_schema=False)
+@app.get("/real-data", include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
@@ -282,6 +283,38 @@ def saved_metric(result: dict[str, Any], metric: str) -> float:
     if match is None:
         raise ValueError(f"Missing {metric} in {result['label']}")
     return float(match.group(1))
+
+
+@app.get("/api/real-data")
+def real_data() -> dict[str, Any]:
+    """Expose aggregate results without raw invoice content or document identifiers."""
+    invoice_splits = {}
+    for split in ("development", "validation", "test"):
+        filename = f"real_invoice_references_{split}.json"
+        result = saved_result(filename)
+        invoice_splits[split] = {
+            "source": filename,
+            "case_count": result["case_count"],
+            "summary": result["summary"],
+        }
+
+    e4 = saved_result("E4_gapwise.json")["results"][0]
+    forecast = saved_result("bpi_observed_event_forecast.json")["results"]["test"]
+    return {
+        "invoice_splits": invoice_splits,
+        "bpi_replay": {
+            "source": "E4_gapwise.json",
+            "case_count": e4["case_count"],
+            "system": e4["system"],
+            "agreement": e4["recorded_event_agreement"],
+        },
+        "bpi_forecast": {
+            "source": "bpi_observed_event_forecast.json",
+            "documents": forecast["documents"],
+            "baseline": forecast["constant_baseline"],
+            "prefix": forecast["prefix_history_buckets"],
+        },
+    }
 
 
 @app.get("/api/experiments")

@@ -5,7 +5,7 @@
   font-synthesis: none;
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-width: 320px; }
+body { margin: 0; }
 button, select, input { font: inherit; }
 button { cursor: pointer; }
 button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #61aa8c; outline-offset: 3px; }
@@ -202,6 +202,17 @@ select { width: 100%; border: 1px solid #dce5dc; background: #fbfcfa; border-rad
 .saved-gate-replay small { display: block; color: #93a295; font-size: 10px; line-height: 1.5; margin-top: 8px; }
 .research-caveat { border-top: 1px solid #edf2eb; background: #fbfcfa; color: #899b8d; padding: 14px 23px; font-size: 10px; line-height: 1.6; }
 .research-caveat strong { color: #637d69; }
+.research-caveat a { color: #426d50; }
+.real-data-panel { margin-bottom: 20px; }
+.real-data-heading { gap: 20px; flex-wrap: wrap; }
+.split-control { min-width: 150px; }
+.split-control label { color: #7d9983; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.split-control select { margin-top: 6px; }
+.study-summary { padding: 0 23px 15px; color: #748a7b; font-size: 11px; line-height: 1.6; }
+.real-data-grid { padding: 0 23px 22px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.real-data-grid .experiment-card p { min-height: 0; }
+.metric-breakdown { display: flex; flex-wrap: wrap; gap: 7px 14px; margin-top: 13px; font-size: 10px; line-height: 1.5; color: #63796a; }
+.metric-breakdown strong { color: #304e39; }
 footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 25px; color: #a1afa3; font-size: 8px; font-weight: 700; letter-spacing: .09em; }
 .footer-divider { margin: 0 5px; color: #ced7ce; }
 @media (max-width: 1100px) {
@@ -217,7 +228,7 @@ footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 2
   .brand-mark { width: 36px; height: 36px; }
   .sidebar-section { margin-top: 12px; }
   .sidebar-label, .sidebar-spacer, .sidebar-note, .sidebar-footer { display: none; }
-  .sidebar-links { display: flex; gap: 5px; margin-top: 0; }
+  .sidebar-links { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 0; }
   .nav-link { padding: 8px 10px; }
   .nav-dot { display: none; }
   .topbar { height: 48px; padding: 0 18px; }
@@ -232,7 +243,7 @@ footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 2
 @media (max-width: 480px) {
   .topbar-right { font-size: 8px; }
   .evidence-grid, .result-columns { grid-template-columns: 1fr; }
-  .experiments-grid { grid-template-columns: 1fr; }
+  .experiments-grid, .real-data-grid { grid-template-columns: 1fr; }
   .result-columns { gap: 12px; }
   .outcome-stamp { display: none; }
 }

@@ -14,6 +14,8 @@ let localModelAvailable = false;
 let lastBundle = null;
 let experimentsLoaded = false;
 let experimentsLoading = false;
+let realData = null;
+let realDataLoading = false;
 
 async function request(url, options) {
   const response = await fetch(url, options);
@@ -376,17 +378,91 @@ async function loadExperiments() {
   }
 }
 
+function renderInvoiceStudy() {
+  const split = $("invoice-split").value;
+  const data = realData.invoice_splits[split];
+  const fields = [
+    ["invoice_number", "Invoice number"],
+    ["purchase_order", "Purchase-order reference"],
+  ];
+  $("invoice-study").innerHTML = `
+    <p class="study-summary"><strong>${data.case_count} documents</strong> in the ${escapeHtml(split)} split · Source: ${escapeHtml(data.source)}. Exact comparison ignores case and punctuation.</p>
+    <div class="real-data-grid">${fields.map(([key, title]) => {
+      const field = data.summary[key];
+      const rate = field.annotated ? `${(100 * field.exact_when_annotated / field.annotated).toFixed(1)}%` : "N/A";
+      const incorrect = field.predicted_when_annotated - field.exact_when_annotated;
+      const abstained = field.annotated - field.predicted_when_annotated;
+      return `<article class="experiment-card">
+        <div class="experiment-label">ANNOTATED FIELDS</div><h3>${title}</h3>
+        <div class="experiment-value">${rate} <small>exact among annotated</small></div>
+        <p>${field.exact_when_annotated} exact / ${field.annotated} annotated documents</p>
+        <div class="metric-breakdown"><span><strong>${incorrect}</strong> incorrect</span><span><strong>${abstained}</strong> abstained</span><span><strong>${field.unannotated}</strong> unannotated, excluded</span></div>
+      </article>`;
+    }).join("")}</div>`;
+}
+
+function renderBpiStudy(data) {
+  const replay = data.bpi_replay;
+  const forecast = data.bpi_forecast;
+  const prefix = forecast.prefix;
+  const percent = (value) => `${(value * 100).toFixed(1)}%`;
+  $("bpi-study").innerHTML = `
+    <article class="experiment-card">
+      <div class="experiment-label">E4 · PREFIX REPLAY</div><h3>Recorded event agreement</h3>
+      <div class="experiment-value">${percent(replay.agreement)} <small>agreement</small></div>
+      <p>${replay.case_count} cases · ${escapeHtml(replay.system)}. Simulator outcomes compared with a later recorded event, not invoice-safety accuracy.</p>
+      <small>Source: ${escapeHtml(replay.source)}</small>
+    </article>
+    <article class="experiment-card">
+      <div class="experiment-label">OBSERVED EVENT FORECAST</div><h3>30-day clearance event prediction</h3>
+      <div class="experiment-value">${percent(prefix.accuracy)} <small>prefix-model accuracy</small></div>
+      <p>${prefix.cases.toLocaleString()} traces from ${forecast.documents.toLocaleString()} purchasing documents. Constant baseline: ${percent(forecast.baseline.accuracy)} accuracy.</p>
+      <div class="metric-breakdown"><span><strong>${percent(prefix.sensitivity)}</strong> sensitivity</span><span><strong>${prefix.tp.toLocaleString()} / ${prefix.observed_clear_within_30_days.toLocaleString()}</strong> recorded positive events detected</span></div>
+      <small>Source: ${escapeHtml(forecast.source)} · descriptive comparison, not proof of superiority.</small>
+    </article>`;
+}
+
+async function loadRealData() {
+  if (realData || realDataLoading) return;
+  realDataLoading = true;
+  $("real-data-error").hidden = true;
+  $("real-data-loading").hidden = false;
+  try {
+    const data = await request("/api/real-data");
+    realData = data;
+    renderInvoiceStudy();
+    renderBpiStudy(data);
+    $("real-data-results").hidden = false;
+  } catch (error) {
+    realData = null;
+    $("real-data-error").textContent = `Could not load real-data results: ${error.message}`;
+    $("real-data-error").hidden = false;
+  } finally {
+    $("real-data-loading").hidden = true;
+    realDataLoading = false;
+  }
+}
+
+$("invoice-split").addEventListener("change", renderInvoiceStudy);
+
+const pageNames = {simulation: "Simulation", experiments: "Experiments", "real-data": "Real data"};
+
+function pageFromPath() {
+  return location.pathname === "/real-data" ? "real-data" : location.pathname === "/experiments" ? "experiments" : "simulation";
+}
+
 function showPage(page, focus = false) {
-  const isExperiments = page === "experiments";
-  $("simulation-page").hidden = isExperiments;
-  $("experiments-page").hidden = !isExperiments;
-  $("page-breadcrumb").textContent = isExperiments ? "EXPERIMENTS" : "SIMULATION";
-  document.title = `P2P Control Room | ${isExperiments ? "Experiments" : "Simulation"}`;
+  Object.keys(pageNames).forEach((name) => {
+    $(`${name}-page`).hidden = name !== page;
+  });
+  $("page-breadcrumb").textContent = pageNames[page].toUpperCase();
+  document.title = `P2P Control Room | ${pageNames[page]}`;
   document.querySelectorAll(".nav-link").forEach((link) => {
     if (link.dataset.page === page) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   });
-  if (isExperiments) loadExperiments();
+  if (page === "experiments") loadExperiments();
+  if (page === "real-data") loadRealData();
   if (focus) $(`${page}-page`).querySelector("h1").focus({preventScroll: true});
 }
 
@@ -400,7 +476,7 @@ document.querySelectorAll(".nav-link").forEach((link) => {
   });
 });
 window.addEventListener("popstate", () => {
-  showPage(location.pathname === "/experiments" ? "experiments" : "simulation", true);
+  showPage(pageFromPath(), true);
 });
 
 async function initialize() {
@@ -423,4 +499,4 @@ async function initialize() {
 }
 
 initialize();
-showPage(location.pathname === "/experiments" ? "experiments" : "simulation");
+showPage(pageFromPath());

@@ -20,12 +20,13 @@
         <div class="sidebar-links">
           <a class="nav-link" href="/" data-page="simulation"><span class="nav-icon">◈</span> Simulation <span class="nav-dot"></span></a>
           <a class="nav-link" href="/experiments" data-page="experiments"><span class="nav-icon">▤</span> Experiments <span class="nav-dot"></span></a>
+          <a class="nav-link" href="/real-data" data-page="real-data"><span class="nav-icon">◫</span> Real data <span class="nav-dot"></span></a>
         </div>
       </nav>
       <div class="sidebar-spacer"></div>
       <div class="sidebar-note">
         <span class="note-icon">i</span>
-        <div><strong>Safe by design</strong><p>All cases are synthetic. No real invoices or payments are processed.</p></div>
+        <div><strong>Safe by design</strong><p>Live cases are synthetic. Real-data results are saved aggregates; no payments are processed.</p></div>
       </div>
       <div class="sidebar-footer"><span class="status-dot"></span> LOCAL ENVIRONMENT <span>v1.0</span></div>
     </aside>
@@ -143,7 +144,37 @@
           <div class="research-caveat"><strong>Interpretation matters.</strong> The synthetic results do not establish real-world safety. E2 is a domain comparator, not a base-paper reproduction; E4 is event alignment, not invoice-safety accuracy. Simulator guards remained active. The required Turnitin reports remain unavailable.</div>
         </section>
         </div>
-        <footer><span>P2P CONTROL ROOM <span class="footer-divider">/</span> RESEARCH DEMONSTRATION</span><span>SYNTHETIC DATA · LOCAL EXECUTION</span></footer>
+        <div id="real-data-page" hidden>
+          <section class="page-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> INDEPENDENT EVIDENCE</div>
+              <h1 tabindex="-1">Real data, <em>real limitations.</em></h1>
+              <p>Explore saved evaluations on historical invoices and procurement event logs.</p>
+            </div>
+            <div class="simulation-badge"><span>◫</span><div><strong>Saved evaluations</strong><small>Not a live transaction</small></div></div>
+          </section>
+          <div id="real-data-error" class="error" role="alert" hidden></div>
+          <div id="real-data-loading" class="muted" role="status">Loading real-data results…</div>
+          <div id="real-data-results" hidden>
+            <section class="panel real-data-panel" aria-labelledby="invoice-study-title">
+              <div class="panel-heading real-data-heading">
+                <div><div class="section-kicker">01 / REAL INVOICES · INV-CDIP</div><h2 id="invoice-study-title">Invoice reference extraction</h2><p>Standalone extractor evaluated against human field annotations on supplied historical OCR.</p></div>
+                <div class="split-control"><label for="invoice-split">SAVED SPLIT</label><select id="invoice-split"><option value="test">Test</option><option value="validation">Validation</option><option value="development">Development</option></select></div>
+              </div>
+              <div id="invoice-study" aria-live="polite"></div>
+              <div class="research-caveat"><strong>Scope and limitations.</strong> The extractor was frozen before validation and test; documents, not suppliers, are split. Unannotated fields are unknown and excluded from the denominators. This is not OCR generation, invoice/PO matching, an agent decision, or payment safety. No invoice text or reference values are displayed. Dataset: CC BY-NC 4.0; underlying documents have separate rights. <a href="https://github.com/salesforce/inv-cdip" target="_blank" rel="noopener noreferrer">Dataset information ↗</a></div>
+            </section>
+            <section class="panel real-data-panel" aria-labelledby="bpi-study-title">
+              <div class="panel-heading">
+                <div><div class="section-kicker">02 / PROCUREMENT EVENT LOG · BPI 2019</div><h2 id="bpi-study-title">Observed events, not safety labels</h2><p>Two separate evaluations using historical purchase-order-item traces.</p></div>
+                <span class="case-tag">TEST RESULTS</span>
+              </div>
+              <div id="bpi-study" class="real-data-grid"></div>
+              <div class="research-caveat"><strong>Interpretation matters.</strong> A missing clearance event within 30 days does not mean a hold, rejection, or unsafe invoice. The E4 replay uses assumed invoice evidence and its test groups were previously used for event forecasting. The separate forecast is not an agent evaluation. Both use a single organization's log; they do not prove real-world safety or transfer. <a href="https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1" target="_blank" rel="noopener noreferrer">Dataset record ↗</a></div>
+            </section>
+          </div>
+        </div>
+        <footer><span>P2P CONTROL ROOM <span class="footer-divider">/</span> RESEARCH DEMONSTRATION</span><span>LOCAL EXECUTION · SAVED RESEARCH EVIDENCE</span></footer>
       </div>
     </main>
   </div>
