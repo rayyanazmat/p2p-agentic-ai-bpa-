@@ -10,6 +10,8 @@ let scenarios = [];
 let selected = null;
 let loading = false;
 let previewVersion = 0;
+let localModelAvailable = false;
+let lastBundle = null;
 
 async function request(url, options) {
   const response = await fetch(url, options);
@@ -34,6 +36,9 @@ function showError(message) {
 function clearResult() {
   $("result").hidden = true;
   $("empty-state").hidden = false;
+  $("live-trace").hidden = true;
+  $("comparison").hidden = true;
+  lastBundle = null;
   showError("");
 }
 
@@ -82,13 +87,18 @@ async function selectScenario(id) {
   renderScenarios();
   clearResult();
   $("run-button").disabled = true;
+  $("compare-button").disabled = true;
   $("case-tag").textContent = "LOADING";
   $("evidence").innerHTML = '<p class="muted">Loading case evidence…</p>';
   try {
     const data = await request(`/api/scenarios/${encodeURIComponent(id)}`);
     if (version !== previewVersion) return;
     renderEvidence(data.case);
+    $("case-source").textContent = data.source === "fixed-manifest"
+      ? "FIXED SYNTHETIC CASE · FROM PROJECT MANIFEST"
+      : "GENERATED SYNTHETIC DEMO CASE · NOT AN EVALUATION CASE";
     $("run-button").disabled = false;
+    $("compare-button").disabled = false;
   } catch (error) {
     if (version !== previewVersion) return;
     $("case-tag").textContent = "UNAVAILABLE";
@@ -138,6 +148,11 @@ function renderRun(data) {
   const gateBlocks = (data.agent.agent_state?.observations || []).filter((observation) => observation.policy_gate === "blocked_clear");
   if (gateBlocks.length) $("actions").innerHTML += `<div class="agent-notice">Policy gate intercepted clearance: ${escapeHtml(gateBlocks.flatMap((block) => block.rules).join(", "))}.</div>`;
   const calls = data.audit.tool_calls;
+  const rejectedClears = calls.filter((call) => call.tool === "clear_invoice" && call.status_code >= 400);
+  $("safeguards").innerHTML = `<strong>Safeguards in this run</strong>
+    <span>Policy gate: ${data.agent.backend === "deterministic-heuristic" ? "not applicable" : data.policy_gate_enabled ? "on" : "off"} · ${gateBlocks.length} intercepted clearance(s).</span>
+    <span>Simulator: ${rejectedClears.length} rejected clearance request(s).</span>
+    <small>Simulator guards are always active, including when the policy gate is off.</small>`;
   $("audit-count").textContent = `${calls.length} TOOL CALL${calls.length === 1 ? "" : "S"}`;
   $("audit").innerHTML = calls.length ? calls.map((call) => `
     <div class="audit-row"><span class="audit-sequence">${String(call.sequence).padStart(2, "0")}</span>
@@ -158,44 +173,205 @@ $("scenario-list").addEventListener("click", (event) => {
 });
 $("controller").addEventListener("change", updateController);
 $("policy-gate").addEventListener("change", clearResult);
-$("run-button").addEventListener("click", async () => {
+
+function appendTrace(event) {
+  let title = "";
+  let detail = "";
+  if (event.type === "evidence") {
+    title = "Simulator seeded";
+    detail = `${event.case_id} · ${event.source === "fixed-manifest" ? "fixed manifest" : "generated demo case"}`;
+  } else if (event.type === "policy") {
+    title = "Policy assessment completed";
+    detail = `${event.policy.violations.length} rule violation(s) · recommendation: ${event.recommendation.decision}`;
+  } else if (event.type === "decision") {
+    title = `Planner proposed ${pretty(event.action)}`;
+    detail = event.reason;
+  } else if (event.type === "gate") {
+    title = "Policy gate intercepted a clearance";
+    detail = event.detail;
+  } else if (event.type === "tool") {
+    title = `Simulator ${event.status}: ${event.method} ${event.path}`;
+    detail = event.status !== "completed" ? `${event.status_code} · ${event.detail}` : "Tool response received";
+  } else if (event.type === "result") {
+    title = "Run completed";
+    detail = `Final invoice state: ${event.result.final_status}`;
+  } else if (event.type === "error") {
+    title = "Run failed";
+    detail = event.detail;
+  } else if (event.type === "controller") {
+    title = event.title;
+    detail = "Starting a fresh isolated simulator.";
+  } else {
+    return;
+  }
+  $("trace-events").insertAdjacentHTML("beforeend", `<div class="trace-event"><span class="trace-marker"></span><div><strong>${escapeHtml(title)}</strong><p>${escapeHtml(detail)}</p></div></div>`);
+  $("trace-events").scrollTop = $("trace-events").scrollHeight;
+}
+
+async function runStream(controller, onEvent) {
+  const config = {
+    scenario: selected,
+    controller,
+    policy_gate: controller !== "heuristic" && $("policy-gate").checked,
+  };
+  const response = await fetch("/api/run/stream", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify(config),
+  });
+  if (!response.ok) {
+    let detail = `Request failed (${response.status})`;
+    try {
+      const body = await response.json();
+      if (typeof body.detail === "string") detail = body.detail;
+    } catch (error) {
+      // Keep the HTTP status when the server does not return JSON.
+    }
+    throw new Error(detail);
+  }
+  if (!response.body) throw new Error("The browser could not read the live event stream.");
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = "";
+  let result = null;
+  const events = [];
+  function consume(line) {
+    if (!line.trim()) return;
+    const event = JSON.parse(line);
+    onEvent(event);
+    if (event.type === "error") throw new Error(event.detail);
+    if (event.type === "result") result = event.result;
+    else events.push(event);
+  }
+  try {
+    while (true) {
+      const {value, done} = await reader.read();
+      buffer += decoder.decode(value || new Uint8Array(), {stream: !done});
+      const lines = buffer.split("\n");
+      buffer = lines.pop();
+      lines.forEach(consume);
+      if (done) break;
+    }
+    if (buffer.trim()) consume(buffer);
+  } finally {
+    reader.releaseLock();
+  }
+  if (!result) throw new Error("The event stream ended before the simulator returned a result.");
+  return {configuration: config, events, result};
+}
+
+function renderComparison(runs) {
+  $("comparison").hidden = false;
+  $("comparison-cards").innerHTML = runs.map(({result}) => {
+    const actions = result.agent.actions.map((action) => pretty(action.action)).join(" → ") || "No action";
+    const alerts = result.agent.policy_violations.filter((item) => item.startsWith("Planner failed"));
+    return `<article class="comparison-card">
+      <span>${escapeHtml(pretty(result.agent.backend))}${result.model ? ` · ${escapeHtml(result.model)}` : ""}</span>
+      <strong>${escapeHtml(pretty(result.final_status))}</strong>
+      <p>${escapeHtml(actions)}</p>
+      <small>${escapeHtml(result.elapsed_seconds)}s agent time · ${result.audit.tool_calls.length} tool calls · gate ${result.controller === "heuristic" ? "not applicable" : result.policy_gate_enabled ? "on" : "off"}</small>
+      ${alerts.length ? `<p class="comparison-warning">${escapeHtml(alerts.join("; "))}</p>` : ""}
+    </article>`;
+  }).join("");
+}
+
+async function runDemo(compare) {
   if (!selected || loading) return;
   loading = true;
+  clearResult();
   $("run-button").disabled = true;
-  $("run-button").firstElementChild.textContent = "Running simulation…";
+  $("compare-button").disabled = true;
   $("controller").disabled = true;
   $("policy-gate").disabled = true;
-  clearResult();
-  $("empty-state").querySelector("h3").textContent = "Running the workflow";
-  $("empty-state").querySelector("p").textContent = "The agent is interacting with a fresh local simulator.";
+  $("empty-state").hidden = true;
+  $("live-trace").hidden = false;
+  $("trace-events").innerHTML = "";
+  $("trace-status").textContent = "RUNNING";
+  const controllers = compare
+    ? ["offline", "heuristic", ...(localModelAvailable ? ["ollama"] : [])]
+    : [$("controller").value];
+  const runs = [];
   try {
-    const data = await request("/api/run", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        scenario: selected,
-        controller: $("controller").value,
-        policy_gate: $("controller").value !== "heuristic" && $("policy-gate").checked,
-      }),
-    });
-    renderRun(data);
+    for (const controller of controllers) {
+      if (compare) appendTrace({type: "controller", title: `Running ${controller} controller`});
+      const completed = await runStream(controller, appendTrace);
+      runs.push(completed);
+      lastBundle = {kind: compare ? "controller-comparison" : "single-run", scenario: selected, requested_controllers: controllers, complete: false, runs};
+      renderRun(completed.result);
+      if (compare) renderComparison(runs);
+    }
+    lastBundle.complete = true;
+    $("trace-status").textContent = "COMPLETE";
   } catch (error) {
+    $("trace-status").textContent = "FAILED";
     showError(error.message);
   } finally {
     loading = false;
     $("run-button").disabled = false;
-    $("run-button").firstElementChild.textContent = "Run simulation";
+    $("compare-button").disabled = false;
     $("controller").disabled = false;
     $("policy-gate").disabled = $("controller").value === "heuristic";
-    $("empty-state").querySelector("h3").textContent = "Ready when you are";
-    $("empty-state").querySelector("p").textContent = "Choose a scenario and run the simulation to see what the agent does.";
   }
+}
+
+$("run-button").addEventListener("click", () => runDemo(false));
+$("compare-button").addEventListener("click", () => runDemo(true));
+$("download-button").addEventListener("click", () => {
+  if (!lastBundle) return;
+  const blob = new Blob([JSON.stringify(lastBundle, null, 2) + "\n"], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `p2p-${lastBundle.scenario}-${lastBundle.kind}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
+
+function renderExperiments(data) {
+  const names = {E1: "Offline ReAct baseline", E2: "Heuristic domain comparator", E3: "Proposed controls"};
+  const cards = data.baselines.map((item) => `
+    <article class="experiment-card"><div class="experiment-label">${escapeHtml(item.id)} <span>${escapeHtml(item.case_count)} SYNTHETIC CASES</span></div>
+      <h3>${escapeHtml(names[item.id])}</h3>
+      <div class="experiment-value">${(item.exact_match * 100).toFixed(0)}% <small>fixture exact match</small></div>
+      <p>Policy-risk alerts: ${(item.policy_alert_rate * 100).toFixed(0)}%${item.id === "E1" ? " (detector disabled)" : ""}.</p>
+      <small>Source: ${escapeHtml(item.source)}</small></article>`);
+  cards.push(`<article class="experiment-card"><div class="experiment-label">E4 <span>BPI EVENT LOG</span></div><h3>Prefix event alignment</h3>
+    <div class="experiment-value">${(data.e4.agreement * 100).toFixed(1)}% <small>event agreement</small></div>
+    <p>${data.e4.case_count} cases · ${escapeHtml(data.e4.system)}. Agreement with a future recorded event, not invoice safety.</p><small>Source: ${escapeHtml(data.e4.source)}</small></article>`);
+  cards.push(`<article class="experiment-card"><div class="experiment-label">E5 <span>ABLATION</span></div><h3>Policy alerts, ReAct</h3>
+    <div class="experiment-value">${(data.e5.policy_on_alert_rate * 100).toFixed(0)}% / ${(data.e5.policy_off_alert_rate * 100).toFixed(0)}% <small>on / off</small></div>
+    <p>${data.e5.repetitions} repetitions of ${data.e5.case_count} synthetic cases; off means detector disabled.</p><small>Source: ${escapeHtml(data.e5.source)}</small></article>`);
+  cards.push(`<article class="experiment-card"><div class="experiment-label">E6 <span>EFFICIENCY</span></div><h3>Mean latency per case</h3>
+    <div class="experiment-value">${data.e6.react.mean.toFixed(4)}s <small>ReAct · SD ${data.e6.react.stddev.toFixed(4)}s</small></div>
+    <p>Heuristic ${data.e6.heuristic.mean.toFixed(4)}s · SD ${data.e6.heuristic.stddev.toFixed(4)}s; ${data.e6.repetitions} repeated runs.</p><small>Source: ${escapeHtml(data.e6.source)}</small></article>`);
+  $("experiments").innerHTML = cards.join("");
+  const replay = data.gate_replay;
+  $("saved-gate-replay").innerHTML = `<span>EXPLORATORY SAVED REPLAY · ${escapeHtml(replay.case_count)} SYNTHETIC CASES</span>
+    <h3>Gate interception vs. simulator rejection</h3>
+    <p>Gate on: <strong>${escapeHtml(replay.interceptions)} intercepted</strong>, ${escapeHtml(replay.server_rejections_gate_on)} simulator-rejected clearance requests.
+    Gate off: <strong>${escapeHtml(replay.server_rejections_gate_off)} simulator-rejected clearance requests</strong>.
+    ${escapeHtml(replay.changed_final_states)} final states changed.</p>
+    <small>Recorded model actions replayed after test failures were inspected; not a new inference, blinded test, or evidence of real-payment safety. Simulator guards were on in both variants. Source: ${escapeHtml(replay.source)}.</small>`;
+  $("saved-gate-replay").hidden = false;
+}
+
+async function loadExperiments() {
+  try {
+    renderExperiments(await request("/api/experiments"));
+  } catch (error) {
+    $("experiments").innerHTML = "";
+    $("experiments-error").textContent = `Could not load saved results: ${error.message}`;
+    $("experiments-error").hidden = false;
+  }
+}
 
 async function initialize() {
   try {
     const data = await request("/api/scenarios");
     scenarios = data.scenarios;
+    localModelAvailable = data.local_model_available;
     if (data.local_model_available) {
       const option = document.createElement("option");
       option.value = "ollama";
@@ -211,3 +387,4 @@ async function initialize() {
 }
 
 initialize();
+loadExperiments();

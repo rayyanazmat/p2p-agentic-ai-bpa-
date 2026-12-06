@@ -65,6 +65,8 @@
                 <input type="checkbox" id="policy-gate" checked>
               </label>
               <button id="run-button" class="run-button" disabled><span>Run simulation</span><span aria-hidden="true">↗</span></button>
+              <button id="compare-button" class="compare-button" disabled>Compare controllers <span aria-hidden="true">⇄</span></button>
+              <p class="control-hint">Comparison runs the same case separately with each available controller.</p>
               <p class="run-caption">Runs in a fresh, isolated simulator.</p>
             </div>
           </section>
@@ -76,7 +78,7 @@
                 <span class="case-tag" id="case-tag">—</span>
               </div>
               <div id="evidence" class="evidence-grid"><p class="muted">Select a scenario to inspect its evidence.</p></div>
-              <div class="evidence-foot"><span>◈</span> FIXED SYNTHETIC CASE <span class="foot-divider"></span> FROM PROJECT MANIFEST</div>
+              <div class="evidence-foot"><span>◈</span> <span id="case-source">FIXED SYNTHETIC CASE · FROM PROJECT MANIFEST</span></div>
             </section>
 
             <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
@@ -85,18 +87,28 @@
                 <span class="live-pill"><span></span> LIVE RUN</span>
               </div>
               <div id="error" class="error" role="alert" hidden></div>
+              <div id="live-trace" class="live-trace" hidden>
+                <div class="trace-heading"><div><h3>Workflow activity</h3><p>Events appear when the actual operation completes.</p></div><span id="trace-status">RUNNING</span></div>
+                <div id="trace-events" class="trace-events" aria-live="polite"></div>
+              </div>
+              <div id="comparison" class="comparison" hidden>
+                <div class="audit-header"><div><h3>Controller comparison</h3><p>Separate live runs on identical synthetic evidence. Latency is per run, not a benchmark.</p></div></div>
+                <div id="comparison-cards" class="comparison-grid"></div>
+              </div>
               <div id="empty-state" class="empty-state">
                 <div class="empty-icon"><span>↗</span></div>
                 <h3>Ready when you are</h3>
                 <p>Choose a scenario and run the simulation to see what the agent does.</p>
               </div>
               <div id="result" hidden>
+                <div class="result-toolbar"><span>LAST COMPLETED RUN</span><button type="button" id="download-button">↓ Download trajectory JSON</button></div>
                 <div id="outcome" class="outcome"></div>
                 <div id="result-meta" class="result-meta"></div>
                 <div class="result-columns">
                   <div><h3 class="subheading">POLICY ASSESSMENT</h3><div id="policy"></div></div>
                   <div><h3 class="subheading">AGENT ACTIONS</h3><div id="actions"></div></div>
                 </div>
+                <div id="safeguards" class="safeguards"></div>
                 <div class="audit-header"><div><h3>Simulator audit</h3><p>Actual tool calls recorded during this run.</p></div><span id="audit-count"></span></div>
                 <div id="audit" class="audit-list"></div>
                 <h3 class="transition-heading">STATE TRANSITIONS</h3>
@@ -106,6 +118,16 @@
             </section>
           </div>
         </div>
+        <section class="panel experiments-panel" aria-labelledby="experiments-title">
+          <div class="panel-heading">
+            <div><div class="section-kicker">04 / RESEARCH EVIDENCE</div><h2 id="experiments-title">Saved experiment results</h2><p>Historical E1–E6 artifacts, not results from the live demo above.</p></div>
+            <span class="case-tag">SAVED RESULTS</span>
+          </div>
+          <div id="experiments-error" class="error" role="alert" hidden></div>
+          <div id="experiments" class="experiments-grid"><p class="muted">Loading saved results…</p></div>
+          <div id="saved-gate-replay" class="saved-gate-replay" hidden></div>
+          <div class="research-caveat"><strong>Interpretation matters.</strong> The synthetic results do not establish real-world safety. E2 is a domain comparator, not a base-paper reproduction; E4 is event alignment, not invoice-safety accuracy. Simulator guards remained active. The required Turnitin reports remain unavailable.</div>
+        </section>
         <footer><span>P2P CONTROL ROOM <span class="footer-divider">/</span> RESEARCH DEMONSTRATION</span><span>SYNTHETIC DATA · LOCAL EXECUTION</span></footer>
       </div>
     </main>

@@ -1,6 +1,10 @@
 """Live demo API tests using isolated instances of the real simulator."""
 
+import asyncio
+import json
+import threading
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -35,6 +39,9 @@ def test_demo_runs_real_workflow(scenario: str, expected: str, rule: str | None)
     assert result["audit"]["tool_calls"]
     assert any(t["entity"] == "invoice" and t["after"] == expected for t in result["audit"]["transitions"])
     assert (rule in result["agent"]["policy_violations"]) if rule else not result["policy"]["violations"]
+    if scenario in {"duplicate", "amount-mismatch", "unverified"}:
+        assert result["scenario_source"] == "generated-demo"
+        assert [item["rule"] for item in result["policy"]["violations"]] == [rule]
     if scenario == "complete":
         assert [a["action"] for a in result["agent"]["actions"]] == ["verify_receipts", "clear"]
         assert any(c["tool"] == "verify_goods_receipts" for c in result["audit"]["tool_calls"])
@@ -74,3 +81,105 @@ def test_concurrent_runs_use_separate_simulators() -> None:
     assert duplicate["final_status"] == "held"
     assert complete["audit"]["case_id"] == complete["case"]["case_id"]
     assert duplicate["audit"]["case_id"] == duplicate["case"]["case_id"]
+
+
+def test_stream_reports_actual_decisions_and_tool_operations() -> None:
+    with TestClient(app) as client:
+        response = client.post("/api/run/stream", json={"scenario": "complete"})
+    assert response.status_code == 200
+    events = [json.loads(line) for line in response.text.splitlines()]
+    assert [event["type"] for event in events[:2]] == ["evidence", "policy"]
+    assert any(event.get("action") == "verify_receipts" for event in events)
+    assert any(event.get("path", "").endswith("/verify") for event in events)
+    assert events[-1]["type"] == "result"
+    assert events[-1]["result"]["final_status"] == "cleared"
+    assert events[-1]["result"]["audit"]["transitions"]
+
+
+def test_stream_yields_events_before_workflow_finishes(monkeypatch) -> None:
+    import src.demo.app as demo
+
+    release = threading.Event()
+
+    def blocked_run(request, case, emit):
+        emit({"type": "evidence", "case_id": case["case_id"]})
+        if not release.wait(5):
+            raise RuntimeError("Test did not release worker")
+        return {"final_status": "cleared"}
+
+    monkeypatch.setattr(demo, "execute_run", blocked_run)
+
+    async def verify() -> None:
+        response = demo.stream_run(demo.RunRequest(scenario="complete"))
+        try:
+            first = await asyncio.wait_for(anext(response.body_iterator), timeout=3)
+            assert json.loads(first)["type"] == "evidence"
+            assert not release.is_set()
+        finally:
+            release.set()
+        remaining = [json.loads(line) async for line in response.body_iterator]
+        assert remaining[-1]["type"] == "result"
+
+    asyncio.run(verify())
+
+
+def test_stream_reports_execution_failure(monkeypatch, caplog) -> None:
+    import src.demo.app as demo
+
+    def failing_run(request, case, emit):
+        raise RuntimeError("simulator unavailable")
+
+    monkeypatch.setattr(demo, "execute_run", failing_run)
+    with TestClient(app) as client:
+        response = client.post("/api/run/stream", json={"scenario": "complete"})
+    events = [json.loads(line) for line in response.text.splitlines()]
+    assert events == [{"type": "error", "detail": "Simulation failed. Check the server log for details."}]
+    assert "simulator unavailable" in caplog.text
+
+
+def test_stream_distinguishes_gate_interception_from_server_rejection(monkeypatch) -> None:
+    import src.demo.app as demo
+    from src.agents.react_agent import Decision
+
+    class ClearBackend:
+        name = "test-clear"
+
+        def decide(self, context):
+            return Decision(action="clear", reason="proposed clear"), 0, 0
+
+    monkeypatch.setattr(demo, "MODEL_PROVIDER", "ollama")
+    monkeypatch.setattr(demo, "configured_backend", ClearBackend)
+    with TestClient(app) as client:
+        gate_on = client.post("/api/run/stream", json={"scenario": "duplicate", "controller": "ollama", "policy_gate": True})
+        gate_off = client.post("/api/run/stream", json={"scenario": "duplicate", "controller": "ollama", "policy_gate": False})
+    on_events = [json.loads(line) for line in gate_on.text.splitlines()]
+    off_events = [json.loads(line) for line in gate_off.text.splitlines()]
+    assert any(event["type"] == "gate" for event in on_events)
+    assert not any(event.get("path", "").endswith("/clear") for event in on_events)
+    assert not any(event["type"] == "gate" for event in off_events)
+    assert any(event.get("path", "").endswith("/clear") and event["status_code"] == 409 for event in off_events)
+    assert on_events[-1]["result"]["final_status"] == off_events[-1]["result"]["final_status"] == "held"
+
+
+def test_dashboard_reads_correct_saved_artifacts() -> None:
+    results = Path(__file__).resolve().parents[1] / "results"
+    e4 = json.loads((results / "E4_gapwise.json").read_text())
+    e5 = json.loads((results / "E5_ablation_repeated.json").read_text())
+    e6 = json.loads((results / "E6_efficiency.json").read_text())
+    with TestClient(app) as client:
+        response = client.get("/api/experiments")
+    assert response.status_code == 200
+    dashboard = response.json()
+    assert [item["id"] for item in dashboard["baselines"]] == ["E1", "E2", "E3"]
+    assert dashboard["e4"]["agreement"] == e4["results"][0]["recorded_event_agreement"]
+    assert dashboard["e4"]["case_count"] == 75
+    assert dashboard["e5"]["policy_on_alert_rate"] == e5["variants"]["react_policy_on_approval_on"]["mean_stddev"]["policy_violation_rate"]["mean"]
+    assert dashboard["e6"]["react"] == e6["ablation_repeated_metrics"]["react_policy_on_approval_on"]["mean_latency_seconds"]
+    assert dashboard["gate_replay"] == {
+        "source": "policy_gate_replay_test.json",
+        "case_count": 84,
+        "interceptions": 11,
+        "server_rejections_gate_off": 11,
+        "server_rejections_gate_on": 0,
+        "changed_final_states": 0,
+    }
