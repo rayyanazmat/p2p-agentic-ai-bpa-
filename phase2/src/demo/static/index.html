@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>P2P Control Room | Simulation</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="P2P Control Room home">
+        <span class="brand-mark">P<span>2</span>P</span>
+        <span><strong>CONTROL ROOM</strong><small>AGENTIC WORKFLOWS</small></span>
+      </a>
+      <div class="sidebar-section">
+        <p class="sidebar-label">WORKSPACE</p>
+        <div class="nav-active"><span class="nav-icon">◈</span> Simulation <span class="nav-dot"></span></div>
+      </div>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <span class="note-icon">i</span>
+        <div><strong>Safe by design</strong><p>All cases are synthetic. No real invoices or payments are processed.</p></div>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> LOCAL ENVIRONMENT <span>v1.0</span></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="breadcrumbs">WORKSPACE <span>/</span> <strong>SIMULATION</strong></div>
+        <div class="topbar-right"><span class="status-dot"></span> LOCAL DEMO <span class="separator"></span> AI4015 · PHASE 2</div>
+      </header>
+
+      <div class="content">
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> PROCUREMENT INTELLIGENCE</div>
+            <h1>See the workflow <em>think.</em></h1>
+            <p>Follow a purchase-to-pay case from evidence to decision, one action at a time.</p>
+          </div>
+          <div class="simulation-badge"><span>◉</span><div><strong>Simulation mode</strong><small>No real transactions</small></div></div>
+        </section>
+
+        <div class="workspace-grid">
+          <section class="panel setup-panel" aria-labelledby="setup-title">
+            <div class="panel-heading">
+              <div><div class="section-kicker">01 / CONFIGURE</div><h2 id="setup-title">Build your scenario</h2><p>Choose a case and a controller to begin.</p></div>
+              <span class="panel-index">01</span>
+            </div>
+            <div class="scenario-heading"><span>SCENARIO</span><span class="field-hint">SYNTHETIC FIXTURES</span></div>
+            <div class="scenario-list" id="scenario-list" role="group" aria-label="Select a scenario">
+              <p class="muted">Loading scenarios…</p>
+            </div>
+            <div class="controls">
+              <label for="controller">CONTROLLER</label>
+              <select id="controller">
+                <option value="offline">ReAct · scripted offline planner</option>
+                <option value="heuristic">Heuristic · deterministic baseline</option>
+              </select>
+              <p id="controller-hint" class="control-hint">The offline planner follows deterministic rules; it is not an LLM.</p>
+              <label class="gate-control" for="policy-gate">
+                <span><strong>Pre-action policy gate</strong><small>Check proposed clearances against current evidence</small></span>
+                <input type="checkbox" id="policy-gate" checked>
+              </label>
+              <button id="run-button" class="run-button" disabled><span>Run simulation</span><span aria-hidden="true">↗</span></button>
+              <p class="run-caption">Runs in a fresh, isolated simulator.</p>
+            </div>
+          </section>
+
+          <div class="right-column">
+            <section class="panel evidence-panel" aria-labelledby="evidence-title">
+              <div class="panel-heading compact">
+                <div><div class="section-kicker">02 / INSPECT</div><h2 id="evidence-title">Case evidence</h2><p>Inputs the workflow will examine.</p></div>
+                <span class="case-tag" id="case-tag">—</span>
+              </div>
+              <div id="evidence" class="evidence-grid"><p class="muted">Select a scenario to inspect its evidence.</p></div>
+              <div class="evidence-foot"><span>◈</span> FIXED SYNTHETIC CASE <span class="foot-divider"></span> FROM PROJECT MANIFEST</div>
+            </section>
+
+            <section class="panel result-panel" aria-labelledby="result-title" aria-live="polite">
+              <div class="panel-heading compact">
+                <div><div class="section-kicker">03 / OBSERVE</div><h2 id="result-title">Run results</h2><p>Decision, policy signals, and recorded tool activity.</p></div>
+                <span class="live-pill"><span></span> LIVE RUN</span>
+              </div>
+              <div id="error" class="error" role="alert" hidden></div>
+              <div id="empty-state" class="empty-state">
+                <div class="empty-icon"><span>↗</span></div>
+                <h3>Ready when you are</h3>
+                <p>Choose a scenario and run the simulation to see what the agent does.</p>
+              </div>
+              <div id="result" hidden>
+                <div id="outcome" class="outcome"></div>
+                <div id="result-meta" class="result-meta"></div>
+                <div class="result-columns">
+                  <div><h3 class="subheading">POLICY ASSESSMENT</h3><div id="policy"></div></div>
+                  <div><h3 class="subheading">AGENT ACTIONS</h3><div id="actions"></div></div>
+                </div>
+                <div class="audit-header"><div><h3>Simulator audit</h3><p>Actual tool calls recorded during this run.</p></div><span id="audit-count"></span></div>
+                <div id="audit" class="audit-list"></div>
+                <h3 class="transition-heading">STATE TRANSITIONS</h3>
+                <div id="transitions" class="audit-list"></div>
+                <details class="raw-result"><summary>View full run data</summary><pre id="raw-result"></pre></details>
+              </div>
+            </section>
+          </div>
+        </div>
+        <footer><span>P2P CONTROL ROOM <span class="footer-divider">/</span> RESEARCH DEMONSTRATION</span><span>SYNTHETIC DATA · LOCAL EXECUTION</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

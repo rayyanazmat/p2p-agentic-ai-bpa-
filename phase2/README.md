@@ -288,6 +288,24 @@ python -m pip install -r requirements.txt
 
 No API key is required for the default offline backend. Configuration is read from environment variables; secrets should never be committed.
 
+### Interactive local demonstration
+
+From `phase2/`, start the control room:
+
+```bash
+python -m uvicorn src.demo.app:app --host 127.0.0.1 --port 8080
+```
+
+Open [http://127.0.0.1:8080](http://127.0.0.1:8080), choose a synthetic scenario and controller, and select **Run simulation**. The page shows the input evidence, policy assessment, approval recommendation, agent actions, final simulator state, tool calls, and full run data. Each run starts a separate temporary simulator and does not reset a separately running API or experiment. The fixture expectation is shown only after execution; it is not passed to the agent.
+
+The default ReAct planner is **scripted and deterministic, not an LLM**. The heuristic is also deterministic. To enable the optional local model selector, first install and start Ollama with `qwen3.5:0.8b`, then start the demo with:
+
+```bash
+P2P_MODEL_PROVIDER=ollama OLLAMA_MODEL=qwen3.5:0.8b python -m uvicorn src.demo.app:app --host 127.0.0.1 --port 8080
+```
+
+Model failures are held for review and reported in the agent notices. The policy gate is optional and applies only to ReAct; the simulator's own guards remain active regardless. The displayed approval is a recommendation, not a human approval. Run only on a trusted local machine: the demo has no authentication and is intended to bind to loopback. It uses synthetic data and does not connect to an ERP or make payments. The website is a demonstration, not additional evidence of real-world performance or a base-paper reproduction.
+
 ### Common commands
 
 Run validation or a one-case end-to-end smoke workflow:
