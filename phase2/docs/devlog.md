@@ -64,11 +64,21 @@ Added a new, stratified, disjoint synthetic 200/40/80 train/validation/test fixt
 
 Added a separate trace-level 30-day clearance-event forecast using the original XES event timestamps and only events before invoice receipt as features. All PO items from the same purchasing document use one hash-assigned split; train-only fitting yields 140,848 train, 30,313 validation, and 30,658 test traces. The test baseline accuracy is 0.6648; the prefix-history model reaches 0.6668 but detects only 248 of 10,277 observed positives. This is a descriptive event forecast, not an evaluation of agentic invoice-safety decisions, a replacement for historical E4, or evidence of cross-organization transfer. Absence of a future event does not imply a hold or rejection.
 
+## 2026-12-06 — Local model development on independent synthetic documents
+
+The local Qwen3.5 0.8B ReAct backend initially agreed with 30/42 source labels on development, with 22 structured-output parsing failures. Ollama's schema-constrained output reduced planner failures to zero, but label agreement remained 30/42 because the model repeatedly requested receipt verification for open two-way invoices. Clarifying the prompt alone did not improve that result.
+
+The revised Ollama schema requests a reason before an action and limits an open two-way invoice to clear or hold, avoiding an unnecessary receipt-verification request without exposing the source label. Development agreement rose to 40/42, with zero planner-format failures. The model still selects between clear and hold; deterministic document preflight and the simulator's guards remain part of the system, so this is not unaided model performance. The source labels include an identical-document contradiction, and a model's generated reason may still be inaccurate. Development trajectories and each preceding iteration are retained; validation and test were run only after this revision was fixed.
+
+The two remaining development disagreements are different: F02-C4 is held although the source expects approval and the model's own reason says the evidence matches; F04-C1 is cleared despite a source HOLD, but its documents are identical to the source-approved F04-C0. The latter is a contradictory-label case, not evidence that the source documents reveal a discrepancy.
+
+With the same fixed setup, the model pipeline agreed with 42/42 validation and 77/84 test labels, with no planner-format failures. The seven test disagreements comprise four contradictory source-label pairs and three source-approved cases held. The simulator rejected 11 model-requested test clearances before the agent held those cases; final-state agreement should not be attributed to the model alone.
+
 ## Current evidence limits
 
 - A prefix-only E4 replaces the leaked historical replay. It selects 75 distinct BPI test documents (25 per eligible two-way/three-way category); consignment has no invoice-receipt anchor. Both controllers agree with subsequent recorded clearance on 26/75 cases. This is event alignment, not invoice safety.
 - An independently authored synthetic invoice/PO benchmark evaluates both controllers with grouped development/validation/test splits. The deterministic preflight was fixed before validation/test; on 84 test pairs, agreement is 80/84 enabled versus 56/84 with its verification flag disabled. Four identical test document pairs carry conflicting source labels and remain included.
-- The saved experiment runs use a deterministic offline planner, not a hosted LLM evaluation.
+- The original E1–E6 runs use a deterministic offline planner; the separate local model is not a hosted LLM evaluation.
 - Simulator-side state guards remain active in every ablation condition, so the results do not isolate the policy layer's causal effect on unsafe completed transactions.
 - No human reviewers participated; intervention rate is an automated signal, not a workload or effectiveness measure.
 - The archived historical E4 leaks outcomes. Current E4 uses assumed invoice fields and observed-event targets, and cannot establish transfer or accuracy against real invoice outcomes.

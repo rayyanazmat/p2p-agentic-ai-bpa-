@@ -20,6 +20,7 @@ from config import (
     OLLAMA_MODEL,
     OLLAMA_NUM_CTX,
     OLLAMA_NUM_THREADS,
+    OLLAMA_KEEP_ALIVE,
     OPENAI_API_KEY,
     OPENAI_BASE_URL,
     OPENAI_MODEL,
@@ -183,6 +184,22 @@ class OfflineBackend:
         return Decision(action=action, reason=reason), len(raw) // 4, 16
 
 
+def ollama_decision_schema(context: dict[str, Any]) -> dict[str, Any]:
+    """Constrain unnecessary actions for an open two-way invoice."""
+    schema = Decision.model_json_schema()
+    properties = schema["properties"]
+    schema["properties"] = {
+        "reason": properties["reason"],
+        "action": properties["action"],
+    }
+    if (
+        context.get("purchase_order", {}).get("matching_type") == "two_way"
+        and context.get("invoice", {}).get("status") == "open"
+    ):
+        schema["properties"]["action"]["enum"] = ["clear", "hold"]
+    return schema
+
+
 class OpenAICompatibleBackend:
     """OpenAI-compatible hosted or local model backend with structured output."""
 
@@ -216,7 +233,9 @@ class OpenAICompatibleBackend:
             "Return only JSON with keys action and reason. action must be one of "
             "verify_receipts, clear, hold, done. Hold if invoice is unverified, "
             "duplicate, amount differs, or required receipt is incomplete. Verify "
-            "complete unverified receipts before clearing. Do not claim a tool ran."
+            "complete unverified receipts before clearing. Two-way matching does not "
+            "require goods receipts; clear a verified, nonduplicate two-way invoice "
+            "when amounts match. Do not claim a tool ran."
         )
         _reserve_model_call()
         if MODEL_PROVIDER == "ollama":
@@ -228,10 +247,10 @@ class OpenAICompatibleBackend:
                     {"role": "system", "content": system},
                     {"role": "user", "content": json.dumps(context, sort_keys=True)},
                 ],
-                "format": "json",
+                "format": ollama_decision_schema(context),
                 "stream": False,
                 "think": False,
-                "keep_alive": 0,
+                "keep_alive": OLLAMA_KEEP_ALIVE,
                 "options": {
                     "num_ctx": OLLAMA_NUM_CTX,
                     "num_thread": OLLAMA_NUM_THREADS,

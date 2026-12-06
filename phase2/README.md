@@ -4,7 +4,7 @@ AI4015 Agentic Artificial Intelligence · Phase 2 project
 
 This repository contains a locally runnable purchase-to-pay (P2P) workflow simulator, two baseline controllers, policy and approval components, experiment scripts, fixed evaluation manifests, saved results, a development log, and the source of the accompanying research paper.
 
-The study examines how explicit policy checks and review controls affect invoice-state correctness, visibility of policy-risk evidence, and execution effort in a controlled P2P workflow. All saved evaluation results in this repository were generated with the deterministic offline backend. The project does **not** connect to an ERP, initiate payments, or demonstrate a production deployment. Its findings concern the local simulator and its constructed evaluation cases.
+The study examines how explicit policy checks and review controls affect invoice-state correctness, visibility of policy-risk evidence, and execution effort in a controlled P2P workflow. The original E1–E6 results use a deterministic offline backend; a separate evaluation uses a local language model. The project does **not** connect to an ERP, initiate payments, or demonstrate a production deployment.
 
 Run the commands below from this `phase2/` directory.
 
@@ -73,7 +73,7 @@ Phase 2 retained the purchase-to-pay scope and local baseline while extending it
 - explicit model-provider validation so missing credentials and unknown providers fail visibly instead of silently selecting the offline planner;
 - fixed synthetic and trace-derived manifests, E1–E6 experiment scripts, result aggregation, and representative trace export;
 - three repeated runs of each E5 ablation variant, with mean and population-standard-deviation metrics on the same fixed manifest;
-- optional OpenAI-compatible and local Ollama backends for development, while keeping the reported evaluation offline and deterministic;
+- explicit offline, OpenAI-compatible, and local Ollama backends, including a separate local-model evaluation;
 - a LaTeX paper source and a compact evidence report linked to saved experiment artifacts.
 
 These changes do not amount to a like-for-like implementation of the Phase 1 base paper. The selected paper studies natural-language translation of Declare constraints and formal semantic checking; the current implementation instead evaluates P2P state transitions.
@@ -166,6 +166,18 @@ The [historical replay](results/E4_legacy_outcome_leaked.json) remains archived:
 
 On 84 test pairs from 12 invoice groups, each offline controller agreed with the independently authored labels on **80/84** pairs with preflight enabled versus **56/84** with its verification flag disabled. Four test document pairs have identical inputs with contradictory APPROVE/HOLD source labels: F16-C0/C1, F20-C0/C1, F22-C0/C1, and F23-C0/C1. Labels were neither changed nor excluded. A clearance against a source HOLD is a benchmark disagreement, not proof of unsafe payment. The flag-off ablation retains document-derived coverage amounts, timings exclude parsing, and the adapter assumes pre-tax matching and `$` means USD unless CAD is explicit. No OCR, real transaction validation, or LLM evaluation is implied. See [test results](results/independent_invoice_test.json), including trajectories, source conflicts and code hashes.
 
+### Local language-model evaluation
+
+The same fixed invoice groups were evaluated using local `qwen3.5:0.8b` (digest `de63045f29755d4721c09d54c9b45c2dadb644f4fd7d604d4cac90d96049971c`). The deterministic document preflight supplies simulator fields, and an action schema restricts open two-way invoices to clear or hold. These are parts of the evaluated pipeline; the model does not read document text. The schema and prompt were revised using development cases only, then held fixed for validation and test.
+
+| Split | Agreement with source labels | Planner-format failures |
+|---|---:|---:|
+| Development | 40/42 | 0 |
+| Validation | 42/42 | 0 |
+| Test | 77/84 | 0 |
+
+On test, **11 attempted clearances were rejected by simulator guards** before the agent held the case. Four of the seven source-label disagreements involve the contradictory document pairs noted above; the other three are source-approved cases held by the model. In F13-C0, for example, the model chose hold even though its reason stated the invoice matched. This is a pipeline evaluation, not unaided model accuracy or evidence of real payment safety. Test mean latency was 5.901 seconds per case and p95 was 8.190 seconds locally, excluding document parsing; one run at temperature zero cannot measure stochastic reliability. The previously evaluated test split was not blinded to the project. Full trajectories, model digest, code hashes and per-condition outcomes are in [`results/independent_invoice_llm_test.json`](results/independent_invoice_llm_test.json).
+
 ### New synthetic split evaluation
 
 The separately frozen [`data/synthetic_splits_v1.json`](data/synthetic_splits_v1.json) contains 200 train, 40 validation, and 80 test cases, stratified across eight scenario types. Case, PO, and invoice IDs are disjoint between splits and from the original 100-case fixture. The split was generated after the earlier evaluation, before running this new test; the existing rule-based controllers were not trained or tuned on these new splits. They were, however, developed using the original fixture and the same scenario templates. The train and validation subsets are reserved for future development; no training was performed.
@@ -184,7 +196,7 @@ The test set contains **30,658 traces from 8,757 purchasing documents**. The con
 
 ## Experimental design
 
-All saved runs use fixed manifests, a deterministic local simulator, and the offline scripted backend. These results are repeatable workflow measurements; they are not measurements of a hosted LLM's reasoning. The E1–E6 scripts save reproducible JSON output in `results/`.
+E1–E6 use fixed cases, a deterministic local simulator, and the offline scripted backend. They are not measurements of an LLM's reasoning. The separate local-model evaluation is described below; neither setup evaluates a hosted model. The scripts save JSON output in `results/`.
 
 | ID | Experiment | Configuration and purpose |
 |---|---|---|
@@ -206,7 +218,7 @@ E5 independently toggles policy and approval rather than removing both together.
 - **Tool calls per case:** mean count of logged simulator calls.
 - **Latency:** local per-case elapsed time; p95 values are descriptive and can vary between runs. They exclude network and ERP service latency.
 - **Token count:** backend-reported estimate. For the saved offline runs, this is not a hosted-provider tokenization or cost measurement.
-- **Provider cost:** `$0` in the saved experiments because they used the offline backend. It is not a hosted inference cost estimate.
+- **Provider cost:** `$0` in the scripted and local-model runs reflects no hosted provider charge, not hardware, energy, or deployment cost.
 
 ## Results
 
@@ -320,6 +332,17 @@ python experiments/independent_invoice_evaluation.py --split test
 
 The runner verifies SHA-256 `559ce436f28746c1baaa4974eef404da61046ed7e9e3ebdd2bb8272b4824c314` and overwrites the corresponding result files. Respect the source's CC BY 4.0 license.
 
+To reproduce the separate local LLM run, install Ollama and the exact `qwen3.5:0.8b` model, start its local service, and run:
+
+```bash
+export P2P_MODEL_PROVIDER=ollama OLLAMA_MODEL=qwen3.5:0.8b OLLAMA_KEEP_ALIVE=30s
+python experiments/independent_invoice_llm.py --split development
+python experiments/independent_invoice_llm.py --split validation
+python experiments/independent_invoice_llm.py --split test
+```
+
+The runner only permits a loopback Ollama endpoint, verifies the source archive, and records the model digest, settings, source hashes and trajectories. These commands overwrite their respective result files. Exact reproduction requires the recorded model digest; timings and generated text may vary. The prompt and action schema were revised using development cases only, but the same validation/test data had already been evaluated by the offline controllers, so these splits were not blinded to the project. The model receives preflight-derived simulator fields, not the original documents.
+
 Each experiment can also be run separately:
 
 ```bash
@@ -341,7 +364,7 @@ pytest -q
 
 ### Optional model providers
 
-The experiments described above use the offline scripted backend. Alternative backends are available for local development but their outputs are not the saved study results. A selected but misconfigured provider now raises an explicit error rather than falling back to the offline backend.
+The original E1–E6 experiments use the offline scripted backend; the separate local LLM evaluation uses Ollama. A selected but misconfigured provider raises an explicit error rather than falling back to the offline backend.
 
 For an OpenAI-compatible endpoint, set `P2P_MODEL_PROVIDER=openai` (or `openai-compatible`) and `OPENAI_API_KEY`. Optional variables are `OPENAI_MODEL` (defaults to `gpt-4o-mini`) and `OPENAI_BASE_URL`. Hosted calls may incur provider charges.
 
@@ -368,6 +391,7 @@ Configuration is through environment variables. The tracked [`.env.example`](.en
 | `OLLAMA_MODEL` | `qwen3.5:0.8b` | Local Ollama model name |
 | `OLLAMA_NUM_CTX` | `2048` | Ollama context window |
 | `OLLAMA_NUM_THREADS` | `2` | Ollama CPU thread limit |
+| `OLLAMA_KEEP_ALIVE` | `0` | Ollama model residency duration; a short value such as `30s` avoids reloading between local benchmark cases |
 | `P2P_MODEL_CALL_BUDGET` | `600` | Process-level cap on model calls |
 | `AGENT_MAX_TURNS` | `8` | Maximum action-planning turns per case |
 | `P2P_REQUEST_TIMEOUT` | `5` seconds | Simulator HTTP request timeout |
@@ -389,6 +413,8 @@ These two commands build and run the **historical outcome-leaking fixture**, not
 ## Research paper and references
 
 The paper source is [`submission/paper.tex`](submission/paper.tex), with a 30-entry bibliography in [`submission/references.bib`](submission/references.bib). The [LaTeX source ZIP](submission/Phase2_AI4015_P220507_Paper_source.zip) matches those source files. The current source was compiled to the 8-page [`submission/paper.pdf`](submission/paper.pdf) and the target-named [`submission/Phase2_AI4015_P220507_Paper.pdf`](submission/Phase2_AI4015_P220507_Paper.pdf). The Turnitin similarity and AI-writing reports are not present in this workspace.
+
+The [`phase2-final` GitHub release](https://github.com/rayyanazmat/p2p-agentic-ai-bpa-/releases/tag/phase2-final) identifies the code-and-evidence snapshot and includes the paper artifacts. It does not certify course submission, external reports, or resolution of the limitations below.
 
 ## Phase 2 assignment coverage and current status
 
@@ -413,7 +439,7 @@ The `.gitignore` excludes local virtual environments, caches, secrets, raw and g
 - **Proxy data and outcome leakage:** The archived historical BPI replay leaks eventual clearance into inputs. Current E4 avoids that leakage but uses assumed transaction fields and compares actions to later recorded events, not invoice safety. The independent document dataset is synthetic and contains conflicting source labels.
 - **Causal attribution:** simulator-side invariants remain enabled for all ablation variants and independently reject unsafe clearances. The current experiments cannot attribute the zero unsafe-mutation rate to policy or approval alone.
 - **Approval effect:** E5 found no aggregate difference when toggling approval in this fixture. No human reviewer study, workload measurement, or approval-quality evaluation was conducted.
-- **Model scope:** the saved results use an offline scripted planner. They do not establish LLM reasoning quality or safety.
+- **Model scope:** E1–E6 use an offline scripted planner. The separate local-model evaluation uses deterministic document preflight and state-constrained actions; simulator guards rejected 11 test clear requests. It does not establish unaided model reasoning quality or real-world safety.
 - **Evaluation protocol:** E1–E3 and E5–E6 use the original 100-case synthetic manifest without a separate validation split. The additional synthetic splits reuse scenario families; the independent synthetic invoice benchmark uses disjoint invoice groups. BPI test groups were previously used for event forecasting. No stochastic model trials were run.
 - **Efficiency scope:** timing is local and descriptive; token counts are estimates and `$0` cost reflects offline execution only.
 - **Submission archive:** the repository contains an 8-page PDF compiled from the current source and a target-named copy. The Turnitin reports and exact course-upload record are external to this repository.

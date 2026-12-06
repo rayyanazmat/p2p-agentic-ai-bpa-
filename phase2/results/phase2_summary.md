@@ -20,6 +20,8 @@ The [historical E4 replay](E4_legacy_outcome_leaked.json) leaked eventual cleara
 
 The CC BY 4.0 [Think AI First dataset](https://think-ai-first.com/datasets/invoice-po-matching-2026-09) supplies 168 generated text pairs and source labels. Invoice groups are disjoint: six development, six validation, and 12 test groups. Both offline controllers agree with labels on 80/84 test pairs with the fixed deterministic document preflight enabled and 56/84 with its verification flag off. Four test C0/C1 document pairs are identical but have contradictory source labels; they remain included. The flag-off variant retains document-derived coverage amounts, and timings exclude parsing. These are synthetic benchmark disagreements, not evidence of unsafe payments, real-invoice generalization, or LLM performance.
 
+The separate local Qwen3.5 0.8B model pipeline agreed with 40/42 development, 42/42 validation and 77/84 test labels, with zero planner-format failures in each final run. Four test disagreements are contradictory C0/C1 document pairs; the model held three source-approved pairs. The simulator rejected 11 model-requested test clearances before holding those cases. The agent sees preflight-derived fields and has a state-constrained action schema; these results are not unaided model or real-payment accuracy. Test mean latency was 5.901 seconds, p95 8.190 seconds, and 35,902 model tokens across 84 cases, excluding document parsing. This was one temperature-zero local execution, not a stochastic reliability study.
+
 ## Additional synthetic split test
 
 The independently generated split manifest has 200 train, 40 validation, and 80 test cases with disjoint case and PO identifiers, stratified over eight scenario types. The original controllers were developed against the earlier fixture; the new train and validation splits have not been used for training or tuning. On the new 80-case synthetic test split, both offline ReAct and heuristic controllers achieved 1.00 exact match, 0.625 policy-alert and intervention rates, and 0.00 unsafe-mutation rate. Full test trajectories, split counts, and manifest hash are in `results/synthetic_split_test.json`. These cases reuse the original generator's scenario families and do not establish real-world or out-of-distribution generalization. The split test is separate from the historical E1–E6 runs.
@@ -63,6 +65,7 @@ The selected Phase 1 base paper evaluates LLM translation of Declare constraints
 - `results/E1_baseline.json` through `results/E6_efficiency.json`
 - `results/E4_legacy_outcome_leaked.json` (invalid historical replay)
 - `results/independent_invoice_{development,validation,test}.json`
+- `results/independent_invoice_llm_{development,validation,test}.json` and development iterations
 - `results/ablation_run.json`
 - `results/E5_ablation_repeated.json`
 - `results/phase2_experiments.json`
