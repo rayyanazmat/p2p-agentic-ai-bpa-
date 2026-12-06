@@ -15,10 +15,13 @@
         <span class="brand-mark">P<span>2</span>P</span>
         <span><strong>CONTROL ROOM</strong><small>AGENTIC WORKFLOWS</small></span>
       </a>
-      <div class="sidebar-section">
+      <nav class="sidebar-section" aria-label="Workspace pages">
         <p class="sidebar-label">WORKSPACE</p>
-        <div class="nav-active"><span class="nav-icon">◈</span> Simulation <span class="nav-dot"></span></div>
-      </div>
+        <div class="sidebar-links">
+          <a class="nav-link" href="/" data-page="simulation"><span class="nav-icon">◈</span> Simulation <span class="nav-dot"></span></a>
+          <a class="nav-link" href="/experiments" data-page="experiments"><span class="nav-icon">▤</span> Experiments <span class="nav-dot"></span></a>
+        </div>
+      </nav>
       <div class="sidebar-spacer"></div>
       <div class="sidebar-note">
         <span class="note-icon">i</span>
@@ -29,15 +32,16 @@
 
     <main>
       <header class="topbar">
-        <div class="breadcrumbs">WORKSPACE <span>/</span> <strong>SIMULATION</strong></div>
+        <div class="breadcrumbs">WORKSPACE <span>/</span> <strong id="page-breadcrumb">SIMULATION</strong></div>
         <div class="topbar-right"><span class="status-dot"></span> LOCAL DEMO <span class="separator"></span> AI4015 · PHASE 2</div>
       </header>
 
       <div class="content">
+        <div id="simulation-page" hidden>
         <section class="page-heading">
           <div>
             <div class="eyebrow"><span class="eyebrow-line"></span> PROCUREMENT INTELLIGENCE</div>
-            <h1>See the workflow <em>think.</em></h1>
+            <h1 tabindex="-1">See the workflow <em>think.</em></h1>
             <p>Follow a purchase-to-pay case from evidence to decision, one action at a time.</p>
           </div>
           <div class="simulation-badge"><span>◉</span><div><strong>Simulation mode</strong><small>No real transactions</small></div></div>
@@ -118,9 +122,19 @@
             </section>
           </div>
         </div>
+        </div>
+        <div id="experiments-page" hidden>
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> RESEARCH EVIDENCE</div>
+            <h1 tabindex="-1">Results in <em>context.</em></h1>
+            <p>Explore the saved experiments separately from the live simulation.</p>
+          </div>
+          <div class="simulation-badge"><span>◈</span><div><strong>Historical evidence</strong><small>Saved research artifacts</small></div></div>
+        </section>
         <section class="panel experiments-panel" aria-labelledby="experiments-title">
           <div class="panel-heading">
-            <div><div class="section-kicker">04 / RESEARCH EVIDENCE</div><h2 id="experiments-title">Saved experiment results</h2><p>Historical E1–E6 artifacts, not results from the live demo above.</p></div>
+            <div><div class="section-kicker">RESEARCH EVIDENCE</div><h2 id="experiments-title">Saved experiment results</h2><p>Historical E1–E6 artifacts, not results from a live demo run.</p></div>
             <span class="case-tag">SAVED RESULTS</span>
           </div>
           <div id="experiments-error" class="error" role="alert" hidden></div>
@@ -128,6 +142,7 @@
           <div id="saved-gate-replay" class="saved-gate-replay" hidden></div>
           <div class="research-caveat"><strong>Interpretation matters.</strong> The synthetic results do not establish real-world safety. E2 is a domain comparator, not a base-paper reproduction; E4 is event alignment, not invoice-safety accuracy. Simulator guards remained active. The required Turnitin reports remain unavailable.</div>
         </section>
+        </div>
         <footer><span>P2P CONTROL ROOM <span class="footer-divider">/</span> RESEARCH DEMONSTRATION</span><span>SYNTHETIC DATA · LOCAL EXECUTION</span></footer>
       </div>
     </main>

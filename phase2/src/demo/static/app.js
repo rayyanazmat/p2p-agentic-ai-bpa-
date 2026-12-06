@@ -12,6 +12,8 @@ let loading = false;
 let previewVersion = 0;
 let localModelAvailable = false;
 let lastBundle = null;
+let experimentsLoaded = false;
+let experimentsLoading = false;
 
 async function request(url, options) {
   const response = await fetch(url, options);
@@ -358,14 +360,48 @@ function renderExperiments(data) {
 }
 
 async function loadExperiments() {
+  if (experimentsLoaded || experimentsLoading) return;
+  experimentsLoading = true;
+  $("experiments-error").hidden = true;
+  $("experiments").textContent = "Loading saved results…";
   try {
     renderExperiments(await request("/api/experiments"));
+    experimentsLoaded = true;
   } catch (error) {
     $("experiments").innerHTML = "";
     $("experiments-error").textContent = `Could not load saved results: ${error.message}`;
     $("experiments-error").hidden = false;
+  } finally {
+    experimentsLoading = false;
   }
 }
+
+function showPage(page, focus = false) {
+  const isExperiments = page === "experiments";
+  $("simulation-page").hidden = isExperiments;
+  $("experiments-page").hidden = !isExperiments;
+  $("page-breadcrumb").textContent = isExperiments ? "EXPERIMENTS" : "SIMULATION";
+  document.title = `P2P Control Room | ${isExperiments ? "Experiments" : "Simulation"}`;
+  document.querySelectorAll(".nav-link").forEach((link) => {
+    if (link.dataset.page === page) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
+  if (isExperiments) loadExperiments();
+  if (focus) $(`${page}-page`).querySelector("h1").focus({preventScroll: true});
+}
+
+document.querySelectorAll(".nav-link").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (location.pathname !== link.pathname) history.pushState(null, "", link.href);
+    showPage(link.dataset.page, true);
+    window.scrollTo(0, 0);
+  });
+});
+window.addEventListener("popstate", () => {
+  showPage(location.pathname === "/experiments" ? "experiments" : "simulation", true);
+});
 
 async function initialize() {
   try {
@@ -387,4 +423,4 @@ async function initialize() {
 }
 
 initialize();
-loadExperiments();
+showPage(location.pathname === "/experiments" ? "experiments" : "simulation");

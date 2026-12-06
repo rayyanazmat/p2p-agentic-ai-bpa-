@@ -12,6 +12,18 @@ from fastapi.testclient import TestClient
 from src.demo.app import app
 
 
+def test_workspace_pages_support_direct_navigation() -> None:
+    with TestClient(app) as client:
+        simulation = client.get("/")
+        experiments = client.get("/experiments")
+    assert simulation.status_code == experiments.status_code == 200
+    assert simulation.text == experiments.text
+    assert 'href="/" data-page="simulation"' in simulation.text
+    assert 'href="/experiments" data-page="experiments"' in experiments.text
+    assert 'id="simulation-page" hidden' in simulation.text
+    assert 'id="experiments-page" hidden' in experiments.text
+
+
 @pytest.mark.parametrize(
     ("scenario", "expected", "rule"),
     [

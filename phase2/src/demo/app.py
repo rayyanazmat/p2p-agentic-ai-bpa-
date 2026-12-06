@@ -161,6 +161,7 @@ class ObservedBackend:
 
 
 @app.get("/", include_in_schema=False)
+@app.get("/experiments", include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
 
