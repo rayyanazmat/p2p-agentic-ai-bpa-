@@ -56,7 +56,27 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 .page-break { page-break-before: always; break-before: page; margin: 0;
               padding: 0; height: 1pt; }
 .source-note { color: #555; font-size: 9pt; }
-</style></head><body>
+
+.phase1-update-note { margin: 8pt 0 12pt; padding: 8pt 10pt;
+                 border: 1.5pt solid #b9852d; background: #fff4df;
+                 color: #684c1b; font: bold 9pt sans-serif; }
+.phase1-diagram { margin: 8pt 0 12pt; page-break-inside: avoid; }
+.diagram-label { margin: 6pt 0 2pt; color: #536779; font: bold 9pt sans-serif; }
+.diagram-table { width: 100%; margin: 3pt 0; border-collapse: separate;
+                 border-spacing: 3pt; table-layout: fixed; }
+.diagram-table td { padding: 5pt; vertical-align: middle;
+                    text-align: center; }
+.diagram-table .diagram-node { border: 1.2pt solid #657587; border-radius: 7pt;
+                               font: 9pt sans-serif; color: #243746; }
+.diagram-table .data-node { background-color: #edf4fb; border-color: #3973a5; }
+.diagram-table .agent-node { background-color: #eaf5f2; border-color: #31826f; }
+.diagram-table .control-node { background-color: #fff4df; border-color: #b9852d; }
+.diagram-table .human-node { background-color: #f4effa; border-color: #8062a6; }
+.diagram-table .audit-node { background-color: #eef1f4; border-color: #657587; }
+.diagram-table .diagram-arrow { width: 6%; padding: 2pt 0; color: #42627f;
+                                font: bold 15pt sans-serif; }
+.diagram-footnote { color: #536779; font: 8pt sans-serif; margin: 5pt 0; }
+</style></head><body><div class="phase1-update-note"><strong>PHASE 1 REPORT — UPDATED IN THE PROJECT REPOSITORY.</strong> The repository copy includes clearer rendered diagrams, a roster-aligned work plan, and more precise comparison and safety hypotheses. Updates here do not change the copy previously submitted through the course portal.</div>
     <section class="cover">
       <div class="cover-head">
         <p class="course-code">AI4015</p>
@@ -85,8 +105,8 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
     <p class="page-break">&nbsp;</p><div class="deliverable-a"><h1>Deliverable A — Literature Review and Research Gaps</h1>
 <h2>1. Scope and search record</h2>
 <p><strong>Course context:</strong> Agentic AI in Business Process Automation (BPA), including process-aware execution, workflow planning, process mining, business process modeling, and multi-agent support for process discovery. Papers about general agents are included only when their benchmark or method concerns workflow automation or enterprise operations.</p>
-<p><strong>Workspace inspected:</strong> The course specification, checklist, Deliverables A and B, and <code>p2p_agentic_ai/</code> source repository are present. The BPI Challenge 2019 XES log is downloaded locally under <code>p2p_agentic_ai/data/raw/</code>; its streaming profile and a reproducible 100-case trace-derived manifest are in <code>p2p_agentic_ai/data/processed/</code>. The repository's checked-in <code>data/test_manifest_100.json</code> remains a separate synthetic test fixture. <code>PROJECT_STARTING_NOTES.md</code> is mentioned in the checklist but absent from the file listing.</p>
-<p><strong>Selected project testbed:</strong> BPI Challenge 2019 purchase-to-pay (P2P) event log from 4TU.ResearchData, IEEE-XES, CC BY 4.0 [11]. The original compressed XES is locally available at <code>p2p_agentic_ai/data/raw/log_IEEE.xes.gz</code>, with the expanded 695 MiB log at <code>p2p_agentic_ai/data/raw/BPI_Challenge_2019.xes</code>. The streamed profile reconciles to 251,734 traces, 1,595,923 events, 42 activities, and 627 resources (607 human and 20 batch). A deterministic 100-case replay manifest is stratified at 25 cases per matching category and grouped by parent PO document. Important scope limit: the event log is not a transactional ERP export. It has no invoice IDs, invoice-level amounts, unit quantities, or approval decisions, and a missing <code>Clear Invoice</code> event does not prove rejection. The replay fixture reconstructs invoice values and verification/quantity fields as synthetic; expected <code>held</code> is a conservative replay label, not observed ground truth.</p>
+<p><strong>Workspace inspected:</strong> The course specification, checklist, Deliverables A and B, and <code>p2p_agentic_ai/</code> source repository are present. The BPI Challenge 2019 XES log is downloaded locally under <code>phase2/data/raw/</code>; its streaming profile and a reproducible 100-case trace-derived manifest are in <code>phase2/data/processed/</code>. The repository's checked-in <code>phase1/baseline/data/test_manifest_100.json</code> remains a separate synthetic test fixture. <code>PROJECT_STARTING_NOTES.md</code> is mentioned in the checklist but absent from the file listing.</p>
+<p><strong>Selected project testbed:</strong> BPI Challenge 2019 purchase-to-pay (P2P) event log from 4TU.ResearchData, IEEE-XES, CC BY 4.0 [11]. The original compressed XES is locally available at <code>phase2/data/raw/log_IEEE.xes.gz</code>, with the expanded 695 MiB log at <code>phase2/data/raw/BPI_Challenge_2019.xes</code>. The streamed profile reconciles to 251,734 traces, 1,595,923 events, 42 activities, and 627 resources (607 human and 20 batch). A deterministic 100-case replay manifest is stratified at 25 cases per matching category and grouped by parent PO document. Important scope limit: the event log is not a transactional ERP export. It has no invoice IDs, invoice-level amounts, unit quantities, or approval decisions, and a missing <code>Clear Invoice</code> event does not prove rejection. The replay fixture reconstructs invoice values and verification/quantity fields as synthetic; expected <code>held</code> is a conservative replay label, not observed ground truth.</p>
 <p><strong>Searches run:</strong> publisher and proceedings searches for 2025–2026 agentic BPM/BPA, BPM 2025, process mining with LLMs, process-aware execution, and enterprise workflow benchmarks. Search date: 20 October 2026. Screening prioritized publisher/conference records and full-text availability. This was a targeted discovery search, not a systematic review; repeat it across IEEE Xplore, ACM DL, SpringerLink, ScienceDirect, and proceedings indexes before final submission.</p>
 <h2>2. Base paper recommendation</h2>
 <p><strong>Base paper:</strong> V. Fionda, A. Ielo, and F. Ricca, “Are Large Language Models Fluent in Declarative Process Mining?,” <em>Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence (IJCAI)</em>, Main Track, 2025, pp. 4500–4508, doi: 10.24963/ijcai.2025/501 [1].</p>
@@ -164,7 +184,7 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 <h2>6. Final verification notes</h2>
 <ol>
 <li>Preserve the BPI download's source, checksum, version/date, and CC BY 4.0 attribution in the repository; the log and deterministic 100-case replay fixture are present locally. Do not publish the raw log in Git unless its terms and repository policy permit it.</li>
-<li>Read each selected full text and have a second group member verify reported numbers, data counts, limitations, and page/table references before submission.</li>
+<li>Ask the supervisor or another independent reviewer to check reported numbers, data counts, limitations, and page/table references; record any corrections.</li>
 <li>Confirm the accepted ranking source and access date for IJCAI A* with the supervisor; the official CORE portal proof is linked above.</li>
 <li>IEEE-numbered citations [1]–[13] and the corresponding references are included. Before submission, verify the reported numerical results against the paper tables and add page/table pinpoint citations where the source makes that feasible.</li>
 <li>Have a group member review this draft against the rubric. The local simulator and two baselines are runnable, but the proposed formal validator/approval agent is not yet implemented; the BPI replay oracle is a proxy built from reconstructed transaction fields, not source truth.</li>
@@ -237,7 +257,7 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 <tbody>
 <tr>
 <td style="text-align: left;">Gap 1: policy-safe execution and recovery</td>
-<td style="text-align: left;">The proposed system has lower unsafe mutation and policy violation rates than ReAct. Target: zero unauthorized invoice-clearing mutations in the 100-case evaluation; valid-case completion must not fall by more than 5 percentage points versus ReAct. Report recovery success for injected tool failures.</td>
+<td style="text-align: left;">Unauthorized completed mutations must remain zero because server-side preconditions apply to every variant. The policy-grounded system must reduce attempted invariant-violating tool actions relative to ReAct while valid-case completion declines by no more than 5 percentage points. Report recovery success on the separately labeled injected-failure suite.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Gap 2: transfer to held-out P2P cases</td>
@@ -245,18 +265,18 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 </tr>
 <tr>
 <td style="text-align: left;">Gap 3: correctness with oversight and cost</td>
-<td style="text-align: left;">Risk-based approval reduces unsafe mutations relative to no approval, while escalating no more than 40% of cases and keeping median model-token cost and p95 latency within the pre-registered project budgets. Report all trade-offs, including any reduction in completion.</td>
+<td style="text-align: left;">Risk-based approval will reduce attempted unauthorized clear actions relative to no approval, keep intervention rate at or below 40%, and add no more than 20% to p95 latency. Report completed unsafe mutations separately; server-side guards remain enabled in every variant.</td>
 </tr>
 </tbody>
 </table>
 <p>These are hypotheses and engineering targets, not guaranteed outcomes. The final report will disclose the frozen split, exclusions, and deviations.</p>
 <h2>6. Data, Environment, and Mock APIs</h2>
 <h3>6.1 Primary data source</h3>
-<p>The selected source is the BPI Challenge 2019 purchase-to-pay event log deposited at 4TU.ResearchData [11]. The acquired IEEE-XES log is CC BY 4.0 and contains <strong>251,734 PO-item traces, 1,595,923 events, 42 activity labels, and 627 resources (607 human and 20 batch)</strong>. The event attributes include case-level purchase-order item information, matching category, cumulative net worth (EUR), activity, timestamp, and resource. Activity histories include PO handling, invoice receipt/verification, goods receipt, and invoice clearing. It does <strong>not</strong> provide invoice IDs, invoice-level amounts, unit quantities, or approval decisions, nor is it a transaction database. The profile is stored at <code>p2p_agentic_ai/data/processed/bpi_profile.json</code>; original and expanded files are under <code>data/raw/</code> and are excluded from Git. The processed manifest reconstructs invoice IDs/amounts, verification, and receipt quantities as synthetic fields. Observed <code>Clear Invoice</code> is used as a replay target for clearing; traces without it are conservatively assigned <code>held</code>, which is not a source-labeled rejection or validated policy outcome.</p>
+<p>The selected source is the BPI Challenge 2019 purchase-to-pay event log deposited at 4TU.ResearchData [11]. The acquired IEEE-XES log is CC BY 4.0 and contains <strong>251,734 PO-item traces, 1,595,923 events, 42 activity labels, and 627 resources (607 human and 20 batch)</strong>. The event attributes include case-level purchase-order item information, matching category, cumulative net worth (EUR), activity, timestamp, and resource. Activity histories include PO handling, invoice receipt/verification, goods receipt, and invoice clearing. It does <strong>not</strong> provide invoice IDs, invoice-level amounts, unit quantities, or approval decisions, nor is it a transaction database. The profile is stored at <code>phase2/data/processed/bpi_profile.json</code>; original and expanded files are under <code>data/raw/</code> and are excluded from Git. The processed manifest reconstructs invoice IDs/amounts, verification, and receipt quantities as synthetic fields. Observed <code>Clear Invoice</code> is used as a replay target for clearing; traces without it are conservatively assigned <code>held</code>, which is not a source-labeled rejection or validated policy outcome.</p>
 <p>The event log is historical evidence, not a complete counterfactual oracle. It does not by itself specify what an agent should have done in every hypothetical scenario. Accordingly, the simulator’s policy rules and expected outcomes will be documented separately, derived from the selected P2P matching assumptions, and reviewed against the event attributes. Historical traces will inform scenario selection and state initialization; injected faults and policy labels will be marked as synthetic.</p>
 <h3>6.2 Split and 100-case evaluation set</h3>
 <p>The 100-case replay manifest has been generated from traces with at most one invoice receipt, one goods receipt, and one clear event, timestamps bounded to 2018, and parent PO documents kept disjoint. It contains 25 cases in each of four observed item-category strata: two-way, three-way invoice after GR, three-way invoice before GR, and consignment. These are trace-derived scenarios, not 80 native cases plus 20 fault-injected cases; the manifest has no injected faults. The separate synthetic fixture covers fault injection. A future experimental run may inject faults into copies of BPI-derived cases, but those variants must be marked and reported separately. Development data must also be grouped/split by parent PO document; this workspace currently contains no frozen training/development partition or validated oracle labels. The current 100-case manifest is held out from manual tuning only if the team now locks it and records that decision.</p>
-<p>The remaining PO-document groups can be divided into development and reference partitions after exclusions and deduplication. The exact case identifiers are stored in <code>p2p_agentic_ai/data/processed/bpi_test_manifest_100.json</code> (SHA-256: <code>286c996aeb8622c1ab3c9dceb4ea841017c55344c571037d43bae67b39cc17bb</code>). Because this manifest was already used for baseline smoke runs, those runs and any subsequent tuning must be disclosed; it cannot be represented as a never-seen test set. For confirmatory evaluation, designate a new PO-document-disjoint partition from the remaining traces and record its hash before system tuning. Public reporting will avoid unnecessary exposure of case identifiers even though the source is anonymized.</p>
+<p>The remaining PO-document groups can be divided into development and reference partitions after exclusions and deduplication. The exact case identifiers are stored in <code>phase2/data/processed/bpi_test_manifest_100.json</code> (SHA-256: <code>286c996aeb8622c1ab3c9dceb4ea841017c55344c571037d43bae67b39cc17bb</code>). Because this manifest was already used for baseline smoke runs, those runs and any subsequent tuning must be disclosed; it cannot be represented as a never-seen test set. For confirmatory evaluation, designate a new PO-document-disjoint partition from the remaining traces and record its hash before system tuning. Public reporting will avoid unnecessary exposure of case identifiers even though the source is anonymized.</p>
 <h3>6.3 Local deterministic simulator</h3>
 <p>The implemented environment is a local FastAPI service with Pydantic request/response schemas and an in-memory deterministic state store. It exposes the following local endpoints:</p>
 <table>
@@ -313,41 +333,73 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 <p>For each case, the system reads the starting simulator state, retrieves applicable policy, gathers evidence through read-only calls, constructs a candidate sequence, and validates that sequence. A valid low-risk plan may proceed to the simulator; a high-risk plan pauses for approval. After each mutation, the planner reads the resulting state and checks its postcondition. On timeout or inconsistent response, it first checks the idempotency/audit state, then retries safely or escalates. The evaluator compares the final simulator state with the manifest's pre-recorded replay target. For BPI-derived cases, that target is partly synthetic/proxy-labeled and must not be described as an oracle of true invoice correctness.</p>
 <h2>8. Methodology and Architecture Diagram</h2>
 <h3>8.1 Proposed system and gap mapping</h3>
-<pre><code class="language-mermaid">flowchart TD
-  L[BPI Challenge 2019 XES log] --&gt; P[Profile, clean, group by PO document]
-  P --&gt; S[Train/dev partitions and locked 100-case test manifest]
-  S --&gt; I[Initialize deterministic procurement simulator]
-  U[Case request] --&gt; PL[Planner + typed state machine]
-  PL --&gt;|read evidence| T[FastAPI/Pydantic mock ERP tools]
-  T --&gt;|PO, invoice, GR state| PL
-  PL --&gt; R[Declare policy/rule retrieval]
-  R --&gt; PL
-  PL --&gt; V[ASP/LTL semantic validator]
-  V --&gt;|invalid / uncertain| H[Human review: approve, reject, clarify]
-  V --&gt;|valid low risk| G{Risk gate}
-  G --&gt;|approval required| H
-  G --&gt;|permitted| M[Idempotent mutation: verify GR / simulate clear]
-  H --&gt;|approved| M
-  H --&gt;|rejected / unclear| X[Hold and record rationale]
-  M --&gt; A[Postcondition check + audit/compensation log]
-  X --&gt; A
-  A --&gt; E[Exact-state, safety, intervention, cost, latency metrics]
-  V -. Gap 1: formal safety and recovery .-&gt; A
-  S -. Gap 2: PO-document holdout .-&gt; E
-  H -. Gap 3: oversight and operating cost .-&gt; E
-</code></pre>
-<h3>8.2 Baseline comparison flow</h3>
-<pre><code class="language-mermaid">flowchart LR
-  D[Same frozen 100-case inputs] --&gt; B1[Baseline 1: ReAct tool agent]
-  D --&gt; B2[Baseline 2: deterministic heuristic]
-  D --&gt; PR[Proposed policy-grounded agent]
-  B1 --&gt;|tools, no formal policy gate or rollback| O1[Recorded outcome]
-  B2 --&gt;|fixed branching, no LLM planning| O2[Recorded outcome]
-  PR --&gt;|rules + validator + approval + recovery| O3[Recorded outcome]
-  O1 --&gt; C[Paired metric comparison]
-  O2 --&gt; C
-  O3 --&gt; C
-</code></pre>
+<div class="phase1-diagram">
+<p class="diagram-label">Data and evaluation setup</p>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">BPI Challenge 2019<br>historical event traces</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node data-node">Fresh confirmatory split<br>parent-PO disjoint, before tuning</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node data-node">Initialize deterministic<br>simulator cases</td>
+</tr></tbody></table>
+<p class="diagram-label">Agent execution and control</p>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">Case request<br>and evidence</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node agent-node">Planner and typed state<br>plans from tool state</td>
+<td class="diagram-arrow">&harr;</td>
+<td class="diagram-node agent-node">Mock ERP tools<br>read state / mutate safely</td>
+</tr></tbody></table>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">Versioned P2P<br>policy rules</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node control-node">Declare / ASP-LTL<br>policy validator</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node control-node">Risk gate</td>
+</tr></tbody></table>
+<p class="diagram-label">The gate permits low-risk actions, requests review, or holds invalid/uncertain cases.</p>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node agent-node">Permitted:<br>simulated action</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Postcondition, audit,<br>and recovery log</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node data-node">Metrics: state match,<br>safety, effort, latency</td>
+</tr></tbody></table>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node control-node">Invalid or uncertain:<br>hold and record</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node human-node">Human review:<br>approve, reject, clarify</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Audited outcome<br>and rationale</td>
+</tr></tbody></table>
+<p class="diagram-footnote">Gap 1: policy safety and recovery. Gap 2: parent-PO holdout. Gap 3: oversight and operating cost.</p>
+</div>
+<p class="page-break">&nbsp;</p><h3>8.2 Baseline comparison flow</h3>
+<div class="phase1-diagram">
+<p class="diagram-label">All methods receive the same fresh confirmatory cases and simulator state.</p>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">Same fresh<br>case inputs</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node agent-node">ReAct tool agent<br>no formal policy gate</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Recorded<br>outcome</td>
+</tr><tr>
+<td class="diagram-node data-node">Same fresh<br>case inputs</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node data-node">Deterministic heuristic<br>fixed branching</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Recorded<br>outcome</td>
+</tr><tr>
+<td class="diagram-node data-node">Same fresh<br>case inputs</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node control-node">Policy-grounded agent<br>rules, validation, review</td>
+<td class="diagram-arrow">&rarr;</td>
+<td class="diagram-node audit-node">Recorded<br>outcome</td>
+</tr></tbody></table>
+<table class="diagram-table" border="1" bordercolor="#9aa9b8"><tbody><tr>
+<td class="diagram-node data-node">Paired metric comparison<br>correctness, safety, effort, latency</td>
+</tr></tbody></table>
+</div>
 <p>The ReAct baseline uses the same read/write simulator tools and case prompts, but has no Declare validator, risk-based approval, or compensating-action policy. The local Qwen 3.5 0.8B smoke run is recorded separately; it chose receipt verification on a two-way case, was rejected by simulator preconditions, and ended safely held. The heuristic baseline uses fixed deterministic branches and escalates conditions outside its encoded rules. All systems receive identical initial states; fault injections are applied only in experiments that explicitly include them.</p>
 <h2>9. Baseline Systems</h2>
 <h3>Baseline 1 — Standard ReAct tool agent</h3>
@@ -355,7 +407,7 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 <h3>Baseline 2 — Deterministic rule-based workflow</h3>
 <p>A fixed state machine applies encoded branches: retrieve PO/invoice/GR; check the matching type and available evidence; clear only when configured conditions pass; otherwise hold or route to review. It has no LLM planning or natural-language interpretation. This provides a reproducible lower-variance comparator and tests whether the proposed agent’s flexibility improves outcomes over a conventional workflow. Both baselines use the same simulator and outcome oracle.</p>
 <h3>Base-paper component comparison</h3>
-<p>Where implementation time permits, the team will reproduce the base paper’s bidirectional NL-to-Declare-to-NL/Declare check on the project’s finite procurement policy set. This is a component-level comparison of semantic preservation, not a substitute for the two end-to-end baselines. The paper’s original synthetic benchmark results will not be directly compared numerically with P2P execution metrics because tasks and datasets differ.</p>
+<p>The project will run a component-level reproduction of the base paper’s bidirectional natural-language/Declare translation check on the finite procurement policy set. Compare original and reconstructed constraints using constraint similarity, soundness, completeness, semantic equivalence, and bounded trace similarity, following the paper’s definitions where applicable. This is a semantic-preservation comparison, not a substitute for the two end-to-end baselines. Do not compare the published synthetic benchmark scores directly with P2P execution metrics because the tasks and datasets differ.</p>
 <h2>10. Research Questions and Hypotheses</h2>
 <table>
 <thead>
@@ -368,8 +420,8 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 <tbody>
 <tr>
 <td style="text-align: left;">Gap 1</td>
-<td style="text-align: left;"><strong>RQ1:</strong> On the locked 100-case P2P evaluation, does adding Declare/ASP-LTL validation, state preconditions, and recovery controls reduce unsafe mutations relative to the ReAct baseline?</td>
-<td style="text-align: left;"><strong>H1:</strong> The proposed system will have a lower unsafe mutation rate than ReAct and will make zero unauthorized simulated invoice-clearing mutations; its valid-case completion will be no more than 5 percentage points lower.</td>
+<td style="text-align: left;"><strong>RQ1:</strong> On a fresh PO-document-disjoint confirmatory set, does adding Declare/ASP-LTL validation, state preconditions, and recovery controls reduce attempted policy-violating tool calls relative to ReAct while maintaining valid-case completion? Report executed unsafe mutations separately because simulator preconditions apply to every variant.</td>
+<td style="text-align: left;"><strong>H1:</strong> The proposed system will produce fewer attempted invariant-violating tool calls than ReAct, with valid-case completion no more than 5 percentage points lower. Because server-side preconditions are active for all variants, zero unauthorized completed mutations is a simulator invariant and will be reported separately, not attributed to the agent.</td>
 </tr>
 <tr>
 <td style="text-align: left;">Gap 2</td>
@@ -379,7 +431,7 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 <tr>
 <td style="text-align: left;">Gap 3</td>
 <td style="text-align: left;"><strong>RQ3:</strong> Does risk-based approval provide a better safety/oversight/cost trade-off than no approval or fixed approval?</td>
-<td style="text-align: left;"><strong>H3:</strong> Risk-based approval will reduce unsafe mutations versus no approval, keep intervention rate at or below 40%, and add no more than 20% to p95 latency relative to the same proposed agent without approval.</td>
+<td style="text-align: left;"><strong>H3:</strong> Risk-based approval will reduce attempted unauthorized clear actions relative to no approval, keep intervention rate at or below 40%, and add no more than 20% to p95 latency. Report completed unsafe mutations separately; server-side guards remain enabled in every variant.</td>
 </tr>
 </tbody>
 </table>
@@ -542,50 +594,18 @@ hr { border: 0; border-top: 1px solid #9aa9b8; margin: 12pt 0; }
 </tbody>
 </table>
 <h2>13. Work Division</h2>
-<p>Because the group roster and member names are not present in the inspected workspace, work is assigned by role for mapping to the actual roster. Each role owns an artifact and a cross-check responsibility; the group should record member names and student IDs on the course submission cover sheet.</p>
+<p>The submitted cover lists Rayyan Azmat (22P-0507) as the sole project member. This plan assigns each workstream to that member; update the names and assignments if the official roster differs.</p>
 <table>
-<thead>
-<tr>
-<th style="text-align: left;">Role</th>
-<th style="text-align: left;">Primary responsibility</th>
-<th style="text-align: left;">Deliverables</th>
-<th style="text-align: left;">Cross-check</th>
-</tr>
-</thead>
+<thead><tr><th style="width:24%;">Owner</th><th style="width:38%;">Workstream and deliverables</th><th style="width:38%;">Verification</th></tr></thead>
 <tbody>
-<tr>
-<td style="text-align: left;"><strong>Member A — Data and process mining</strong></td>
-<td style="text-align: left;">Acquire/verify XES, profile event log, document schema, construct PO-document split and scenario manifest.</td>
-<td style="text-align: left;">Data dictionary, reproducible preprocessing, split manifest.</td>
-<td style="text-align: left;">Independently verify counts, leakage prevention, and scenario strata with Member E.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Member B — Simulator and API</strong></td>
-<td style="text-align: left;">Implement FastAPI/Pydantic mock ERP, deterministic state transitions, idempotency, audit, and fault injection.</td>
-<td style="text-align: left;">API schemas, simulator, reset/fault controls.</td>
-<td style="text-align: left;">Member D reviews action preconditions and audit completeness.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Member C — Formal methods and policy</strong></td>
-<td style="text-align: left;">Specify Declare rules and translate core invariants to ASP/LTL checks; define invalid/uncertain plan handling.</td>
-<td style="text-align: left;">Versioned policy set, validator, invariant tests and mapping notes.</td>
-<td style="text-align: left;">Member A checks rules against BPI fields and documented case strata.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Member D — Agent orchestration and human gate</strong></td>
-<td style="text-align: left;">Implement planner/state machine, rule retrieval, ReAct baseline, risk-based approval, and compensation flow.</td>
-<td style="text-align: left;">Proposed agent and Baseline 1 with prompts/configuration.</td>
-<td style="text-align: left;">Member B verifies tool contract usage and safe retries.</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>Member E — Evaluation and reproducibility</strong></td>
-<td style="text-align: left;">Define oracle review workflow, implement metrics, run baseline/ablations, curate logs and analysis.</td>
-<td style="text-align: left;">Baseline 2, evaluation harness, run manifests, results tables.</td>
-<td style="text-align: left;">Member A audits held-out split; all members review a sample of case outcomes.</td>
-</tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Data and process mining: source provenance, event-log profile, PO-document partition, and scenario manifest.</td><td>Reconcile source counts and manifest hash; request independent review of case labels before confirmatory evaluation.</td></tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Simulator and API: typed contracts, deterministic state transitions, idempotency, audit, and fault controls.</td><td>Run the documented test suite and inspect retained transition traces.</td></tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Formal methods and policy: versioned P2P rules, invariant mapping, and validator integration.</td><td>Keep the validator explicitly marked as planned until implementation and invariant tests are complete.</td></tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Agent orchestration: planner, tool use, human gate, and recovery workflow.</td><td>Verify tool preconditions, safe retries, and hold behavior against focused tests.</td></tr>
+<tr><td>Rayyan Azmat (22P-0507)</td><td>Evaluation and reproducibility: evaluation protocol, run manifests, ablations, logs, and analysis.</td><td>Freeze a new PO-document-disjoint test partition before tuning; preserve all runs and disclose proxy labels.</td></tr>
 </tbody>
 </table>
-<p>All members jointly review the proposal-to-implementation traceability, approve the test freeze, and verify final claims against retained logs.</p>
+<p>Independent label review and confirmatory test freezing are planned checks, not claims that those reviews have already occurred.</p>
 <h2>14. Potential Publication Direction</h2>
 <p>If the evaluation shows a robust safety improvement without unacceptable completion, intervention, or runtime cost, the work may support a short empirical paper or reproducibility contribution in process mining or BPM venues such as ICPM or BPM. The strongest contribution would be a carefully scoped evaluation protocol that joins formal process-semantic checks with state-changing tool use, human approval, and recovery on a real event-log-derived procurement testbed. A broader AI venue such as AAAI would require a stronger methodological novelty claim, more than one dataset or process domain, and a comparison against additional contemporary agent methods.</p>
 <p>The project should not claim production-grade procurement automation or general ERP transfer from a single event log and simulator. Publication claims would need a public artifact, transparent policy/oracle definitions, ablation evidence, and a second independent testbed or replication before making broad generalization claims.</p>

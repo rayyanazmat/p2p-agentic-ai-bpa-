@@ -1,4 +1,4 @@
-"""Build a clearly labeled post-submission revision of the Phase 1 report."""
+"""Improve the Phase 1 report in place and regenerate its PDF."""
 
 from __future__ import annotations
 
@@ -9,11 +9,10 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent
-SOURCE = ROOT.parent / "Phase1_AI4015_22P-0507.html"
-OUTPUT = ROOT / "Phase1_AI4015_22P-0507_revised_not_submitted.html"
+OUTPUT = ROOT / "Phase1_AI4015_22P-0507.html"
 
 DIAGRAMS = (
-    """<div class="revision-diagram">
+    """<div class="phase1-diagram">
 <p class="diagram-label">Data and evaluation setup</p>
 <table class="diagram-table"><tbody><tr>
 <td class="diagram-node data-node">BPI Challenge 2019<br>historical event traces</td>
@@ -54,7 +53,7 @@ DIAGRAMS = (
 </tr></tbody></table>
 <p class="diagram-footnote">Gap 1: policy safety and recovery. Gap 2: parent-PO holdout. Gap 3: oversight and operating cost.</p>
 </div>""",
-    """<div class="revision-diagram">
+    """<div class="phase1-diagram">
 <p class="diagram-label">All methods receive the same fresh confirmatory cases and simulator state.</p>
 <table class="diagram-table"><tbody><tr>
 <td class="diagram-node data-node">Same fresh<br>case inputs</td>
@@ -82,7 +81,7 @@ DIAGRAMS = (
 )
 
 WORK_DIVISION = """<h2>13. Work Division</h2>
-<p>The submitted cover lists Rayyan Azmat (22P-0507) as the sole project member. This plan assigns each workstream to that member; if the official roster differs, update the names and assignments before using this revision.</p>
+<p>The submitted cover lists Rayyan Azmat (22P-0507) as the sole project member. This plan assigns each workstream to that member; update the names and assignments if the official roster differs.</p>
 <table>
 <thead><tr><th style="width:24%;">Owner</th><th style="width:38%;">Workstream and deliverables</th><th style="width:38%;">Verification</th></tr></thead>
 <tbody>
@@ -98,7 +97,7 @@ WORK_DIVISION = """<h2>13. Work Division</h2>
 
 
 def main() -> None:
-    html = SOURCE.read_text(encoding="utf-8")
+    html = OUTPUT.read_text(encoding="utf-8")
 
     diagram_pattern = re.compile(
         r'<pre><code class="language-mermaid">.*?</code></pre>',
@@ -113,23 +112,30 @@ def main() -> None:
         return diagram
 
     html, diagram_count = diagram_pattern.subn(replace_diagram, html)
-    if diagram_count != len(DIAGRAMS):
+    if diagram_count not in (0, len(DIAGRAMS)):
         raise ValueError(f"Expected {len(DIAGRAMS)} Mermaid blocks; found {diagram_count}")
+    if diagram_count == 0 and html.count('<div class="phase1-diagram">') != len(DIAGRAMS):
+        raise ValueError("Expected either the original Mermaid blocks or both rendered diagrams")
     comparison_heading = "<h3>8.2 Baseline comparison flow</h3>"
     if html.count(comparison_heading) != 1:
         raise ValueError("Expected one baseline-comparison heading")
-    html = html.replace(
-        comparison_heading,
-        '<p class="page-break">&nbsp;</p>' + comparison_heading,
-        1,
-    )
+    if '<p class="page-break">&nbsp;</p>' + comparison_heading not in html:
+        html = html.replace(
+            comparison_heading,
+            '<p class="page-break">&nbsp;</p>' + comparison_heading,
+            1,
+        )
     html, diagram_table_count = re.subn(
         r'<table class="diagram-table">',
         '<table class="diagram-table" border="1" bordercolor="#9aa9b8">',
         html,
     )
-    if diagram_table_count != 7:
+    if diagram_table_count not in (0, 7):
         raise ValueError(f"Expected seven diagram tables; found {diagram_table_count}")
+    if diagram_table_count == 0 and html.count(
+        '<table class="diagram-table" border="1" bordercolor="#9aa9b8">'
+    ) != 7:
+        raise ValueError("Expected seven rendered diagram tables")
 
     work_pattern = re.compile(
         r"<h2>13\. Work Division</h2>.*?(?=<h2>14\. Potential Publication Direction</h2>)",
@@ -186,25 +192,27 @@ def main() -> None:
         ),
     )
     for original, revised in text_replacements:
-        if html.count(original) != 1:
-            raise ValueError(f"Expected one occurrence of text to revise: {original[:80]!r}")
-        html = html.replace(original, revised, 1)
+        if html.count(original) == 1:
+            html = html.replace(original, revised, 1)
+        elif revised not in html:
+            raise ValueError(f"Expected original or updated report text: {original[:80]!r}")
 
-    revision_note = (
-        '<div class="revision-note"><strong>POST-SUBMISSION REVISION — NOT SUBMITTED.</strong> '
-        "The original submitted PDF and source are preserved unchanged. This review copy renders "
-        "the diagrams, aligns work division with the listed roster, and clarifies comparison and "
-        "safety metrics.</div>"
+    update_note = (
+        '<div class="phase1-update-note"><strong>PHASE 1 REPORT — UPDATED IN THE PROJECT REPOSITORY.</strong> '
+        "The repository copy includes clearer rendered diagrams, a roster-aligned work plan, and "
+        "more precise comparison and safety hypotheses. Updates here do not change the copy "
+        "previously submitted through the course portal.</div>"
     )
-    if "<body>" not in html:
-        raise ValueError("Could not locate the report body")
-    html = html.replace("<body>", "<body>" + revision_note, 1)
+    if 'class="phase1-update-note"' not in html:
+        if "<body>" not in html:
+            raise ValueError("Could not locate the report body")
+        html = html.replace("<body>", "<body>" + update_note, 1)
 
     style = """
-.revision-note { margin: 8pt 0 12pt; padding: 8pt 10pt;
+.phase1-update-note { margin: 8pt 0 12pt; padding: 8pt 10pt;
                  border: 1.5pt solid #b9852d; background: #fff4df;
                  color: #684c1b; font: bold 9pt sans-serif; }
-.revision-diagram { margin: 8pt 0 12pt; page-break-inside: avoid; }
+.phase1-diagram { margin: 8pt 0 12pt; page-break-inside: avoid; }
 .diagram-label { margin: 6pt 0 2pt; color: #536779; font: bold 9pt sans-serif; }
 .diagram-table { width: 100%; margin: 3pt 0; border-collapse: separate;
                  border-spacing: 3pt; table-layout: fixed; }
@@ -221,12 +229,13 @@ def main() -> None:
                                 font: bold 15pt sans-serif; }
 .diagram-footnote { color: #536779; font: 8pt sans-serif; margin: 5pt 0; }
 """
-    if "</style>" not in html:
-        raise ValueError("Could not locate the report stylesheet")
-    html = html.replace("</style>", style + "</style>", 1)
+    if ".phase1-update-note {" not in html:
+        if "</style>" not in html:
+            raise ValueError("Could not locate the report stylesheet")
+        html = html.replace("</style>", style + "</style>", 1)
     OUTPUT.write_text(html, encoding="utf-8")
 
-    with tempfile.TemporaryDirectory(prefix="lo-phase1-revision-") as profile:
+    with tempfile.TemporaryDirectory(prefix="lo-phase1-report-") as profile:
         subprocess.run(
             [
                 "libreoffice",
@@ -245,8 +254,8 @@ def main() -> None:
     pdf = OUTPUT.with_suffix(".pdf")
     if not pdf.is_file():
         raise FileNotFoundError(f"LibreOffice did not create {pdf}")
-    print(f"Created {OUTPUT}")
-    print(f"Created {pdf}")
+    print(f"Updated {OUTPUT}")
+    print(f"Updated {pdf}")
 
 
 if __name__ == "__main__":

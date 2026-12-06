@@ -10,9 +10,9 @@ This folder preserves the Phase 1 deliverables and the technical baseline that P
 
 The original proposal is included in the combined report. The later Phase 2-updated proposal draft is not represented as the original Phase 1 submission.
 
-## Post-submission revision
+## Phase 1 report
 
-The [revised review PDF](revision/Phase1_AI4015_22P-0507_revised_not_submitted.pdf) and [HTML source](revision/Phase1_AI4015_22P-0507_revised_not_submitted.html) render the architecture flows as diagrams and align work division to the sole member listed on the submitted cover. Rebuild with [`build_revised_report.py`](revision/build_revised_report.py). The submitted PDF and HTML above remain unchanged; the revised copy is not represented as a course resubmission. See [`revision/README.md`](revision/README.md) for limitations.
+The report PDF and HTML above are the current Phase 1 versions. They render the architecture and comparison flows as diagrams, align the work plan with the listed author, and clarify the comparison and safety hypotheses. Rebuild them in place with [`build_phase1_report.py`](build_phase1_report.py) (requires LibreOffice). Repository updates do not change the copy previously submitted through the course portal; the original versions remain available in Git history.
 
 ## Baseline code
 
