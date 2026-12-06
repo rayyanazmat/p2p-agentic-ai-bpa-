@@ -20,6 +20,7 @@ from src.pipeline.bpi_event_prediction import (
 )
 from src.pipeline.document_matching import inspect_documents, simulator_case
 from src.pipeline.bpi_prefix import prefix_candidate
+from src.pipeline.invoice_reference_extraction import OCRWord, extract_references
 
 
 def test_manifest_has_100_unique_marked_synthetic_cases(tmp_path) -> None:
@@ -31,6 +32,39 @@ def test_manifest_has_100_unique_marked_synthetic_cases(tmp_path) -> None:
     assert len({case["case_id"] for case in cases}) == 100
     assert all(case["synthetic"] for case in load_manifest(manifest_path))
     assert document["dataset"] == "synthetic_fixture_not_BPI_2019"
+
+
+def test_ocr_reference_extraction_uses_header_and_nearby_words() -> None:
+    words = [
+        OCRWord("Invoice", (20, 20, 80, 30)),
+        OCRWord("No.", (85, 20, 100, 30)),
+        OCRWord("INV-123", (110, 20, 160, 30)),
+        OCRWord("Purchase", (20, 80, 80, 90)),
+        OCRWord("Order", (85, 80, 120, 90)),
+        OCRWord("PO-456", (130, 80, 180, 90)),
+    ]
+    assert extract_references(words) == {
+        "invoice_number": "INV-123",
+        "purchase_order": "PO-456",
+    }
+
+
+def test_ocr_reference_extraction_abstains_without_nearby_reference() -> None:
+    words = [
+        OCRWord("Invoice", (20, 20, 80, 30)),
+        OCRWord("2024-01-31", (110, 20, 160, 30)),
+        OCRWord("12345", (700, 500, 750, 510)),
+    ]
+    assert extract_references(words) == {"invoice_number": None, "purchase_order": None}
+
+
+def test_real_invoice_split_is_fixed_and_document_disjoint() -> None:
+    from experiments.real_invoice_references import split_indices
+
+    splits = [split_indices(name) for name in ("development", "validation", "test")]
+    assert [len(split) for split in splits] == [70, 35, 245]
+    assert len(set().union(*map(set, splits))) == 350
+    assert splits[0] == split_indices("development")
 
 
 def test_xes_loader_preserves_trace_and_event_attributes(tmp_path) -> None:
