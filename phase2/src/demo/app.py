@@ -161,10 +161,40 @@ class ObservedBackend:
 
 
 @app.get("/", include_in_schema=False)
+@app.get("/overview", include_in_schema=False)
+@app.get("/research", include_in_schema=False)
+@app.get("/architecture", include_in_schema=False)
 @app.get("/experiments", include_in_schema=False)
 @app.get("/real-data", include_in_schema=False)
+@app.get("/evidence", include_in_schema=False)
 def index() -> FileResponse:
     return FileResponse(STATIC_DIR / "index.html")
+
+
+EVIDENCE_FILES = {
+    "phase1-report": ROOT_DIR.parent / "phase1" / "Phase1_AI4015_22P-0507.pdf",
+    "phase1-literature": ROOT_DIR.parent / "phase1" / "deliverable_a_literature_review.md",
+    "phase1-baseline": ROOT_DIR.parent / "phase1" / "baseline" / "README.md",
+    "phase2-paper": ROOT_DIR / "submission" / "Phase2_AI4015_P220507_Paper.pdf",
+    "phase2-readme": ROOT_DIR / "README.md",
+    "checklist": ROOT_DIR / "docs" / "phase2_checklist_status.md",
+    "devlog": ROOT_DIR / "docs" / "devlog.md",
+    "results-summary": ROOT_DIR / "results" / "phase2_summary.md",
+    "ablation": ROOT_DIR / "results" / "E5_ablation_repeated.json",
+    "independent-test": ROOT_DIR / "results" / "independent_invoice_test.json",
+    "llm-test": ROOT_DIR / "results" / "independent_invoice_llm_test.json",
+    "gate-replay": ROOT_DIR / "results" / "policy_gate_replay_test.json",
+    "invoice-test": ROOT_DIR / "results" / "real_invoice_references_test.json",
+    "bpi-forecast": ROOT_DIR / "results" / "bpi_observed_event_forecast.json",
+}
+
+
+@app.get("/evidence-file/{name}", include_in_schema=False)
+def evidence_file(name: str) -> FileResponse:
+    path = EVIDENCE_FILES.get(name)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Unknown evidence file")
+    return FileResponse(path)
 
 
 @app.get("/api/scenarios")
@@ -338,6 +368,8 @@ def experiments() -> dict[str, Any]:
     e5 = saved_result("E5_ablation_repeated.json")
     e6 = saved_result("E6_efficiency.json")
     replay = saved_result("policy_gate_replay_test.json")["results"]
+    llm = saved_result("independent_invoice_llm_test.json")
+    independent = saved_result("independent_invoice_test.json")
     off_runs = replay["gate_off"]["runs"]
     on_runs = replay["gate_on"]["runs"]
     off_states = {run["case_id"]: run["actual_status"] for run in off_runs}
@@ -345,6 +377,25 @@ def experiments() -> dict[str, Any]:
     if len(off_states) != len(off_runs) or len(on_states) != len(on_runs) or off_states.keys() != on_states.keys():
         raise ValueError("Saved policy-gate replay cases are not uniquely paired")
     variants = e5["variants"]
+    llm_runs = llm["result"]["runs"]
+    disagreements = [run for run in llm_runs if not run["exact_match"]]
+    rejected_runs = [
+        run for run in llm_runs
+        if any(call["tool"] == "clear_invoice" and call["status_code"] == 409 for call in run["audit"]["tool_calls"])
+    ]
+    examples = []
+    for label, run in [("Source-label disagreement", disagreements[0]), ("Simulator-rejected clearance", rejected_runs[0])]:
+        examples.append({
+            "label": label,
+            "case_id": run["case_id"],
+            "source_status": run["expected_status"],
+            "actual_status": run["actual_status"],
+            "actions": run["agent"]["actions"],
+            "tool_calls": [
+                {"tool": call["tool"], "status_code": call["status_code"]}
+                for call in run["audit"]["tool_calls"]
+            ],
+        })
     return {
         "baselines": baselines,
         "e4": {
@@ -359,12 +410,14 @@ def experiments() -> dict[str, Any]:
             "case_count": e5["case_count"],
             "policy_on_alert_rate": variants["react_policy_on_approval_on"]["mean_stddev"]["policy_violation_rate"]["mean"],
             "policy_off_alert_rate": variants["react_policy_off_approval_on"]["mean_stddev"]["policy_violation_rate"]["mean"],
+            "variants": {key: value["mean_stddev"] for key, value in variants.items()},
         },
         "e6": {
             "source": "E6_efficiency.json",
             "repetitions": e6["ablation_repetitions"],
             "react": e6["ablation_repeated_metrics"]["react_policy_on_approval_on"]["mean_latency_seconds"],
             "heuristic": e6["ablation_repeated_metrics"]["heuristic_policy_on_approval_on"]["mean_latency_seconds"],
+            "offline_cost_per_case_usd": e6["baseline_metrics"][0]["cost_per_case_usd"],
         },
         "gate_replay": {
             "source": "policy_gate_replay_test.json",
@@ -383,5 +436,27 @@ def experiments() -> dict[str, Any]:
                 for run in on_runs for call in run["audit"]["tool_calls"]
             ),
             "changed_final_states": sum(off_states[key] != on_states[key] for key in on_states),
+        },
+        "independent": {
+            "source": "independent_invoice_test.json",
+            "results": [
+                {"system": item["system"], "case_count": item["case_count"], "agreement": item["end_state_exact_match"]}
+                for item in independent["results"]
+            ],
+            "conflicting_pairs": len(independent["source_label_conflicts_for_identical_documents"]),
+        },
+        "llm": {
+            "source": "independent_invoice_llm_test.json",
+            "model": llm["model"]["name"],
+            "case_count": llm["result"]["case_count"],
+            "matches": sum(run["exact_match"] for run in llm_runs),
+            "rejected_clearances": sum(
+                call["tool"] == "clear_invoice" and call["status_code"] == 409
+                for run in llm_runs for call in run["audit"]["tool_calls"]
+            ),
+            "mean_latency_seconds": llm["result"]["mean_latency_seconds"],
+            "p95_latency_seconds": llm["result"]["p95_latency_seconds"],
+            "token_count": llm["result"]["token_count"],
+            "examples": examples,
         },
     }

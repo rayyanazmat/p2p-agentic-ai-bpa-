@@ -15,16 +15,31 @@ from src.demo.app import app
 def test_workspace_pages_support_direct_navigation() -> None:
     with TestClient(app) as client:
         simulation = client.get("/")
-        experiments = client.get("/experiments")
-        real_data = client.get("/real-data")
-    assert simulation.status_code == experiments.status_code == real_data.status_code == 200
-    assert simulation.text == experiments.text == real_data.text
-    assert 'href="/" data-page="simulation"' in simulation.text
-    assert 'href="/experiments" data-page="experiments"' in experiments.text
-    assert 'href="/real-data" data-page="real-data"' in real_data.text
-    assert 'id="simulation-page" hidden' in simulation.text
-    assert 'id="experiments-page" hidden' in experiments.text
-    assert 'id="real-data-page" hidden' in real_data.text
+        assert simulation.status_code == 200
+        for path, name in [
+            ("/", "simulation"), ("/overview", "overview"), ("/research", "research"),
+            ("/architecture", "architecture"), ("/experiments", "experiments"),
+            ("/real-data", "real-data"), ("/evidence", "evidence"),
+        ]:
+            response = client.get(path)
+            assert response.status_code == 200
+            assert response.text == simulation.text
+            assert f'href="{path}" data-page="{name}"' in response.text
+            assert f'id="{name}-page" hidden' in response.text
+
+
+def test_evidence_links_only_serve_allowlisted_artifacts() -> None:
+    from src.demo.app import EVIDENCE_FILES
+
+    with TestClient(app) as client:
+        paper = client.get("/evidence-file/phase1-report")
+        summary = client.get("/evidence-file/results-summary")
+        unknown = client.get("/evidence-file/not-an-artifact")
+        for name in EVIDENCE_FILES:
+            assert client.get(f"/evidence-file/{name}").status_code == 200
+    assert paper.status_code == 200 and paper.content.startswith(b"%PDF")
+    assert summary.status_code == 200 and "Phase 2 experiment summary" in summary.text
+    assert unknown.status_code == 404
 
 
 @pytest.mark.parametrize(
@@ -198,6 +213,27 @@ def test_dashboard_reads_correct_saved_artifacts() -> None:
         "server_rejections_gate_on": 0,
         "changed_final_states": 0,
     }
+    assert dashboard["e5"]["variants"] == {
+        key: value["mean_stddev"] for key, value in e5["variants"].items()
+    }
+    independent = json.loads((results / "independent_invoice_test.json").read_text())
+    assert [item["agreement"] for item in dashboard["independent"]["results"]] == [
+        item["end_state_exact_match"] for item in independent["results"]
+    ]
+    assert dashboard["independent"]["conflicting_pairs"] == 4
+    llm = json.loads((results / "independent_invoice_llm_test.json").read_text())
+    runs = llm["result"]["runs"]
+    assert dashboard["llm"]["matches"] == sum(run["exact_match"] for run in runs) == 77
+    assert dashboard["llm"]["rejected_clearances"] == 11
+    assert dashboard["llm"]["model"] == llm["model"]["name"]
+    for example in dashboard["llm"]["examples"]:
+        original = next(run for run in runs if run["case_id"] == example["case_id"])
+        assert example["actions"] == original["agent"]["actions"]
+        assert example["tool_calls"] == [
+            {"tool": call["tool"], "status_code": call["status_code"]}
+            for call in original["audit"]["tool_calls"]
+        ]
+    assert any(call["status_code"] == 409 for call in dashboard["llm"]["examples"][1]["tool_calls"])
 
 
 def test_real_data_dashboard_uses_saved_aggregate_results_only() -> None:

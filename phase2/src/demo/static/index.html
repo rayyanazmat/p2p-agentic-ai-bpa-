@@ -6,6 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>P2P Control Room | Simulation</title>
   <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/walkthrough.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -18,9 +19,13 @@
       <nav class="sidebar-section" aria-label="Workspace pages">
         <p class="sidebar-label">WORKSPACE</p>
         <div class="sidebar-links">
+          <a class="nav-link" href="/overview" data-page="overview"><span class="nav-icon">⌂</span> Overview <span class="nav-dot"></span></a>
+          <a class="nav-link" href="/research" data-page="research"><span class="nav-icon">▥</span> Research <span class="nav-dot"></span></a>
+          <a class="nav-link" href="/architecture" data-page="architecture"><span class="nav-icon">◇</span> Architecture <span class="nav-dot"></span></a>
           <a class="nav-link" href="/" data-page="simulation"><span class="nav-icon">◈</span> Simulation <span class="nav-dot"></span></a>
           <a class="nav-link" href="/experiments" data-page="experiments"><span class="nav-icon">▤</span> Experiments <span class="nav-dot"></span></a>
           <a class="nav-link" href="/real-data" data-page="real-data"><span class="nav-icon">◫</span> Real data <span class="nav-dot"></span></a>
+          <a class="nav-link" href="/evidence" data-page="evidence"><span class="nav-icon">↗</span> Evidence <span class="nav-dot"></span></a>
         </div>
       </nav>
       <div class="sidebar-spacer"></div>
@@ -38,6 +43,67 @@
       </header>
 
       <div class="content">
+        <div id="overview-page" hidden>
+          <section class="page-heading">
+            <div><div class="eyebrow"><span class="eyebrow-line"></span> PROJECT WALKTHROUGH</div><h1 tabindex="-1">From research to <em>evidence.</em></h1><p>A guided view of the proposal, working system, experiments and their limits.</p></div>
+            <div class="simulation-badge"><span>◈</span><div><strong>Two-phase project</strong><small>Research demonstration</small></div></div>
+          </section>
+          <div class="overview-grid">
+            <section class="panel walkthrough-panel"><div class="section-kicker">THE PROBLEM</div><h2>Why procurement?</h2><p>Purchase-to-pay decisions depend on invoices, purchase orders, receipts and policy. A plausible action is not enough: a workflow must inspect evidence and record what happened.</p><p><strong>Research question:</strong> How do policy checks and review controls affect end-state correctness, risk visibility and execution cost in a simulated workflow?</p></section>
+            <section class="panel walkthrough-panel"><div class="section-kicker">PRESENTATION ROUTE</div><h2>Tell the whole story</h2><p>Start with the literature and gaps, inspect the system design, run a synthetic case, then compare the saved experiments and real-data evidence.</p><a class="text-link" href="/research" data-page-link>Start with the research →</a></section>
+          </div>
+          <section class="panel walkthrough-panel" id="rubric-map">
+            <div class="section-kicker">ASSESSMENT GUIDE</div><h2>Rubric-to-evidence map</h2><p>These are evidence assessments, not grades. Follow each link to the relevant demonstration and source. A website does not replace the required submissions.</p>
+            <div class="phase-tabs" role="group" aria-label="Select rubric phase"><button type="button" class="phase-tab active" data-rubric="phase1" aria-pressed="true">Phase 1 · 100 marks</button><button type="button" class="phase-tab" data-rubric="phase2" aria-pressed="false">Phase 2 · 100 marks</button></div>
+            <div id="rubric-rows"></div>
+          </section>
+          <section class="panel walkthrough-panel"><div class="section-kicker">KNOWN EXTERNAL AND RESEARCH GAPS</div><h2>Not shown as completed</h2><p><span class="status-label unavailable">Unavailable in this archive</span> Supervisor feedback and the two required Turnitin reports. Submission was reported as timely, but its exact attachments cannot be verified here.</p><p><span class="status-label partial">Not reproduced</span> A same-data, same-metric base-paper comparison and independently validated real transaction outcomes remain open.</p><a href="/evidence#submission-status" data-page-link>See evidence boundaries →</a></section>
+        </div>
+
+        <div id="research-page" hidden>
+          <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PHASE 1 / RESEARCH</div><h1 tabindex="-1">Why this <em>project?</em></h1><p>Literature, research gaps and the proposal that informed the implementation.</p></div></section>
+          <section class="panel walkthrough-panel" id="base-paper">
+            <div class="section-kicker">BASE PAPER · IJCAI 2025</div><h2>Declarative process mining</h2>
+            <p>Fionda, Ielo and Ricca study LLM translation of Declare constraints using symbolic semantic checks, across 180 synthetic specifications. IJCAI is listed as A* in CORE 2023. The paper motivates semantic validation, but does not evaluate procurement tool execution.</p>
+            <p><strong>Important distinction:</strong> the project does not implement that Declare translation method. E2 is a P2P heuristic comparator, not a same-data, same-metric reproduction.</p>
+            <div class="inline-links"><a href="https://doi.org/10.24963/ijcai.2025/501" target="_blank" rel="noopener noreferrer">Base paper ↗</a><a href="https://portal.core.edu.au/conf-ranks/?by=all&amp;page=1&amp;search=&amp;sort=arank&amp;source=CORE2023" target="_blank" rel="noopener noreferrer">CORE ranking source ↗</a><a href="/evidence-file/phase1-report" target="_blank" rel="noopener">Phase 1 report ↗</a></div>
+          </section>
+          <section class="panel walkthrough-panel" id="research-gaps"><div class="section-kicker">PROPOSAL → IMPLEMENTATION</div><h2>Three research gaps</h2><p>The Phase 1 proposal and actual Phase 2 evidence are not interchangeable. Each link shows the implemented evidence and its remaining limits.</p>
+            <div class="overview-grid gap-grid">
+              <article class="walkthrough-card"><strong>01 · Policy-safe execution</strong><p>Motivated by the base paper, process-rule agents and workflow generation studies [1, 2, 4]. Proposed formal validation and recovery; implemented evidence checks, optional gate and simulator guards. Formal Declare validation was not built.</p><a href="/experiments#gate-evidence" data-page-link>Gate evidence →</a></article>
+              <article class="walkthrough-card"><strong>02 · Transfer to procurement</strong><p>Motivated by synthetic modeling and process-mining studies [2, 7–9]. Explore observed traces, keeping reconstructed fields distinct from source events. Neither BPI replay nor invoice extraction validates real clearance decisions.</p><a href="/real-data" data-page-link>Real-data results →</a></article>
+              <article class="walkthrough-card"><strong>03 · Oversight and effort</strong><p>Motivated by knowledge acquisition, ITBench and process-mining evaluation [3, 5, 10]. Report alerts, interventions and runtime as well as outcome match. Automated interventions are not a human-review study.</p><a href="/experiments#ablation-evidence" data-page-link>View ablation →</a></article>
+            </div>
+            <details class="paper-item"><summary><strong>Original proposal questions and predictions</strong></summary>
+              <p><strong>Gap 1:</strong> The proposal predicted fewer attempted invariant-violating tool calls with formal validation and recovery, while losing no more than five percentage points of valid-case completion. The implemented gate replay is post-hoc and does not test the proposed formal system.</p>
+              <p><strong>Gap 2:</strong> The proposal predicted at least a ten-percentage-point improvement over ReAct on held-out BPI-derived end-state match. E4 instead reports alignment with recorded events, with assumed invoice fields and previously used test groups; it cannot establish that hypothesis.</p>
+              <p><strong>Gap 3:</strong> The proposal predicted fewer unauthorized clear attempts with risk-based approval, intervention at or below 40%, and at most 20% higher p95 latency. E5 found no aggregate effect from its approval toggle; no human-review study tested the proposed trade-off.</p>
+              <p>These are proposal predictions from the current repository copy of the Phase 1 report, not preregistered findings or claims that the hypotheses were confirmed.</p>
+            </details>
+          </section>
+          <section class="panel walkthrough-panel" id="literature"><div class="section-kicker">PHASE 1 / RELATED WORK</div><h2>Literature comparison</h2><p>Open each paper for its method, reported result and limitation. These are findings reported by the cited studies, not our experiment results.</p><div id="literature-list"></div><details class="paper-item"><summary><strong>Compare all ten studies</strong></summary><div id="literature-table" class="table-scroll"></div></details></section>
+        </div>
+
+        <div id="architecture-page" hidden>
+          <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> SYSTEM DESIGN</div><h1 tabindex="-1">Follow the <em>workflow.</em></h1><p>Choose a component to understand its role, data and boundaries.</p></div></section>
+          <section class="panel walkthrough-panel" id="architecture-flow"><div class="section-kicker">INTERACTIVE ARCHITECTURE</div><h2>Evidence to audited outcome</h2><p>In evaluation, expected fixture labels are withheld from the agent until scoring. The live demo uses isolated synthetic cases.</p>
+            <div class="architecture-flow" role="group" aria-label="Architecture components">
+              <button type="button" data-component="case" aria-pressed="true">01<br><strong>Case &amp; evidence</strong></button>
+              <button type="button" data-component="agent" aria-pressed="false">02<br><strong>Controller</strong></button>
+              <button type="button" data-component="policy" aria-pressed="false">03<br><strong>Policy &amp; review</strong></button>
+              <button type="button" data-component="simulator" aria-pressed="false">04<br><strong>Tools &amp; guards</strong></button>
+              <button type="button" data-component="audit" aria-pressed="false">05<br><strong>Audit &amp; evaluation</strong></button>
+            </div>
+            <div id="component-detail" class="component-detail" aria-live="polite"></div>
+          </section>
+          <section class="panel walkthrough-panel" id="methodology"><div class="section-kicker">METHOD &amp; BOUNDARIES</div><h2>Proposal versus implementation</h2><div class="overview-grid gap-grid">
+            <article class="walkthrough-card"><strong>Data and baselines</strong><p>Original E1–E3 and E5–E6 use 100 synthetic cases. Separate grouped splits and real-data studies use different protocols; they are not interchangeable benchmarks.</p></article>
+            <article class="walkthrough-card"><strong>Agent and control</strong><p>Offline ReAct is scripted. Ollama is optional; the separate local-model study uses deterministic preflight and constrained actions. Approval is a recommendation, not a human decision.</p></article>
+            <article class="walkthrough-card"><strong>Not implemented</strong><p>Declare translation and symbolic validation, a human-review study, and independently adjudicated real invoice/PO outcomes remain open.</p></article>
+          </div><div class="inline-links"><a href="/evidence-file/phase2-readme" target="_blank" rel="noopener">Method and setup ↗</a><a href="/" data-page-link>Run a synthetic case →</a></div></section>
+          <section class="panel walkthrough-panel" id="feasibility"><div class="section-kicker">PHASE 1 / FEASIBILITY</div><h2>Plan, risks and fallback</h2><p>The proposal organized work from data profiling and simulator contracts through baseline integration, planned formal controls, evaluation and reporting. The listed sole author is responsible for those workstreams; independent label review remained planned.</p><p>Key risks included ambiguous log labels, local model or hardware limits, and formal-solver integration. The proposed fallback was a deterministic policy checker with the formal validator explicitly marked unimplemented. The current system uses that narrower approach; it is not evidence that every planned milestone was completed.</p><a href="/evidence-file/phase1-report" target="_blank" rel="noopener">Read the full proposal and work plan ↗</a></section>
+        </div>
+
         <div id="simulation-page" hidden>
         <section class="page-heading">
           <div>
@@ -48,6 +114,11 @@
           <div class="simulation-badge"><span>◉</span><div><strong>Simulation mode</strong><small>No real transactions</small></div></div>
         </section>
 
+        <section class="panel walkthrough-panel guide-panel" aria-labelledby="guide-title">
+          <div class="section-kicker">GUIDED DEMONSTRATION</div><h2 id="guide-title">Four steps to explain a run</h2>
+          <ol class="guide-steps"><li><strong>Choose</strong> a synthetic scenario.</li><li><strong>Inspect</strong> invoice, order and receipt evidence.</li><li><strong>Run</strong> a controller and follow its tool activity.</li><li><strong>Explain</strong> the outcome, policy signals and audit; export the trajectory if needed.</li></ol>
+          <p id="guide-status" class="guide-status" aria-live="polite">Loading a scenario…</p>
+        </section>
         <div class="workspace-grid">
           <section class="panel setup-panel" aria-labelledby="setup-title">
             <div class="panel-heading">
@@ -143,6 +214,7 @@
           <div id="saved-gate-replay" class="saved-gate-replay" hidden></div>
           <div class="research-caveat"><strong>Interpretation matters.</strong> The synthetic results do not establish real-world safety. E2 is a domain comparator, not a base-paper reproduction; E4 is event alignment, not invoice-safety accuracy. Simulator guards remained active. The required Turnitin reports remain unavailable.</div>
         </section>
+        <div id="experiment-details"></div>
         </div>
         <div id="real-data-page" hidden>
           <section class="page-heading">
@@ -173,6 +245,22 @@
               <div class="research-caveat"><strong>Interpretation matters.</strong> A missing clearance event within 30 days does not mean a hold, rejection, or unsafe invoice. The E4 replay uses assumed invoice evidence and its test groups were previously used for event forecasting. The separate forecast is not an agent evaluation. Both use a single organization's log; they do not prove real-world safety or transfer. <a href="https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1" target="_blank" rel="noopener noreferrer">Dataset record ↗</a></div>
             </section>
           </div>
+        </div>
+        <div id="evidence-page" hidden>
+          <section class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REPRODUCIBILITY</div><h1 tabindex="-1">Trace every <em>claim.</em></h1><p>Open the reports, source records and saved artifacts behind this walkthrough.</p></div></section>
+          <section class="panel walkthrough-panel" id="documents"><div class="section-kicker">REPORTS &amp; SOURCES</div><h2>Project documents</h2><div class="evidence-links">
+            <a href="/evidence-file/phase1-report" target="_blank" rel="noopener"><strong>Phase 1 report</strong><span>Current repository copy; not necessarily the originally submitted PDF.</span></a>
+            <a href="/evidence-file/phase2-paper" target="_blank" rel="noopener"><strong>Phase 2 paper</strong><span>Current eight-page repository draft; exact submitted version is not verified here.</span></a>
+            <a href="/evidence-file/phase1-literature" target="_blank" rel="noopener"><strong>Phase 1 literature source</strong><span>Comparison and research-gap synthesis; historical proposal statements are not implementation claims.</span></a>
+            <a href="/evidence-file/phase2-readme" target="_blank" rel="noopener"><strong>Phase 2 README</strong><span>Architecture, methods, setup and reproduction instructions.</span></a>
+            <a href="/evidence-file/devlog" target="_blank" rel="noopener"><strong>Development log</strong><span>Observed failures, fixes and limitations.</span></a>
+            <a href="/evidence-file/results-summary" target="_blank" rel="noopener"><strong>Results summary</strong><span>Protocols, outcomes and interpretation.</span></a>
+            <a href="/evidence-file/checklist" target="_blank" rel="noopener"><strong>Phase 2 checklist</strong><span>Requirement status and external blockers.</span></a>
+            <a href="https://github.com/rayyanazmat/p2p-agentic-ai-bpa-" target="_blank" rel="noopener noreferrer"><strong>GitHub repository ↗</strong><span>Code, tests, history and documentation.</span></a>
+            <a href="https://github.com/rayyanazmat/p2p-agentic-ai-bpa-/releases/tag/phase2-final" target="_blank" rel="noopener noreferrer"><strong>phase2-final release ↗</strong><span>Earlier snapshot, not the latest main-branch work.</span></a>
+          </div></section>
+          <section class="panel walkthrough-panel" id="reproduction"><div class="section-kicker">LOCAL REPRODUCTION</div><h2>Run and verify</h2><p>From <code>phase2/</code> in an environment with project dependencies installed, start the website:</p><pre class="command-block">python -m uvicorn src.demo.app:app --host 127.0.0.1 --port 8080</pre><p>In a separate terminal, from the same directory, run the tests:</p><pre class="command-block">python -m pytest -q</pre><p>The README documents individual experiments and data dependencies. Raw BPI data and real-invoice OCR are not included in the repository; source terms apply. Previously saved results are not fresh runs.</p><div class="inline-links"><a href="/evidence-file/phase1-baseline" target="_blank" rel="noopener">Phase 1 baseline instructions ↗</a><a href="/evidence-file/phase2-readme" target="_blank" rel="noopener">Full reproduction instructions ↗</a></div></section>
+          <section class="panel walkthrough-panel" id="submission-status"><div class="section-kicker">EXTERNAL REQUIREMENTS</div><h2>What this website cannot verify</h2><p>The user reported timely submission and instructor approval for AI assistance. Supervisor feedback and the two required Turnitin reports are unavailable in this archive; the exact submitted attachments cannot be verified here. The Phase 2 rubric states that both reports are required for evaluation.</p><p>Presentation improvements do not establish a like-for-like base-paper comparison, real transaction safety, or a grade.</p></section>
         </div>
         <footer><span>P2P CONTROL ROOM <span class="footer-divider">/</span> RESEARCH DEMONSTRATION</span><span>LOCAL EXECUTION · SAVED RESEARCH EVIDENCE</span></footer>
       </div>

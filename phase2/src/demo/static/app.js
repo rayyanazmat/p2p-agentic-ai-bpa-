@@ -43,6 +43,7 @@ function clearResult() {
   $("live-trace").hidden = true;
   $("comparison").hidden = true;
   lastBundle = null;
+  $("guide-status").textContent = "Choose or inspect a scenario, then run it.";
   showError("");
 }
 
@@ -98,6 +99,7 @@ async function selectScenario(id) {
     const data = await request(`/api/scenarios/${encodeURIComponent(id)}`);
     if (version !== previewVersion) return;
     renderEvidence(data.case);
+    $("guide-status").textContent = "Evidence is ready. Explain the inputs, then run the simulation.";
     $("case-source").textContent = data.source === "fixed-manifest"
       ? "FIXED SYNTHETIC CASE · FROM PROJECT MANIFEST"
       : "GENERATED SYNTHETIC DEMO CASE · NOT AN EVALUATION CASE";
@@ -291,6 +293,7 @@ async function runDemo(compare) {
   $("live-trace").hidden = false;
   $("trace-events").innerHTML = "";
   $("trace-status").textContent = "RUNNING";
+  $("guide-status").textContent = "Run in progress. Follow the streamed planner and simulator events.";
   const controllers = compare
     ? ["offline", "heuristic", ...(localModelAvailable ? ["ollama"] : [])]
     : [$("controller").value];
@@ -306,8 +309,10 @@ async function runDemo(compare) {
     }
     lastBundle.complete = true;
     $("trace-status").textContent = "COMPLETE";
+    $("guide-status").textContent = "Run complete. Explain the decision, safeguards and audit below; download the trajectory if useful.";
   } catch (error) {
     $("trace-status").textContent = "FAILED";
+    $("guide-status").textContent = "Run failed. Review the error below before retrying.";
     showError(error.message);
   } finally {
     loading = false;
@@ -359,6 +364,8 @@ function renderExperiments(data) {
     ${escapeHtml(replay.changed_final_states)} final states changed.</p>
     <small>Recorded model actions replayed after test failures were inspected; not a new inference, blinded test, or evidence of real-payment safety. Simulator guards were on in both variants. Source: ${escapeHtml(replay.source)}.</small>`;
   $("saved-gate-replay").hidden = false;
+  renderExperimentDetails(data);
+  if (pageFromPath() === "experiments" && location.hash) scrollToPageFragment();
 }
 
 async function loadExperiments() {
@@ -445,10 +452,19 @@ async function loadRealData() {
 
 $("invoice-split").addEventListener("change", renderInvoiceStudy);
 
-const pageNames = {simulation: "Simulation", experiments: "Experiments", "real-data": "Real data"};
+const pageNames = {
+  overview: "Overview", research: "Research", architecture: "Architecture",
+  simulation: "Simulation", experiments: "Experiments", "real-data": "Real data", evidence: "Evidence",
+};
 
-function pageFromPath() {
-  return location.pathname === "/real-data" ? "real-data" : location.pathname === "/experiments" ? "experiments" : "simulation";
+function pageFromPath(path = location.pathname) {
+  const name = path.slice(1);
+  return Object.hasOwn(pageNames, name) ? name : "simulation";
+}
+
+function scrollToPageFragment() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && !target.closest("[hidden]")) target.scrollIntoView();
 }
 
 function showPage(page, focus = false) {
@@ -466,17 +482,18 @@ function showPage(page, focus = false) {
   if (focus) $(`${page}-page`).querySelector("h1").focus({preventScroll: true});
 }
 
-document.querySelectorAll(".nav-link").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    if (location.pathname !== link.pathname) history.pushState(null, "", link.href);
-    showPage(link.dataset.page, true);
-    window.scrollTo(0, 0);
-  });
+document.addEventListener("click", (event) => {
+  const link = event.target.closest("a.nav-link, a[data-page-link]");
+  if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (location.pathname + location.hash !== link.pathname + link.hash) history.pushState(null, "", link.href);
+  showPage(pageFromPath(link.pathname), true);
+  if (link.hash) scrollToPageFragment();
+  else window.scrollTo(0, 0);
 });
 window.addEventListener("popstate", () => {
   showPage(pageFromPath(), true);
+  if (location.hash) scrollToPageFragment();
 });
 
 async function initialize() {
@@ -500,3 +517,4 @@ async function initialize() {
 
 initialize();
 showPage(pageFromPath());
+if (location.hash) scrollToPageFragment();
