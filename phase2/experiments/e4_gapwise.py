@@ -19,11 +19,14 @@ if __name__ == "__main__":
         result.read_text(encoding="utf-8").replace(
             '"label": "E4_gapwise_bpi_transfer"',
             '"label": "E4_gapwise_bpi_transfer",\n'
-            '  "status": "proxy_label_transfer_test",\n'
+            '  "status": "outcome_leakage_invalid_transfer_test",\n'
             '  "gap": "transfer from synthetic/formal evaluation to procurement traces",\n'
-            '  "caveat": "The BPI-derived manifest reconstructs invoice fields and expected outcomes; these are proxy labels, not observed invoice ground truth."',
+            '  "caveat": "The replay constructs invoice verification from the eventual clearance outcome for non-consignment cases. Its proxy-label agreement is outcome-contaminated and is not evidence of transfer or invoice accuracy."',
         ),
         encoding="utf-8",
     )
     result.unlink()
-    print(f"Saved BPI transfer experiment to {result.with_name('E4_gapwise.json')}")
+    print(
+        "Saved historical, outcome-contaminated BPI replay to "
+        f"{result.with_name('E4_gapwise.json')}"
+    )

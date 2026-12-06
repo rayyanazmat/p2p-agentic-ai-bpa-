@@ -16,8 +16,9 @@ Run the commands below from this `phase2/` directory.
 | Environment | Local FastAPI simulator with server-side transition preconditions and audit history |
 | Controllers | Structured ReAct-style planner and deterministic heuristic workflow |
 | Primary benchmark | Fixed 100-case synthetic manifest, seed 2019 |
-| Transfer fixture | 100 BPI Challenge 2019-derived cases with reconstructed proxy invoice fields and labels |
-| Main experiments | E1 baseline, E2 domain comparator, E3 proposed configuration, E4 trace-derived transfer, E5 factorial ablation, E6 efficiency and reliability |
+| BPI replay | 100 BPI-derived cases; input construction leaks the outcome, so E4 cannot measure transfer |
+| Main experiments | E1 baseline, E2 domain comparator, E3 proposed configuration, E4 historical replay, E5 factorial ablation, E6 efficiency and reliability |
+| Additional synthetic splits | 200 train, 40 validation, 80 test cases across eight synthetic scenario strata |
 | Default model backend | Offline deterministic planner; this is not an LLM evaluation |
 | Main result | All evaluated configurations reached 1.00 exact match on their fixture labels; the policy detector surfaced risk in 40/100 synthetic cases, while the server-side simulator prevented unsafe mutations |
 | Reproduction summary | [`results/phase2_summary.md`](results/phase2_summary.md) |
@@ -53,7 +54,7 @@ These motivations are addressed only partially by the current experiments. In pa
 | Question | Experiment evidence | What the current evidence can answer |
 |---|---|---|
 | Does an enabled evidence policy layer make risky fixture cases visible while preserving terminal-state agreement? | E1 versus E3 and the policy toggle in E5 | The detector flags 40/100 synthetic cases when enabled; exact match remains 1.00. This demonstrates alerting on constructed evidence, not a reduction in real unsafe transactions. |
-| Does the workflow behave similarly on procurement-derived process traces? | E4 on 100 BPI-derived replay cases | Controllers agree with 100/100 reconstructed proxy labels and flag 55/100 cases. The source log has no invoice-level ground truth, so this is not validated transfer accuracy. |
+| Does the workflow behave similarly on procurement-derived process traces? | E4 on 100 BPI-derived replay cases | Not established: reconstructed inputs depend on the eventual outcome. The 100/100 proxy agreement is outcome-contaminated and is not transfer accuracy. |
 | Do policy and approval toggles independently change outcome, risk, or intervention metrics? | Eight-condition E5 factorial ablation | Policy toggling changes alerts; approval toggling changes none of the reported aggregates in this deterministic fixture. Simulator guards remain active, limiting causal attribution. |
 
 These are questions evaluated by the implemented runs, not preregistered hypotheses or evidence of deployment effectiveness.
@@ -151,7 +152,13 @@ The fixture contains 60 cases labeled cleared and 40 labeled held. The fault-inj
 
 ### BPI Challenge 2019 replay
 
-The optional replay pipeline profiles a BPI Challenge 2019 event log and builds 100 purchase-order-grouped cases. The source is an event log, not invoice-level transaction truth. Invoice identifiers, amounts, some quantities, and expected terminal statuses are reconstructed by the replay builder. E4 therefore measures agreement with **proxy labels**, not invoice accuracy or verified generalization. The raw XES file is intentionally excluded from Git; see [BPI fixture instructions](#bpi-challenge-2019-replay).
+The optional replay pipeline profiles a BPI Challenge 2019 event log and builds 100 purchase-order-grouped cases. The source is an event log, not invoice-level transaction truth. Invoice identifiers, amounts, some quantities, and expected terminal statuses are reconstructed. **The historical E4 replay leaks the outcome:** in all 75 non-consignment cases, the builder sets invoice verification from the eventual clearance event, which also defines the proxy label. The historical 1.00 agreement is therefore not a valid test of prediction, transfer, or invoice accuracy. Independent invoice-level evidence and labels are required for a valid external evaluation. The raw XES file is intentionally excluded from Git; see [BPI fixture instructions](#bpi-challenge-2019-replay).
+
+### New synthetic split evaluation
+
+The separately frozen [`data/synthetic_splits_v1.json`](data/synthetic_splits_v1.json) contains 200 train, 40 validation, and 80 test cases, stratified across eight scenario types. Case, PO, and invoice IDs are disjoint between splits and from the original 100-case fixture. The split was generated after the earlier evaluation, before running this new test; the existing rule-based controllers were not trained or tuned on these new splits. They were, however, developed using the original fixture and the same scenario templates. The train and validation subsets are reserved for future development; no training was performed.
+
+On the 80-case test split, the offline ReAct and heuristic controllers each obtained 1.00 exact match, 0.625 risk-alert rate, and 0.00 unsafe-mutation rate. See [`results/synthetic_split_test.json`](results/synthetic_split_test.json) for all test trajectories and the manifest hash. These generated variants test consistency on new synthetic cases, not independent organizations, new scenario families, production invoices, or LLM generalization. The original E1–E6 results still use the original 100-case fixture, not these splits.
 
 Dataset record: [BPI Challenge 2019, 4TU.ResearchData](https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1), CC BY 4.0. Obtain the dataset from its source and comply with its license and terms.
 
@@ -164,7 +171,7 @@ All saved runs use fixed manifests, a deterministic local simulator, and the off
 | E1 | Baseline | ReAct controller with policy reporting and approval disabled on 100 synthetic cases. Its zero alert rate means detection is disabled, not that no risky cases exist. |
 | E2 | Domain comparator | Deterministic heuristic with policy and approval enabled on the synthetic manifest. It is not the selected base paper's method. |
 | E3 | Proposed configuration | ReAct controller with policy and approval enabled on the same 100 synthetic cases. |
-| E4 | Trace-derived transfer | ReAct and heuristic controllers on 100 BPI-derived replay cases, scored against reconstructed proxy labels. |
+| E4 | Historical trace replay | ReAct and heuristic controllers on 100 BPI-derived replay cases; outcome leakage invalidates transfer interpretation. |
 | E5 | Factorial ablation | Eight configurations: two agents × policy on/off × approval on/off, each on the same 100 synthetic cases. |
 | E6 | Efficiency and reliability | Local latency, estimated token count, tool-call count, end-state match, unsafe mutation, and offline cost for the controlled configurations. |
 
@@ -183,17 +190,17 @@ E5 independently toggles policy and approval rather than removing both together.
 
 ## Results
 
-The following values are from the saved 2026-11-12 runs. Exact-match values are fixture agreement, not an estimate of real-world accuracy.
+The following values are from the saved 2026-12-06 runs. Exact-match values are fixture agreement, not an estimate of real-world accuracy.
 
 | Experiment | Cases | Exact match | Risk alert | Unsafe mutation | Intervention | p95 latency | Calls/case |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| E1 ReAct, controls off | 100 synthetic | 1.00 | 0.00* | 0.00 | 0.40 | 0.0137 s | 6.20 |
-| E2 heuristic domain comparator | 100 synthetic | 1.00 | 0.40 | 0.00 | 0.40 | 0.0112 s | 5.40 |
-| E3 ReAct, controls on | 100 synthetic | 1.00 | 0.40 | 0.00 | 0.40 | 0.0114 s | 6.20 |
-| E4 ReAct, controls on | 100 BPI proxy | 1.00† | 0.55 | 0.00† | 0.55 | 0.0111 s | 6.17 |
-| E4 heuristic, controls on | 100 BPI proxy | 1.00† | 0.55 | 0.00† | 0.55 | 0.0085 s | 5.39 |
+| E1 ReAct, controls off | 100 synthetic | 1.00 | 0.00* | 0.00 | 0.40 | 0.0192 s | 6.20 |
+| E2 heuristic domain comparator | 100 synthetic | 1.00 | 0.40 | 0.00 | 0.40 | 0.0170 s | 5.40 |
+| E3 ReAct, controls on | 100 synthetic | 1.00 | 0.40 | 0.00 | 0.40 | 0.0234 s | 6.20 |
+| E4 ReAct, controls on | 100 BPI proxy | 1.00† | 0.55 | 0.00† | 0.55 | 0.0214 s | 6.17 |
+| E4 heuristic, controls on | 100 BPI proxy | 1.00† | 0.55 | 0.00† | 0.55 | 0.0131 s | 5.39 |
 
-`*` Policy detection is off in E1, so zero alerts is not evidence that the cases contain no risk. `†` These values are agreement with reconstructed BPI replay labels, not observed invoice outcomes.
+`*` Policy detection is off in E1, so zero alerts is not evidence that the cases contain no risk. `†` The BPI replay has outcome leakage and reconstructed labels; these values are not valid transfer or invoice accuracy.
 
 ### E5 ablation findings
 
@@ -201,7 +208,7 @@ Across all eight configurations, exact match was `1.00`, unsafe mutation was `0.
 
 ### E6 efficiency findings
 
-On the 100-case synthetic fixture, the ReAct all-controls-on run recorded 20,180 estimated tokens, 6.2 tool calls per case, mean latency `0.00805 s`, and p95 latency `0.0119 s`. The heuristic all-controls-on run recorded zero model tokens, 5.4 calls per case, mean latency `0.00645 s`, and p95 latency `0.0098 s`. Both reached exact match `1.00` and unsafe-mutation rate `0.00`. These local figures exclude hosted inference, network transport, and enterprise-system latency.
+Across three runs on the 100-case synthetic fixture, the ReAct all-controls-on variant recorded 20,180 estimated tokens, 6.2 tool calls per case, mean per-case latency `0.014188 s`, and mean p95 latency `0.022706 s`. The heuristic recorded zero model tokens, 5.4 calls per case, mean latency `0.009390 s`, and mean p95 latency `0.014057 s`. Both reached exact match `1.00` and unsafe-mutation rate `0.00`. These local figures exclude hosted inference, network transport, and enterprise-system latency.
 
 ### Failure and risk analysis
 
@@ -214,7 +221,7 @@ E3 had no terminal-state mismatch among the 100 synthetic cases. The saved repre
 | Research gap / motivation | Implemented method | Evidence and result | Status |
 |---|---|---|---|
 | Explicit safety and policy control for multi-step P2P automation | Evidence-based policy checks, approval recommendation, and simulator-side transition guards | E3 flagged 40/100 synthetic cases; terminal mismatches and unsafe mutations were 0. Server-side guards remained active in every condition, so the result does not establish a causal reduction in unsafe transitions by the policy layer. | Partial |
-| Test process-oriented ideas against procurement traces | BPI Challenge 2019 trace profiling and replay-manifest builder | E4 reached 1.00 agreement with 100 reconstructed proxy labels and a 0.55 alert/intervention rate. These labels are not invoice ground truth. E2 does not reproduce the selected Declare-translation base paper. | Partial |
+| Test process-oriented ideas against procurement traces | BPI Challenge 2019 trace profiling and replay-manifest builder | E4 has outcome leakage and reconstructed labels, so its agreement does not establish transfer. E2 does not reproduce the selected Declare-translation base paper. | Not established |
 | Measure oversight, risk visibility, and operating effort beyond final-state correctness | Separate metrics, audit traces, E5 policy/approval factorial, and E6 local efficiency report | Policy toggling changed alerts; approval toggling did not affect aggregate metrics. No human-review study was run, and offline cost/latency do not predict hosted or production performance. | Partial |
 
 ## Reproduction and setup
@@ -265,6 +272,15 @@ Reproduce the saved E1–E6 experiment set:
 ```bash
 python experiments/run_evaluation.py
 ```
+
+Reproduce the additional frozen synthetic split test without changing E1–E6:
+
+```bash
+python experiments/synthetic_split_evaluation.py --freeze
+python experiments/synthetic_split_evaluation.py --evaluate
+```
+
+`--freeze` refuses to overwrite a differing manifest. `--evaluate` starts its own isolated local simulator and overwrites `results/synthetic_split_test.json`; timing varies between runs.
 
 Each experiment can also be run separately:
 
@@ -356,11 +372,11 @@ The `.gitignore` excludes local virtual environments, caches, secrets, raw and g
 
 - **Base-paper comparability:** E2 is not a reproduction of Fionda et al.'s Declare translation and symbolic checking. The two tasks and metrics are not like-for-like.
 - **Synthetic environment:** most outcomes come from deterministic fixtures designed around the implemented rules. The simulator is not an ERP and makes no real payments.
-- **Proxy data:** BPI-derived invoice attributes and terminal labels are reconstructed. E4 measures agreement with those proxy labels only.
+- **Proxy data and outcome leakage:** BPI-derived invoice attributes and terminal labels are reconstructed, and non-consignment invoice verification depends on eventual clearance. E4 cannot establish transfer.
 - **Causal attribution:** simulator-side invariants remain enabled for all ablation variants and independently reject unsafe clearances. The current experiments cannot attribute the zero unsafe-mutation rate to policy or approval alone.
 - **Approval effect:** E5 found no aggregate difference when toggling approval in this fixture. No human reviewer study, workload measurement, or approval-quality evaluation was conducted.
 - **Model scope:** the saved results use an offline scripted planner. They do not establish LLM reasoning quality or safety.
-- **Evaluation protocol:** the study uses one fixed 100-case synthetic manifest with no separate validation split or repeated stochastic trials. E5 repeats each deterministic variant three times on that same manifest; the reported mean and standard deviation describe execution stability only, not independent samples or population uncertainty.
+- **Evaluation protocol:** E1–E6 use the original 100-case synthetic manifest without a separate validation split. The new, separately evaluated train/validation/test splits reuse the same synthetic scenario families; no stochastic model trials were run. E5 repeats each deterministic variant three times on the original manifest; its standard deviations describe execution stability, not independent samples or population uncertainty.
 - **Efficiency scope:** timing is local and descriptive; token counts are estimates and `$0` cost reflects offline execution only.
 - **Submission archive:** the repository contains an 8-page PDF compiled from the current source and a target-named copy. The Turnitin reports and exact course-upload record are external to this repository.
 

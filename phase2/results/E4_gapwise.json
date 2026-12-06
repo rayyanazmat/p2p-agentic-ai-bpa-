@@ -1,8 +1,8 @@
 {
   "label": "E4_gapwise_bpi_transfer",
-  "status": "proxy_label_transfer_test",
+  "status": "outcome_leakage_invalid_transfer_test",
   "gap": "transfer from synthetic/formal evaluation to procurement traces",
-  "caveat": "The BPI-derived manifest reconstructs invoice fields and expected outcomes; these are proxy labels, not observed invoice ground truth.",
+  "caveat": "The replay constructs invoice verification from the eventual clearance outcome for non-consignment cases. Its proxy-label agreement is outcome-contaminated and is not evidence of transfer or invoice accuracy.",
   "command": [
     "/home/cat/Documents/uni/agentic/project/phase1/p2p_agentic_ai/.venv/bin/python",
     "main.py",

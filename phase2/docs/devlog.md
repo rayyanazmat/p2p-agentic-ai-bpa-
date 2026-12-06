@@ -54,10 +54,15 @@ An explicitly selected OpenAI provider without an API key, or an unknown provide
 
 All repeated E5 outcome metrics were identical across runs: exact match 1.00, unsafe mutation 0.00, and intervention 0.40. The policy alert rate remained 0.40 when enabled and 0.00 when disabled; approval toggling still had no aggregate effect. Runtime measurements varied slightly; their reported SDs describe only local timing variability on the same fixture.
 
+## 2026-12-06 — Synthetic splits and BPI leakage audit
+
+The historical BPI replay sets `invoice_verified` from the eventual clearance event for non-consignment cases. In the 100-case fixture this affects all 75 non-consignment cases, so the existing 1.00 proxy agreement is outcome-contaminated and cannot support a transfer claim. Independent invoice-level evidence and independently established labels are still needed.
+
+Added a new, stratified, disjoint synthetic 200/40/80 train/validation/test fixture and froze it before evaluating the already-developed offline controllers. Both controllers matched 80/80 synthetic test labels, with risk-alert/intervention rates of 0.625 and unsafe-mutation rate 0.00. The splits vary generated case values but share the existing scenario templates; the result does not establish real-world generalization. E1–E6 remain the historical runs.
+
 ## Current evidence limits
 
 - The saved experiment runs use a deterministic offline planner, not a hosted LLM evaluation.
 - Simulator-side state guards remain active in every ablation condition, so the results do not isolate the policy layer's causal effect on unsafe completed transactions.
 - No human reviewers participated; intervention rate is an automated signal, not a workload or effectiveness measure.
-- E4 uses BPI-derived proxy labels and cannot establish accuracy against real invoice outcomes.
-- The existing compiled `submission/paper.pdf` predates the latest LaTeX source edits and needs to be rebuilt.
+- E4 uses BPI-derived proxy labels and outcome-contaminated inputs; it cannot establish transfer or accuracy against real invoice outcomes.

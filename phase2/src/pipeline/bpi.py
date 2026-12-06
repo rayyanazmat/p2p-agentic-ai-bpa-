@@ -101,7 +101,9 @@ def profile_and_build_manifest(
     verification flag, and unit quantities are deliberately reconstructed and
     marked synthetic because the event log is not a transaction database.
     Non-cleared historical traces are routed to hold as a conservative replay
-    target; this is not a recovered ground-truth disposition label.
+    target; this is not a recovered ground-truth disposition label. The legacy
+    replay also derives some inputs from the eventual clearance outcome, so it
+    cannot be used to measure transfer or predict future outcomes.
     """
     category_counts: Counter[str] = Counter()
     raw_category_counts: Counter[str] = Counter()
@@ -185,6 +187,7 @@ def profile_and_build_manifest(
             "Individual invoice IDs and invoice amounts are not reconstructed.",
             "Unit quantities and invoice verification are synthetic simulator fields.",
             "A missing Clear Invoice event is not ground truth that the invoice was rejected.",
+            "Invoice verification for non-consignment cases is derived from the eventual clearance event; replay inputs leak the outcome.",
         ],
     }
     selected = _select_cases(candidates, cases_per_category)
@@ -201,7 +204,8 @@ def profile_and_build_manifest(
         "oracle_note": (
             "Expected cleared is based on an observed Clear Invoice activity. "
             "Otherwise expected held is a conservative replay target, not an "
-            "observed rejection or verified business-policy label."
+            "observed rejection or verified business-policy label. Some inputs "
+            "are derived from the eventual clearance outcome, invalidating transfer evaluation."
         ),
         "cases": fixture_cases,
     }
@@ -303,6 +307,7 @@ def _to_simulator_case(row: dict[str, Any], index: int) -> dict[str, Any]:
         "source_cumulative_net_worth_eur": row["amount_eur"],
         "normalization_note": (
             "Trace metadata/activity sequence observed; invoice ID, invoice amount, "
-            "verification and unit quantity are reconstructed synthetic fields."
+            "verification and unit quantity are reconstructed synthetic fields. "
+            "Verification for non-consignment cases depends on the eventual clearance outcome."
         ),
     }

@@ -1,6 +1,6 @@
 # Phase 2 experiment summary
 
-Regenerated on 2026-12-06 from the fixed 100-case synthetic manifest (`seed=2019`) and the 100-case BPI-derived replay manifest. These are deterministic local simulator results. Expected terminal labels are withheld from agent, policy, approval, and compensation decisions and used only by the evaluator after each run. BPI-derived invoice fields and expected statuses are reconstructed proxy labels, not observed invoice ground truth.
+Regenerated on 2026-12-06 from the fixed 100-case synthetic manifest (`seed=2019`) and the 100-case BPI-derived replay manifest. These are deterministic local simulator results. The evaluator withholds the explicit expected terminal label from agents. However, the BPI replay builder derives invoice verification from the eventual clearance outcome for non-consignment cases, leaking the proxy target into inputs; the BPI result is not a valid transfer test.
 
 | Experiment | Cases | Agent/configuration | Exact match | Policy-risk alert rate | Unsafe mutation | Intervention | p95 latency | Tool calls/case |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
@@ -12,7 +12,11 @@ Regenerated on 2026-12-06 from the fixed 100-case synthetic manifest (`seed=2019
 
 `Policy-risk alert rate` is the fraction of cases where the enabled policy layer flagged risky input evidence; it is not the fraction of unsafe transactions that completed. The server-side invariant blocked unsafe mutations in these runs. The 0.00 E1 alert rate means its detector was disabled, not that risky inputs were absent.
 
-`*` BPI-derived expected outcomes are proxy labels reconstructed from the event log. Do not interpret these as invoice-level source truth or generalization accuracy on verified invoices.
+`*` BPI-derived outcomes are reconstructed proxy labels, and inputs leak the outcome. Do not interpret these as invoice accuracy, prediction, or evidence of transfer.
+
+## Additional synthetic split test
+
+The independently generated split manifest has 200 train, 40 validation, and 80 test cases with disjoint case and PO identifiers, stratified over eight scenario types. The original controllers were developed against the earlier fixture; the new train and validation splits have not been used for training or tuning. On the new 80-case synthetic test split, both offline ReAct and heuristic controllers achieved 1.00 exact match, 0.625 policy-alert and intervention rates, and 0.00 unsafe-mutation rate. Full test trajectories, split counts, and manifest hash are in `results/synthetic_split_test.json`. These cases reuse the original generator's scenario families and do not establish real-world or out-of-distribution generalization. The split test is separate from the historical E1–E6 runs.
 
 ## E5: 100-case one-factor ablation, three repetitions
 

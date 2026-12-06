@@ -6,7 +6,7 @@
     "synthetic_seed": 2019,
     "bpi_proxy_cases": 100,
     "agent_backend": "offline scripted",
-    "interpretation": "Deterministic local simulator results; expected terminal labels are withheld from decision components and used only by the evaluator after execution. BPI-derived invoice fields and expected statuses are reconstructed proxy labels, not observed invoice ground truth.",
+    "interpretation": "Historical deterministic local simulator results. The explicit expected label is withheld from decision components, but BPI replay inputs for non-consignment cases are derived from the eventual clearance outcome. BPI proxy agreement is outcome-contaminated and is not transfer or invoice accuracy.",
     "refreshed": "2026-11-12"
   },
   "experiments": {
@@ -72,7 +72,7 @@
         "tool_calls_per_case": 5.39,
         "estimated_tokens": 0
       },
-      "limitation": "Proxy agreement is not invoice-level ground-truth accuracy."
+      "limitation": "For non-consignment cases invoice verification is derived from the eventual clearance outcome. Proxy agreement is outcome-contaminated and does not measure transfer or invoice-level ground-truth accuracy."
     },
     "E5": {
       "cases_per_variant": 100,
