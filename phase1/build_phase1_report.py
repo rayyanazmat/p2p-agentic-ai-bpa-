@@ -28,7 +28,7 @@ table { border-collapse: collapse; width: 100%; margin: 6pt 0 10pt;
         font-size: 9.5pt; line-height: 1.15; table-layout: auto; }
 th, td { border-top: 0.5pt solid #777; border-bottom: 0.5pt solid #777;
          border-left: 0; border-right: 0; padding: 4pt;
-         vertical-align: top; overflow-wrap: anywhere; text-align: left; }
+         vertical-align: top; overflow-wrap: break-word; text-align: left; }
 th { background: #f0f0f0; color: #111; text-align: left; }
 thead { display: table-header-group; }
 tr { page-break-inside: avoid; }
@@ -39,10 +39,10 @@ code { font-family: 'Liberation Mono', monospace; font-size: 0.9em; }
 a { color: #111; text-decoration: none; }
 hr { border: 0; border-top: 0.7pt solid #777; margin: 12pt 0; }
 .cover { min-height: 245mm; padding: 8mm 5mm 0; box-sizing: border-box;
-         page-break-after: avoid; text-align: left; }
+         page-break-after: avoid; text-align: center; }
 .cover p { text-indent: 0; }
-.cover-head { border-bottom: 1pt solid #222; padding: 0 0 12pt;
-              margin-bottom: 34pt; color: #111; }
+.cover-head { border: 0; padding: 0; margin-bottom: 40pt; color: #111; }
+.cover-head p { border: 0; text-decoration: none; }
 .cover-head .course-code { font-family: sans-serif; font-size: 10pt;
                            font-weight: bold; letter-spacing: 1.5pt;
                            margin: 0 0 3pt; }
@@ -51,10 +51,11 @@ hr { border: 0; border-top: 0.7pt solid #777; margin: 12pt 0; }
 .cover-main .eyebrow { font-family: sans-serif; font-size: 9pt;
                        font-weight: bold; letter-spacing: 1.2pt;
                        margin: 0 0 10pt; }
-.cover h1 { font-size: 26pt; line-height: 1.12; margin: 0 0 9pt;
-            max-width: 155mm; }
+.cover h1 { font-size: 26pt; line-height: 1.12; margin: 0 auto 9pt;
+            max-width: 155mm; text-align: center; }
 .cover-main .subtitle { color: #444; font-size: 14pt; margin: 0; }
-.cover-rule { width: 27mm; border-top: 2pt solid #222; margin: 16pt 0 0; }
+.cover-rule { width: 27mm; border-top: 2pt solid #222;
+              margin: 16pt auto 0; }
 .cover-details { width: 100%; margin: 0 0 22pt; text-align: left;
                  font-size: 10pt; table-layout: fixed; }
 .cover-details th { width: 34mm; background: #f0f0f0; font-family: sans-serif;
@@ -62,11 +63,21 @@ hr { border: 0; border-top: 0.7pt solid #777; margin: 12pt 0; }
                     text-transform: uppercase; }
 .cover-details td { background: #fff; }
 .cover-deliverables { border-top: 0.7pt solid #777; padding-top: 11pt;
-                      color: #444; font-size: 9.5pt; text-align: left; }
+                      color: #444; font-size: 9.5pt; text-align: left;
+                      max-width: 120mm; margin-left: auto; margin-right: auto; }
 .cover-deliverables strong { color: #111; }
-.cover-footer { margin-top: 28pt; color: #555; font-size: 9pt; }
+.cover-footer { margin-top: 28pt; color: #555; font-size: 9pt;
+                text-align: center; }
 .references p { font-size: 10pt; line-height: 1.15; margin: 3pt 0;
                 padding-left: 22pt; text-indent: -22pt; text-align: left; }
+.matrix-b { font-size: 8.5pt; line-height: 1.08; }
+.matrix-b th, .matrix-b td { padding: 3pt; }
+.matrix-continuation { margin: 0 0 5pt; font-size: 10.5pt; }
+.gap-synthesis { font-size: 9pt; line-height: 1.12; table-layout: fixed; }
+.gap-synthesis th:nth-child(1), .gap-synthesis td:nth-child(1) { width: 22%; }
+.gap-synthesis th:nth-child(2), .gap-synthesis td:nth-child(2) { width: 26%; }
+.gap-synthesis th:nth-child(3), .gap-synthesis td:nth-child(3) { width: 26%; }
+.gap-synthesis th:nth-child(4), .gap-synthesis td:nth-child(4) { width: 26%; }
 .section { page-break-before: always; }
 .page-break { page-break-before: always; break-before: page; margin: 0;
               padding: 0; height: 0; font-size: 0; }
@@ -173,6 +184,13 @@ WORK_DIVISION = """<h2>13. Work Division</h2>
 
 def main() -> None:
     html = OUTPUT.read_text(encoding="utf-8")
+    if '<section class="cover">' in html:
+        if html.count('<section class="cover">') != 1 or html.count("</section>") != 1:
+            raise ValueError("Expected one cover section")
+        html = html.replace('<section class="cover">', '<div class="cover">', 1)
+        html = html.replace("</section>", "</div>", 1)
+    elif html.count('<div class="cover">') != 1:
+        raise ValueError("Expected one cover section")
 
     diagram_pattern = re.compile(
         r'<pre><code class="language-mermaid">.*?</code></pre>',
@@ -201,7 +219,7 @@ def main() -> None:
             1,
         )
     page_break_headings = (
-        "<h3>Matrix B — Methods, metrics, results, and gaps</h3>",
+        "<h2>5. Research gap synthesis</h2>",
         "<h2>8. Methodology and Architecture Diagram</h2>",
     )
     for heading in page_break_headings:
@@ -224,6 +242,112 @@ def main() -> None:
         '<table class="diagram-table" border="1" bordercolor="#9aa9b8">'
     ) != 7:
         raise ValueError("Expected seven rendered diagram tables")
+
+    matrix_heading = "<h3>Matrix B — Methods, metrics, results, and gaps</h3>"
+    continuation_heading = (
+        '<h4 class="matrix-continuation">Matrix B — Methods, metrics, results, and gaps '
+        "(continued)</h4>"
+    )
+    if html.count(matrix_heading) != 1:
+        raise ValueError("Expected one Matrix B heading")
+    matrix_start = html.index(matrix_heading) + len(matrix_heading)
+    synthesis_heading = "<h2>5. Research gap synthesis</h2>"
+    matrix_end = html.index(synthesis_heading, matrix_start)
+    matrix_section = html[matrix_start:matrix_end]
+    matrix_tables = list(re.finditer(r"<table(?: [^>]*)?>.*?</table>", matrix_section, re.DOTALL))
+    if not matrix_tables:
+        raise ValueError("Could not locate the Matrix B comparison table")
+    table_head = re.search(r"<thead>.*?</thead>", matrix_tables[0].group(), re.DOTALL)
+    if table_head is None:
+        raise ValueError("Matrix B is missing its table header")
+    rows = []
+    for table_match in matrix_tables:
+        table_body = re.search(r"<tbody>(.*?)</tbody>", table_match.group(), re.DOTALL)
+        if table_body is None:
+            raise ValueError("Matrix B is missing a table body")
+        rows.extend(re.findall(r"<tr>.*?</tr>", table_body.group(1), re.DOTALL))
+    if len(rows) != 10:
+        raise ValueError(f"Expected ten Matrix B rows; found {len(rows)}")
+    split_at = 6
+    first_table = (
+        '<table class="matrix-b">'
+        + table_head.group()
+        + "<tbody>"
+        + "".join(rows[:split_at])
+        + "</tbody></table>"
+    )
+    second_table = (
+        '<table class="matrix-b">'
+        + table_head.group()
+        + "<tbody>"
+        + "".join(rows[split_at:])
+        + "</tbody></table>"
+    )
+    split_tables = (
+        first_table
+        + '<p class="page-break">&nbsp;</p>'
+        + continuation_heading
+        + second_table
+    )
+    matrix_section = (
+        matrix_section[:matrix_tables[0].start()]
+        + split_tables
+        + matrix_section[matrix_tables[-1].end():]
+    )
+    html = html[:matrix_start] + matrix_section + html[matrix_end:]
+
+    gap_heading = "<h2>5. Research gap synthesis</h2>"
+    gap_continuation = (
+        '<h4 class="matrix-continuation">Research-gap table (continued)</h4>'
+    )
+    gap_start = html.index(gap_heading) + len(gap_heading)
+    next_section = "<h2>6. Final verification notes</h2>"
+    gap_end = html.index(next_section, gap_start)
+    gap_section = html[gap_start:gap_end]
+    gap_tables = list(re.finditer(r"<table(?: [^>]*)?>.*?</table>", gap_section, re.DOTALL))
+    if not gap_tables:
+        raise ValueError("Could not locate the research-gap table")
+    gap_head = re.search(r"<thead>.*?</thead>", gap_tables[0].group(), re.DOTALL)
+    if gap_head is None:
+        raise ValueError("Research-gap table is missing its header")
+    gap_rows = []
+    for gap_table_match in gap_tables:
+        gap_body = re.search(
+            r"<tbody>(.*?)</tbody>",
+            gap_table_match.group(),
+            re.DOTALL,
+        )
+        if gap_body is None:
+            raise ValueError("Research-gap table is missing a body")
+        gap_rows.extend(re.findall(r"<tr>.*?</tr>", gap_body.group(1), re.DOTALL))
+    if len(gap_rows) != 3:
+        raise ValueError(f"Expected three research-gap rows; found {len(gap_rows)}")
+    first_gap_table = (
+        '<table class="gap-synthesis">'
+        + gap_head.group()
+        + "<tbody>"
+        + "".join(gap_rows[:2])
+        + "</tbody></table>"
+    )
+    last_gap_table = (
+        '<table class="gap-synthesis">'
+        + gap_head.group()
+        + "<tbody>"
+        + gap_rows[2]
+        + "</tbody></table>"
+    )
+    split_gap_tables = (
+        first_gap_table
+        + '<p class="page-break">&nbsp;</p>'
+        + gap_continuation
+        + last_gap_table
+    )
+    gap_section = (
+        gap_section[:gap_tables[0].start()]
+        + split_gap_tables
+        + gap_section[gap_tables[-1].end():]
+    )
+    html = html[:gap_start] + gap_section + html[gap_end:]
 
     work_pattern = re.compile(
         r"<h2>13\. Work Division</h2>.*?(?=<h2>14\. Potential Publication Direction</h2>)",
