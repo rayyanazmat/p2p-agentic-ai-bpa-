@@ -4,7 +4,7 @@
   "evaluation_scope": {
     "synthetic_cases": 100,
     "synthetic_seed": 2019,
-    "bpi_proxy_cases": 100,
+    "historical_bpi_proxy_cases": 100,
     "agent_backend": "offline scripted",
     "interpretation": "Historical deterministic local simulator results. The explicit expected label is withheld from decision components, but BPI replay inputs for non-consignment cases are derived from the eventual clearance outcome. BPI proxy agreement is outcome-contaminated and is not transfer or invoice accuracy.",
     "refreshed": "2026-11-12"
@@ -52,7 +52,7 @@
       "tool_calls_per_case": 6.2,
       "estimated_tokens": 20180
     },
-    "E4": {
+    "E4_legacy_outcome_leaked": {
       "data": "100 BPI Challenge 2019 trace-derived replay cases with reconstructed proxy labels",
       "react": {
         "exact_match_rate_against_proxy": 1.0,

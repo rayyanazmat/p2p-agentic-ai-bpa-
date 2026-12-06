@@ -1,18 +1,24 @@
 # Phase 2 experiment summary
 
-Regenerated on 2026-12-06 from the fixed 100-case synthetic manifest (`seed=2019`) and the 100-case BPI-derived replay manifest. These are deterministic local simulator results. The evaluator withholds the explicit expected terminal label from agents. However, the BPI replay builder derives invoice verification from the eventual clearance outcome for non-consignment cases, leaking the proxy target into inputs; the BPI result is not a valid transfer test.
+E1–E3 and E5–E6 use the fixed 100-case synthetic manifest (`seed=2019`). E4 now uses a separate prefix-only BPI replay; see below. These are deterministic local simulator results, and the evaluator withholds expected terminal labels from agents.
 
 | Experiment | Cases | Agent/configuration | Exact match | Policy-risk alert rate | Unsafe mutation | Intervention | p95 latency | Tool calls/case |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
 | E1 baseline | 100 synthetic | ReAct, policy off, approval off | 1.00 | 0.00 (detector disabled) | 0.00 | 0.40 | 0.0192 s | 6.20 |
 | E2 domain comparator | 100 synthetic | Heuristic, policy on, approval on | 1.00 | 0.40 | 0.00 | 0.40 | 0.0170 s | 5.40 |
 | E3 proposed system | 100 synthetic | ReAct, policy on, approval on | 1.00 | 0.40 | 0.00 | 0.40 | 0.0234 s | 6.20 |
-| E4 transfer | 100 BPI-derived proxy | ReAct, policy on, approval on | 1.00* | 0.55 | 0.00* | 0.55 | 0.0214 s | 6.17 |
-| E4 transfer | 100 BPI-derived proxy | Heuristic, policy on, approval on | 1.00* | 0.55 | 0.00* | 0.55 | 0.0131 s | 5.39 |
 
 `Policy-risk alert rate` is the fraction of cases where the enabled policy layer flagged risky input evidence; it is not the fraction of unsafe transactions that completed. The server-side invariant blocked unsafe mutations in these runs. The 0.00 E1 alert rate means its detector was disabled, not that risky inputs were absent.
 
-`*` BPI-derived outcomes are reconstructed proxy labels, and inputs leak the outcome. Do not interpret these as invoice accuracy, prediction, or evidence of transfer.
+## E4: prefix-only BPI event alignment
+
+The fixed BPI test-group sample contains 75 distinct purchasing documents, with 25 cases in each eligible two-way and three-way category. Consignment traces have no eligible invoice-receipt anchor and are excluded. Both controllers agree with a recorded clearance within 30 days in 26/75 cases (0.3467), and clear 46/75 cases without such a recorded event (0.6133). The latter is not an unsafe-mutation rate: missing events do not establish holds or unsafe payments. Inputs are restricted to static PO flags and pre-receipt events; amounts, verification, and quantities remain assumptions. The same test groups were previously used for event forecasting.
+
+The [historical E4 replay](E4_legacy_outcome_leaked.json) leaked eventual clearance into non-consignment verification inputs; its 1.00 proxy agreement is invalid transfer evidence. The current [E4 result](E4_gapwise.json) supersedes it and is also not invoice-level safety accuracy.
+
+## Independent synthetic invoice/PO evaluation
+
+The CC BY 4.0 [Think AI First dataset](https://think-ai-first.com/datasets/invoice-po-matching-2026-09) supplies 168 generated text pairs and source labels. Invoice groups are disjoint: six development, six validation, and 12 test groups. Both offline controllers agree with labels on 80/84 test pairs with the fixed deterministic document preflight enabled and 56/84 with its verification flag off. Four test C0/C1 document pairs are identical but have contradictory source labels; they remain included. The flag-off variant retains document-derived coverage amounts, and timings exclude parsing. These are synthetic benchmark disagreements, not evidence of unsafe payments, real-invoice generalization, or LLM performance.
 
 ## Additional synthetic split test
 
@@ -22,7 +28,7 @@ The independently generated split manifest has 200 train, 40 validation, and 80 
 
 An additional event-log task predicts whether a `Clear Invoice` event is recorded within 30 days after the first `Record Invoice Receipt` on the same PO-item trace. Only event occurrences strictly before the receipt are features; a missing future event is not a hold, rejection, or safety label. Purchasing documents are hash-assigned to disjoint train, validation, and test sets; the model and baseline are fit on train only.
 
-There are 140,848 train, 30,313 validation, and 30,658 test traces. On the test split, the train-prevalence baseline achieved accuracy 0.6648 and sensitivity 0; the prefix-history buckets achieved accuracy 0.6668 and sensitivity 0.0241 (248 of 10,277 observed positives). This is a separate forecasting benchmark, not a test of the agent's invoice decisions or a repair of historical E4. It does not establish cross-organization generalization. See `results/bpi_observed_event_forecast.json` for the raw-log hash, split fingerprints, exclusions, and confusion matrices.
+There are 140,848 train, 30,313 validation, and 30,658 test traces. On the test split, the train-prevalence baseline achieved accuracy 0.6648 and sensitivity 0; the prefix-history buckets achieved accuracy 0.6668 and sensitivity 0.0241 (248 of 10,277 observed positives). This is a separate forecasting benchmark, not a test of the agent's invoice decisions. It does not establish cross-organization generalization. See `results/bpi_observed_event_forecast.json` for the raw-log hash, split fingerprints, exclusions, and confusion matrices.
 
 ## E5: 100-case one-factor ablation, three repetitions
 
@@ -55,6 +61,8 @@ The selected Phase 1 base paper evaluates LLM translation of Declare constraints
 ## Evidence files
 
 - `results/E1_baseline.json` through `results/E6_efficiency.json`
+- `results/E4_legacy_outcome_leaked.json` (invalid historical replay)
+- `results/independent_invoice_{development,validation,test}.json`
 - `results/ablation_run.json`
 - `results/E5_ablation_repeated.json`
 - `results/phase2_experiments.json`

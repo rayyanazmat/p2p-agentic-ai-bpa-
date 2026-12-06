@@ -31,7 +31,7 @@ Roll No.: P220507\\
 \maketitle
 
 \begin{abstract}
-Purchase-to-pay (P2P) automation is a safety-critical operational domain in which incorrect clearance can create financial, compliance, and audit risk. We study a policy-instrumented workflow in a deterministic local simulator, combining explicit risk checks, an approval controller, and server-side state-transition guards. In a 100-case synthetic evaluation, the policy-enabled ReAct configuration reached exact match 1.00, reported risk alerts for 0.40 of cases, and recorded no unsafe mutation; its intervention rate was 0.40. With policy detection disabled, exact match and intervention remained unchanged while the alert metric fell to zero because the detector was off. An eight-configuration ablation reproduced this pattern; approval toggling did not change aggregate metrics. An additional 80-case synthetic test split reached 1.00 match. A separate observed-event forecast on BPI traces achieved 0.6668 test accuracy but 0.0241 sensitivity; it does not evaluate invoice safety. The historical BPI replay leaks outcome information and is not a valid transfer test. These offline results do not establish improved real-world safety, causal benefit, or LLM reasoning performance.
+Purchase-to-pay (P2P) automation is a safety-critical operational domain in which incorrect clearance can create financial, compliance, and audit risk. We study a policy-instrumented workflow in a deterministic local simulator, combining explicit risk checks, an approval controller, and server-side state-transition guards. In a 100-case synthetic evaluation, the policy-enabled ReAct configuration reached exact match 1.00, reported risk alerts for 0.40 of cases, and recorded no unsafe mutation; its intervention rate was 0.40. An eight-configuration ablation showed no aggregate approval effect. On 84 independently authored synthetic invoice/PO test pairs, both controllers agreed with source labels on 80 pairs with deterministic document preflight and 56 with its verification flag disabled; four pairs have contradictory labels on identical inputs. A prefix-only BPI replay agreed with recorded future events on 26 of 75 cases; this is not invoice-safety accuracy. These offline results do not establish improved real-world safety, causal benefit, or LLM reasoning performance.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -44,7 +44,7 @@ Agentic systems are increasingly used to automate operational workflows in enter
 
 This paper studies the following question: how do explicit policy checks and review controls affect end-state correctness, policy-risk visibility, and execution cost in a P2P workflow? Three gaps motivate the evaluation. First, tool-using workflows need explicit controls around multi-step state changes. Second, results from formal or synthetic process studies need to be tested against procurement traces, while distinguishing observed event data from reconstructed transaction labels. Third, correctness alone does not capture review burden, risk visibility, or execution cost.
 
-We implement a deterministic local simulator, an explicit policy engine, an approval controller, and compensation safeguards. The experiments compare an ungated ReAct configuration with the policy- and approval-enabled configuration, a deterministic heuristic comparator, and a factorial ablation. A historical BPI Challenge 2019 replay is invalid for transfer evaluation because its reconstructed inputs leak the outcome and the source lacks invoice-level ground truth.
+We implement a deterministic local simulator, an explicit policy engine, an approval controller, and compensation safeguards. The experiments compare an ungated ReAct configuration with the policy- and approval-enabled configuration, a deterministic heuristic comparator, and a factorial ablation. We also evaluate an independent synthetic invoice benchmark and replace an outcome-leaking historical BPI replay with a prefix-only event-alignment study; neither establishes real-invoice transfer.
 
 The contributions are (1) a locally reproducible P2P simulator and fixed synthetic manifest; (2) policy, review, and recovery modules whose state is observable through tool traces; and (3) a comparative evaluation reporting end-state match, policy-risk alerts, unsafe mutations, interventions, latency, token estimates, and tool calls. The experiments do not establish that the governance components improve terminal accuracy: all variants attain 1.00 match on this deterministic fixture, and the simulator independently blocks invalid mutations. The narrower empirical result is that policy checks surface risky input cases without reducing measured correctness.
 
@@ -120,7 +120,7 @@ Total & 100 & 60 cleared / 40 held \\
 \end{tabular}
 \end{table}
 
-The historical 100-case replay is derived from the BPI Challenge 2019 event log \cite{vandongen2019bpi}. The source lacks invoice-level amounts, quantities, and definitive hold decisions. Critically, the builder sets invoice verification from the eventual clearance event for non-consignment cases, leaking the proxy outcome into the input. E4 is therefore not a valid transfer test or measurement of invoice accuracy.
+The BPI Challenge 2019 event log \cite{vandongen2019bpi} lacks invoice-level amounts, quantities, and definitive hold decisions. The archived 100-case historical replay leaked eventual clearance into non-consignment invoice verification and is invalid for transfer evaluation. The replacement E4 uses only pre-receipt events and static PO flags, with assumed invoice verification and quantities and PO-creation net worth for both amounts.
 
 \subsection{Policy engine}
 
@@ -160,13 +160,17 @@ E5 repeats each of its eight configurations three times on the same fixed 100-ca
 
 \section{Evaluation Methodology}
 
-The historical E1--E6 evaluation uses a frozen synthetic manifest of 100 cases (seed 2019); E4 uses the outcome-contaminated BPI replay. A separate generated fixture has 200 train, 40 validation, and 80 test cases, stratified across eight scenario types with disjoint case and PO identifiers. It was frozen before the additional test run. The existing controllers were developed on the original fixture; the new train and validation sets were not used for training or tuning. All splits reuse the original scenario families and are synthetic, so they do not establish real-world generalization. The repository stores JSON, trajectories, and reproduction commands.
+E1--E3 and E5--E6 use a frozen synthetic manifest of 100 cases (seed 2019). A separate generated fixture has 200 train, 40 validation, and 80 test cases, stratified across eight scenario types with disjoint case and PO identifiers. The existing controllers were developed on the original fixture; the new train and validation sets were not used for training or tuning. These splits reuse the original scenario families and do not establish real-world generalization.
+
+Think AI First's 2026 CC BY 4.0 invoice/PO dataset\footnote{\url{https://think-ai-first.com/datasets/invoice-po-matching-2026-09}} contains 168 independently authored synthetic text pairs. We assign invoice groups F01--F06 to development, F07--F12 to validation, and F13--F24 to test. A deterministic preflight compares document references, currency, descriptions, quantities and unit prices; its implementation was fixed before validation and test. The agent sees neither source condition codes nor labels. The flag-off ablation retains document-derived coverage amounts, and timings exclude parsing. Four identical test document pairs have contradictory source labels; none are removed or relabeled.
+
+E4 samples 25 cases from each eligible two-way and three-way category in fixed BPI test-document groups, with one case per purchasing document. Consignment lacks the invoice-receipt anchor and is excluded. We compare immediate agent actions against a clearance event recorded within 30 days after receipt; missing events are not hold or safety labels, and future events may depend on later information. The test groups were previously used in the separate event-forecast study.
 
 Separately, an observed BPI event-forecast task predicts whether a \textit{Clear Invoice} event is recorded within 30 days after the first invoice-receipt event on a PO-item trace. Features are three event-presence indicators strictly before receipt; prior or simultaneous clearances are excluded. Absence of a future recorded event is not a hold, rejection, or safety label. Purchasing documents are hash-assigned to disjoint train, validation, and test splits. A constant-prevalence baseline and fixed Laplace-smoothed prefix-history buckets are fitted on train only, with threshold 0.5. This forecast does not evaluate the agent's invoice decisions.
 
 The representative trace exporter is \path{experiments/export_representative_traces.py}.
 
-E1 is the ReAct baseline with policy and approval disabled. E2 is a deterministic heuristic comparator, not a reproduction of the Phase 1 base paper's Declare translation method. E3 enables policy and approval. E4 is the outcome-contaminated historical BPI replay. E5 independently toggles policy and approval for each agent; E6 compares local efficiency. All runs use an offline scripted backend and local simulator, not a hosted LLM or ERP.
+E1 is the ReAct baseline with policy and approval disabled. E2 is a deterministic heuristic comparator, not a reproduction of the Phase 1 base paper's Declare translation method. E3 enables policy and approval. E4 is the prefix-only BPI event-alignment replay. E5 independently toggles policy and approval for each agent; E6 compares local efficiency. All runs use an offline scripted backend and local simulator, not a hosted LLM or ERP.
 
 The benchmark therefore evaluates whether the control pipeline makes its decisions observable and preserves the fixture's expected outcomes, not whether an LLM generalizes to unseen invoices. The deterministic data, offline agent, and server-side transition checks constrain what can be inferred: the experiments can compare recorded behaviors under controlled toggles, but cannot estimate performance under production variation.
 
@@ -176,7 +180,7 @@ The benchmark therefore evaluates whether the control pipeline makes its decisio
 \centering
 \scriptsize
 \setlength{\tabcolsep}{3pt}
-\caption{Historical E1--E4 results. E1 has no detector enabled. E4 has outcome-contaminated inputs and is not a valid transfer test.}
+\caption{E1--E3 results on the original synthetic fixture. E1 has no detector enabled.}
 \label{tab:benchmark}
 \begin{tabular}{lp{0.21\textwidth}rrrrrrr}
 \toprule
@@ -185,21 +189,21 @@ Experiment & Configuration / data & \(N\) & Exact match & Risk alert & Unsafe mu
 E1 & ReAct, controls off; synthetic & 100 & 1.00 & 0.00\(^a\) & 0.00 & 0.40 & 0.0192 & 6.20 \\
 E2 & Heuristic, controls on; synthetic & 100 & 1.00 & 0.40 & 0.00 & 0.40 & 0.0170 & 5.40 \\
 E3 & ReAct, controls on; synthetic & 100 & 1.00 & 0.40 & 0.00 & 0.40 & 0.0234 & 6.20 \\
-E4 & ReAct, controls on; BPI proxy & 100 & 1.00\(^b\) & 0.55 & 0.00\(^b\) & 0.55 & 0.0214 & 6.17 \\
-E4-H & Heuristic, controls on; BPI proxy & 100 & 1.00\(^b\) & 0.55 & 0.00\(^b\) & 0.55 & 0.0131 & 5.39 \\
 \bottomrule
 \end{tabular}
 \vspace{1mm}
 \begin{minipage}{0.96\textwidth}
-\footnotesize \(^{a}\)Detector disabled; not an absence-of-risk result. \(^{b}\)Outcome-contaminated replay against reconstructed proxy labels.
+\footnotesize \(^{a}\)Detector disabled; not an absence-of-risk result.
 \end{minipage}
 \end{table*}
 
-All four experiments attain an exact-match rate of 1.00 on their respective evaluation labels. In E1, that figure coexists with disabled detection and must not be interpreted as evidence that the baseline identified risks. With controls enabled, E2 and E3 flag 40 of 100 synthetic cases and request intervention in 40. The unsafe-mutation rate is zero across these runs. Thus the observed difference is risk visibility rather than a correctness increase: the environment's expected states are reached in both configurations, while policy instrumentation surfaces cases requiring attention.
+All three experiments attain an exact-match rate of 1.00 on their synthetic evaluation labels. In E1, that figure coexists with disabled detection and must not be interpreted as evidence that the baseline identified risks. With controls enabled, E2 and E3 flag 40 of 100 synthetic cases and request intervention in 40. The unsafe-mutation rate is zero across these runs. Thus the observed difference is risk visibility rather than a correctness increase: the environment's expected states are reached in both configurations, while policy instrumentation surfaces cases requiring attention.
 
 E2 completes the synthetic cases with fewer logged tool calls than E3 (5.4 versus 6.2 calls per case). Its observed p95 latency is 0.0170 s compared with 0.0234 s for E3; this single-run difference is descriptive and does not support a speedup claim. E2 is a purpose-built heuristic baseline, not a reimplementation of the selected Declare-translation paper. The result should therefore be read as a comparison between two local controllers on the same fixtures, not as evidence against or replication of the published method.
 
-For E4, both controllers record 1.00 proxy agreement, but the eventual clearance outcome determines invoice verification in all 75 non-consignment cases. This leakage invalidates any inference about prediction or transfer. On the separate 80-case synthetic test split, both controllers obtained exact match 1.00, risk-alert and intervention rates 0.625, and unsafe-mutation rate 0.00. These results cover new generated values, not new scenario families or independent real invoices.
+For prefix-only E4, both controllers agree with subsequent recorded clearance on 26/75 cases; 46/75 cases end cleared without a recorded clearance in the window. Neither quantity measures invoice-safety accuracy. The historical leaked replay is retained only as invalid evidence. On the separate 80-case synthetic test split, both controllers obtained exact match 1.00, risk-alert and intervention rates 0.625, and unsafe-mutation rate 0.00.
+
+On the independent synthetic invoice/PO test split, both controllers agree with source labels on 80/84 pairs with preflight verification enabled versus 56/84 with its verification flag disabled. Four disagreements correspond to identical document pairs carrying opposite source labels (F16, F20, F22, F23; conditions C0/C1). A clearance against a source HOLD is a benchmark disagreement, not proof of unsafe payment. The task has no OCR or independent real-invoice ground truth.
 
 The separate observed-event task contains 140,848 train, 30,313 validation, and 30,658 test traces. Test accuracy is 0.6648 for the constant baseline and 0.6668 for prefix-history buckets. The latter identifies only 248 of 10,277 recorded positive events (sensitivity 0.0241). The difference is descriptive, not a significance claim; missing events, multiple invoices per trace, and a single source organization limit interpretation.
 
@@ -281,19 +285,19 @@ E3 flags 40/100 synthetic cases; unsafe mutation and terminal mismatch are both 
 Simulator-side invariants independently block invalid actions; no live ERP integration or adversarial test establishes controller-only efficacy. \\
 \addlinespace
 Transfer from formal/synthetic process research to observed procurement behavior &
-Added a 100-case replay derived from BPI Challenge 2019 and labeled the transformation as proxy-based. &
-E4 records 1.00 proxy agreement, but its inputs leak the outcome and invalidate transfer evaluation. &
-The source event log is not invoice-level ground truth; E4 also leaks the outcome. E2 is not a reproduction of the selected Declare-translation method. \\
+Added prefix-only BPI replay and independently authored synthetic invoice/PO evaluation. &
+E4 event alignment is 26/75; invoice-label agreement is 80/84 with preflight. &
+Event alignment is not invoice safety; the synthetic source has conflicting labels. E2 does not reproduce the selected base paper. \\
 \addlinespace
 Joint evaluation of correctness, oversight burden, and efficiency &
 Reported exact match, risk alerts, unsafe mutations, interventions, latency, token estimates, and tool calls; ran an eight-configuration ablation. &
-E1--E6 and E5 show all variants at 1.00 fixture match; policy toggle changes alerts, while approval toggle has no aggregate effect. &
+All E5 variants attain 1.00 synthetic fixture match; policy toggle changes alerts, while approval toggle has no aggregate effect. &
 Single deterministic runs and offline timing do not support inferential or production-cost conclusions; reviewer workload was not measured with human participants. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Taken together, the table shows partial rather than complete resolution. The BPI replay lacks external invoice truth and leaks its outcome, the benchmark does not isolate the controller from environment guards, and the oversight metric is an automated intervention flag rather than measured human effort.
+Taken together, the table shows partial rather than complete resolution. BPI lacks external invoice truth, the benchmark does not isolate the controller from environment guards, and the oversight metric is an automated intervention flag rather than measured human effort.
 
 \section{Discussion}
 
@@ -307,7 +311,7 @@ This makes the evaluation more informative than a correctness-only comparison, w
 
 \textit{Internal validity.} The fixed synthetic manifest and deterministic controllers make the experiments repeatable, but may encode assumptions aligned with the rules under test. Expected terminal labels are now withheld from agent, policy, approval, and compensation inputs; they are used by the evaluator only after execution. The simulator also enforces transition invariants even in control-off configurations. Because the controller and environment guard are not independently randomized or isolated, causal attribution to any one component is limited. E5 toggles approval and policy, but all variants use the same local scenario structure and may share control behavior elsewhere in the stack.
 
-\textit{External validity.} Synthetic cases are not sampled from organizations; the new splits reuse known scenario templates. The BPI replay reconstructs invoice attributes and expected statuses absent from the log and leaks eventual clearance into input verification. Its perfect proxy match is not evidence of transfer. The separate observed-event forecast uses genuine recorded events but does not measure invoice-safety decisions; its group splits come from one organization. Neither dataset supports a claim about a new organization, ERP, policy regime, or transaction mix.
+\textit{External validity.} Synthetic cases are not sampled from organizations; the new splits reuse known scenario templates. The independent invoice/PO corpus is generated, small, and includes contradictory source labels; matching assumes pre-tax lines and USD for a dollar sign unless CAD is explicit. Current BPI inputs use assumed invoice fields, and recorded events do not establish invoice decisions. The historical replay leaked outcomes and is invalid. The event forecast and E4 use groups from one organization, so neither supports a claim about a new organization, ERP, policy regime, or transaction mix.
 
 \textit{Statistical conclusion validity.} One deterministic run per configuration gives exact reproducibility but no estimate of run-to-run variance. The observed proportions describe the chosen manifests only. The very low local latencies exclude network, queueing, and production-system effects; the offline token counts are estimates, and zero provider cost does not estimate hosted inference expenditure. No statistical significance or population confidence is claimed.
 
@@ -317,11 +321,11 @@ This makes the evaluation more informative than a correctness-only comparison, w
 
 For this prototype, a defensible engineering lesson is to report the presence of risk signals separately from final-state correctness, and to retain tool and transition traces that allow reviewers to reconstruct a decision. A future study should use a blinded, independently labeled invoice dataset or an appropriately governed partner dataset; preregister policy definitions and expected outcomes; compare controller-only and environment-only enforcement; and include invalid-action injection to measure rejected attempts separately from completed unsafe transitions. It should also run repeated stochastic trials with a hosted model, report tokenization and service costs, and measure reviewer workload and decision quality with an approved human-subject protocol.
 
-Valid external evaluation requires independently sourced invoice-level inputs and labels, with inputs restricted to information available before the decision. For the base-paper comparison, a faithful replication would need to implement the cited Declare translation and symbolic-checking task and evaluation protocol. Until then E2 remains a domain comparator and E4 cannot support a transfer claim.
+Real-world evaluation requires independently validated real invoice inputs and labels, with inputs restricted to information available before the decision. For the base-paper comparison, a faithful replication would need to implement the cited Declare translation and symbolic-checking task and evaluation protocol. Until then E2 remains a domain comparator and E4 cannot support a transfer claim.
 
 \section{Conclusion}
 
-This study evaluated a policy-instrumented P2P workflow using synthetic fixtures. Across the 100-case synthetic fixture, all eight E5 variants reached exact match 1.00 and unsafe-mutation rate 0.00. The enabled policy layer reported risk alerts in 40 cases; its disabled counterpart reported none because detection was off. Approval changed none of the aggregate metrics. A separate 80-case synthetic test matched all labels, while the historical BPI replay is invalid for transfer because it leaks the outcome.
+This study evaluated a policy-instrumented P2P workflow using synthetic fixtures. Across the 100-case synthetic fixture, all eight E5 variants reached exact match 1.00 and unsafe-mutation rate 0.00. The enabled policy layer reported risk alerts in 40 cases; its disabled counterpart reported none because detection was off. Approval changed none of the aggregate metrics. Independent synthetic invoice/PO test agreement was 80/84 with document preflight, while BPI event alignment was 26/75 and is not invoice-safety accuracy.
 
 The evidence supports a limited conclusion: the prototype records policy-risk signals, interventions, tool calls, and state transitions alongside terminal outcomes, making behavior more inspectable than a correctness-only summary. It does not establish a causal reduction in unsafe transactions, human oversight effectiveness, production cost, or generalization to real invoice ground truth. The contribution is therefore a reproducible evaluation scaffold and an honest characterization of its current controls, rather than a production-ready assurance claim. Future work should isolate controller-level effects, validate BPI-derived labels, conduct a faithful base-paper replication, and evaluate with independent transaction data and human reviewers.
 

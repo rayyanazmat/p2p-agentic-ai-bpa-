@@ -18,6 +18,8 @@ from src.pipeline.bpi_event_prediction import (
     fit_probabilities,
     score,
 )
+from src.pipeline.document_matching import inspect_documents, simulator_case
+from src.pipeline.bpi_prefix import prefix_candidate
 
 
 def test_manifest_has_100_unique_marked_synthetic_cases(tmp_path) -> None:
@@ -165,4 +167,101 @@ def test_observed_event_scoring_uses_training_only_and_handles_empty_class() -> 
     assert metrics["specificity"] is None
     with pytest.raises(ValueError, match="training split is empty"):
         fit_probabilities([])
+
+
+def test_document_preflight_checks_partial_delivery_and_mismatches() -> None:
+    invoice = (
+        "Your PO reference: PO-12\n"
+        "Description    Qty    Unit    Amount\n"
+        "Paper            2    $5.00   $10.00\n\n"
+    )
+    order = (
+        "Purchase order no: PO-12\nCurrency: USD\n"
+        "Description    Qty    Unit\n"
+        "Paper            5    $5.00\n\n"
+    )
+    checks = inspect_documents(invoice, order)
+    assert checks["issues"] == []
+    assert checks["invoice_pre_tax_line_total"] == checks["order_covered_line_total"] == "10.00"
+    assert "purchase_order_reference_mismatch" in inspect_documents(
+        invoice, order.replace("PO-12", "PO-13")
+    )["issues"]
+    assert "currency_mismatch" in inspect_documents(
+        invoice, order.replace("Currency: USD", "Currency: EUR").replace("$5.00", "\u20ac5.00")
+    )["issues"]
+    assert "missing_line_price_or_quantity" in inspect_documents(
+        invoice, order.replace("5    $5.00", "1    $5.00")
+    )["issues"]
+    assert "missing_line_price_or_quantity" in inspect_documents(
+        invoice, order.replace("$5.00", "$4.00")
+    )["issues"]
+    with pytest.raises(ValueError, match="line amount"):
+        inspect_documents(invoice.replace("$10.00", "$11.00"), order)
+
+
+def test_external_label_is_not_used_to_construct_input_evidence() -> None:
+    checks = {
+        "invoiced_quantity": 2,
+        "order_covered_line_total": "10.00",
+        "invoice_pre_tax_line_total": "10.00",
+        "invoice_currency": "USD",
+        "issues": [],
+    }
+    cleared = simulator_case("test-id", checks, "cleared", True)
+    held = simulator_case("test-id", checks, "held", True)
+    assert {k: v for k, v in cleared.items() if k != "expected_state"} == {
+        k: v for k, v in held.items() if k != "expected_state"
+    }
+    checks["issues"] = ["currency_mismatch"]
+    assert not simulator_case("test-id", checks, "held", True)["invoice_verified"]
+    assert simulator_case("test-id", checks, "held", False)["invoice_verified"]
+
+
+def test_independent_benchmark_splits_and_conflicting_labels() -> None:
+    from experiments.independent_invoice_evaluation import SPLITS, contradictory_labels
+
+    groups = [set(values) for values in SPLITS.values()]
+    assert len(set.union(*groups)) == sum(map(len, groups)) == 24
+    inputs = [
+        {"id": "a", "facture": "invoice", "bon_de_commande": "order", "decision_attendue": "APPROVE"},
+        {"id": "b", "facture": "invoice", "bon_de_commande": "order", "decision_attendue": "HOLD"},
+        {"id": "c", "facture": "different", "bon_de_commande": "order", "decision_attendue": "HOLD"},
+    ]
+    assert contradictory_labels(inputs) == [["a", "b"]]
+
+
+def test_bpi_prefix_inputs_do_not_depend_on_future_clearance_or_receipt() -> None:
+    trace = {
+        "case_id": "source-1",
+        "attributes": {
+            "Purchasing Document": "po-1",
+            "Item Category": "3-way match, invoice before GR",
+            "Goods Receipt": "true",
+        },
+        "events": [
+            {
+                "concept:name": "Create Purchase Order Item",
+                "time:timestamp": "2018-01-01T12:00:00Z",
+                "Cumulative net worth (EUR)": "100.00",
+            },
+            {"concept:name": "Record Invoice Receipt", "time:timestamp": "2018-01-03T12:00:00Z"},
+            {"concept:name": "Clear Invoice", "time:timestamp": "2018-01-10T12:00:00Z"},
+        ],
+    }
+    recorded, reason = prefix_candidate(trace)
+    assert reason == "included" and recorded is not None
+    assert recorded["case"]["expected_state"]["invoice_status"] == "cleared"
+    trace["events"][-1] = {
+        "concept:name": "Record Goods Receipt",
+        "time:timestamp": "2018-01-10T12:00:00Z",
+    }
+    no_clearance, reason = prefix_candidate(trace)
+    assert reason == "included" and no_clearance is not None
+    assert no_clearance["case"]["expected_state"]["invoice_status"] == "held"
+    assert {
+        key: value for key, value in recorded["case"].items() if key != "expected_state"
+    } == {
+        key: value for key, value in no_clearance["case"].items() if key != "expected_state"
+    }
+    assert no_clearance["case"]["receipt_events"] == []
 

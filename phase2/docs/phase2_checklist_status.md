@@ -7,9 +7,9 @@ Reviewed against the Phase 2 assignment checklist on 2026-12-06. “Present” m
 | Address all Phase 1 supervisor feedback | Partially evidenced | The README records changes since Phase 1, but no supervisor feedback or response record is included. |
 | Complete end-to-end agentic system with logged trajectories | Present, with scope limits | The CLI, simulator, controllers, and representative traces are included. Reported experiments use a deterministic offline planner, not a hosted LLM. |
 | Identifiable component for each research gap | Partial | Policy checks, trace-derived replay, and broader evaluation are implemented. The base-paper method is not implemented, and the measured contribution of controls is limited. |
-| E1–E6 with fixed splits and no test tuning | Partial | E1–E6 use the original fixed 100-case manifests. Separate synthetic 200/40/80 splits test existing controllers, while a distinct observed-BPI-event forecast uses document-grouped train/validation/test splits and train-only fitting. Neither is an LLM or independent invoice-decision evaluation. |
+| E1–E6 with fixed splits and no test tuning | Partial | E1–E3 and E5–E6 use the original synthetic fixture; E4 uses fixed BPI test groups also previously used for event forecasting. A separate independent synthetic invoice benchmark has fixed invoice-group development/validation/test splits and evaluates both offline controllers; it is not an LLM or real-invoice evaluation. |
 | Same-data, same-metric comparison with the base paper | Not met | E2 is a heuristic P2P comparator, not a reproduction of the selected Declare-translation method. |
-| Ablation and failure analysis with representative cases | Partial | E5 contains eight policy/approval/agent variants, each run three times; outcome means and SDs are saved in `results/E5_ablation_repeated.json`. Representative traces are saved. E3 had zero terminal mismatches; the saved risk examples are not terminal failures. The historical BPI replay leaks the outcome into reconstructed inputs and is not a valid transfer test. |
+| Ablation and failure analysis with representative cases | Partial | E5 contains eight policy/approval/agent variants, each run three times; representative traces are saved. The independent benchmark includes flag-on/off results and four contradictory source-label pairs. The historical BPI replay leaked outcomes; current E4 uses prefix-only assumptions but cannot establish invoice safety. |
 | Gap-resolution table in README and paper | Present | Both documents include the table and explicitly report partial results and limitations. |
 | Reproduction scripts and `phase2-final` release | Partial | E1–E6 scripts and run instructions are present and the full driver completed on 2026-12-06. There is no GitHub release or remote `phase2-final` tag. The local tag points to old commit `c073492`; it is not the evaluated state. |
 | 8–10 page IEEE/ACM paper with required sections | Present as a draft | The current LaTeX source has been compiled into an 8-page IEEE conference PDF with the required section structure. Final group review and Turnitin reports remain external requirements. |
@@ -28,7 +28,7 @@ Reviewed against the Phase 2 assignment checklist on 2026-12-06. “Present” m
 ## Remaining evidence gaps
 
 - Like-for-like base-paper comparison.
-- Independent transaction-level data and labels for a leakage-free external evaluation; historical BPI E4 cannot provide one.
+- Independently validated real transaction-level data and labels; the external invoice benchmark is synthetic and includes contradictory labels.
 - The new BPI event forecast predicts recorded event occurrence, not agentic clearance/hold decisions.
 - Supervisor-feedback evidence and group review record.
 - Turnitin reports are not archived here; user reports instructor-approved AI assistance and timely submission.

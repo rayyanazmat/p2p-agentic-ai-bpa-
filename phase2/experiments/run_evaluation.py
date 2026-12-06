@@ -45,7 +45,7 @@ def main() -> None:
     summary = {
         "project": "Policy-Grounded Agentic AI for Safe Purchase-to-Pay Automation",
         "phase": "Phase 2",
-        "case_count": 100,
+        "synthetic_case_count": 100,
         "experiments": experiments,
     }
     output_path = RESULTS / "phase2_experiments.json"

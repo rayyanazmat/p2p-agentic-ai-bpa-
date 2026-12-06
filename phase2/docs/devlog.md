@@ -66,7 +66,9 @@ Added a separate trace-level 30-day clearance-event forecast using the original 
 
 ## Current evidence limits
 
+- A prefix-only E4 replaces the leaked historical replay. It selects 75 distinct BPI test documents (25 per eligible two-way/three-way category); consignment has no invoice-receipt anchor. Both controllers agree with subsequent recorded clearance on 26/75 cases. This is event alignment, not invoice safety.
+- An independently authored synthetic invoice/PO benchmark evaluates both controllers with grouped development/validation/test splits. The deterministic preflight was fixed before validation/test; on 84 test pairs, agreement is 80/84 enabled versus 56/84 with its verification flag disabled. Four identical test document pairs carry conflicting source labels and remain included.
 - The saved experiment runs use a deterministic offline planner, not a hosted LLM evaluation.
 - Simulator-side state guards remain active in every ablation condition, so the results do not isolate the policy layer's causal effect on unsafe completed transactions.
 - No human reviewers participated; intervention rate is an automated signal, not a workload or effectiveness measure.
-- E4 uses BPI-derived proxy labels and outcome-contaminated inputs; it cannot establish transfer or accuracy against real invoice outcomes.
+- The archived historical E4 leaks outcomes. Current E4 uses assumed invoice fields and observed-event targets, and cannot establish transfer or accuracy against real invoice outcomes.

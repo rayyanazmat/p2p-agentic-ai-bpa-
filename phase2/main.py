@@ -6,7 +6,6 @@ import argparse
 import json
 import subprocess
 import sys
-import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -27,22 +26,9 @@ from src.agents.react_agent import OfflineBackend, ReActAgent, ToolClient
 from src.evaluation.ablation import run_ablation_study, summarize_ablation_results
 from src.evaluation.reporting import format_metric_table, summarize_variant_statistics
 from src.evaluation.evaluator import Evaluator
+from src.evaluation.local_simulator import wait_for_api
 from src.pipeline.loader import generate_manifest, load_manifest, summarize_case_manifest
 from src.pipeline.bpi import profile_and_build_manifest
-
-
-def wait_for_api(base_url: str, process: subprocess.Popen[Any] | None = None) -> None:
-    """Wait briefly for the local simulator to accept health requests."""
-    deadline = time.monotonic() + 15
-    while time.monotonic() < deadline:
-        if process is not None and process.poll() is not None:
-            raise RuntimeError("Simulator process exited before becoming ready")
-        try:
-            with urllib.request.urlopen(base_url.rstrip("/") + "/health", timeout=1):
-                return
-        except (urllib.error.URLError, TimeoutError):
-            time.sleep(0.2)
-    raise RuntimeError(f"Simulator did not become ready at {base_url}")
 
 
 def sample_cases(cases: list[dict[str, Any]], limit: int) -> list[dict[str, Any]]:

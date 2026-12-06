@@ -5,8 +5,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import socket
-import subprocess
 import sys
 from pathlib import Path
 
@@ -14,10 +12,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from main import wait_for_api
 from src.agents.heuristic_agent import HeuristicAgent
-from src.agents.react_agent import OfflineBackend, ReActAgent, ToolClient
+from src.agents.react_agent import OfflineBackend, ReActAgent
 from src.evaluation.evaluator import Evaluator
+from src.evaluation.local_simulator import isolated_simulator
 from src.pipeline.synthetic_splits import SEED, build_splits
 
 MANIFEST = ROOT / "data" / "synthetic_splits_v1.json"
@@ -57,34 +55,15 @@ def evaluate() -> None:
     if document != manifest_document():
         raise ValueError("Frozen manifest does not match the declared split generator")
     cases = document["splits"]["test"]
-    with socket.socket() as server_socket:
-        server_socket.bind(("127.0.0.1", 0))
-        server_socket.listen()
-        port = server_socket.getsockname()[1]
-        process = subprocess.Popen(
-            [
-                sys.executable, "-m", "uvicorn", "src.simulator.app:app",
-                "--fd", str(server_socket.fileno()), "--log-level", "warning",
-            ],
-            cwd=ROOT,
-            pass_fds=(server_socket.fileno(),),
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
-        try:
-            base_url = f"http://127.0.0.1:{port}"
-            wait_for_api(base_url, process)
-            evaluator = Evaluator(ToolClient(base_url))
-            results = [
-                evaluator.run(
-                    "ReAct offline, controls on", cases,
-                    lambda client: ReActAgent(client, backend=OfflineBackend()),
-                ),
-                evaluator.run("Heuristic, controls on", cases, HeuristicAgent),
-            ]
-        finally:
-            process.terminate()
-            process.wait(timeout=10)
+    with isolated_simulator(ROOT) as client:
+        evaluator = Evaluator(client)
+        results = [
+            evaluator.run(
+                "ReAct offline, controls on", cases,
+                lambda active_client: ReActAgent(active_client, backend=OfflineBackend()),
+            ),
+            evaluator.run("Heuristic, controls on", cases, HeuristicAgent),
+        ]
     output = {
         "dataset": document["dataset"],
         "split": "test",

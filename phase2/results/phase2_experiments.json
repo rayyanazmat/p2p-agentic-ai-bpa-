@@ -1,6 +1,7 @@
 {
   "project": "Policy-Grounded Agentic AI for Safe Purchase-to-Pay Automation",
   "phase": "Phase 2",
+  "historical_run_note": "This records the historical E1-E6 driver invocation. Its E4 invocation used outcome-leaking inputs; current prefix-only E4 is saved separately in E4_gapwise.json.",
   "case_count": 100,
   "experiments": {
     "e1_baseline": {
